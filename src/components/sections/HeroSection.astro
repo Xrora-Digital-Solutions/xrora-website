@@ -1,0 +1,50 @@
+---
+import { AuroraText } from "@/components/magicui/aurora-text";
+import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button";
+import Velaris from "@/components/ui/velaris";
+import { HERO_CONTENT } from "@/data/homepage";
+---
+
+<section
+  id="top"
+  aria-labelledby="hero-heading"
+  class="hero-section relative isolate overflow-hidden"
+>
+  <div class="hero-art" aria-hidden="true">
+    <div class="aurora-fallback" />
+    <Velaris client:load />
+  </div>
+  <div class="hero-layout mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="hero-copy">
+      <h1 id="hero-heading" class="hero-title">
+        {HERO_CONTENT.titlePrefix}
+        <br />
+        prende{" "}
+        <AuroraText
+          className="aurora-word"
+          colors={["var(--xrora-aurora-green)", "var(--xrora-aurora-green)"]}
+          speed={0.45}
+        >
+          {HERO_CONTENT.titleHighlight}
+        </AuroraText>
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-description">{HERO_CONTENT.description}</p>
+        <div class="hero-actions">
+          <InteractiveHoverButton
+            href={HERO_CONTENT.primaryCta.href}
+            className="hero-primary"
+          >
+            {HERO_CONTENT.primaryCta.label}
+          </InteractiveHoverButton>
+          <a class="hero-link" href={HERO_CONTENT.secondaryCta.href}>
+            {HERO_CONTENT.secondaryCta.label} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <p class="gesture-hint">
+        Muovi il puntatore o tocca per spostare la luce
+      </p>
+    </div>
+  </div>
+</section>

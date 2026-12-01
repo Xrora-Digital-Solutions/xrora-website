@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  --xrora-bg: #f5f4ed;
+  --xrora-bg-elevated: #eaeae2;
+  --xrora-surface: #fbfaf6;
+  --xrora-surface-solid: #fbfaf6;
+  --xrora-border: #b6bdb4;
+  --xrora-border-strong: #7d8980;
+  --xrora-text: #15211c;
+  --xrora-text-muted: #4b5a51;
+  --xrora-aurora-green: #247451;
+  --xrora-aurora-cyan: #247451;
+  --xrora-aurora-violet: #247451;
+  --xrora-accent: #247451;
+  --xrora-accent-contrast: #ffffff;
+  --xrora-glass-bg: #f5f4ed;
+  --xrora-glass-border: #b6bdb4;
+  --xrora-glass-shadow: none;
+  --xrora-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --xrora-dur-fast: 180ms;
+  --xrora-dur-base: 400ms;
+  --xrora-dur-slow: 900ms;
+}
+html.dark {
+  color-scheme: dark;
+  --xrora-bg: #111a16;
+  --xrora-bg-elevated: #1b2821;
+  --xrora-surface: #19231e;
+  --xrora-surface-solid: #19231e;
+  --xrora-border: #536258;
+  --xrora-border-strong: #89978c;
+  --xrora-text: #edf1e9;
+  --xrora-text-muted: #c1ccc1;
+  --xrora-aurora-green: #78d7a2;
+  --xrora-aurora-cyan: #78d7a2;
+  --xrora-aurora-violet: #78d7a2;
+  --xrora-accent: #78d7a2;
+  --xrora-accent-contrast: #111a16;
+  --xrora-glass-bg: #111a16;
+  --xrora-glass-border: #536258;
+  --xrora-glass-shadow: none;
+}
+@theme inline {
+  --color-background: var(--xrora-bg);
+  --color-foreground: var(--xrora-text);
+  --color-surface: var(--xrora-surface-solid);
+  --color-muted: var(--xrora-bg-elevated);
+  --color-muted-foreground: var(--xrora-text-muted);
+  --color-border: var(--xrora-border);
+  --color-primary: var(--xrora-accent);
+  --color-primary-foreground: var(--xrora-accent-contrast);
+  --color-aurora-green: var(--xrora-aurora-green);
+  --color-aurora-cyan: var(--xrora-aurora-cyan);
+  --color-aurora-violet: var(--xrora-aurora-violet);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-heading: "Manrope Variable", system-ui, sans-serif;
+  --radius-sm: 0.3rem;
+  --radius-md: 0.3rem;
+  --radius-lg: 0.3rem;
+  --radius-xl: 0.3rem;
+  --animate-aurora: aurora 12s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+  to {
+    background-position: 100% 50%;
+  }
+}

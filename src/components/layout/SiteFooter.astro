@@ -1,0 +1,64 @@
+---
+import {
+  CONTACT_CONFIG,
+  LEGAL_LINKS,
+  NAVIGATION_ITEMS,
+  SITE,
+} from "@/data/site";
+const hasContactInfo =
+  Boolean(CONTACT_CONFIG.email) || CONTACT_CONFIG.socialLinks.length > 0;
+---
+
+<footer class="site-footer px-5 sm:px-8">
+  <div class="mx-auto grid max-w-6xl gap-7 py-10 md:grid-cols-[1fr_auto] md:items-end">
+    <div>
+      <a href="#top" class="wordmark-placeholder">
+        {SITE.shortName}
+      </a>
+      <p class="footer-subtitle">
+        {SITE.name}
+        <br />
+        Sviluppo Web
+      </p>
+    </div>
+    <nav aria-label="Collegamenti rapidi">
+      <ul class="footer-nav flex flex-wrap gap-x-6 gap-y-3">
+        {NAVIGATION_ITEMS.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {hasContactInfo && (
+      <ul class="flex flex-wrap gap-4 text-sm">
+        {CONTACT_CONFIG.email && (
+          <li>
+            <a href={`mailto:${CONTACT_CONFIG.email}`}>
+              {CONTACT_CONFIG.email}
+            </a>
+          </li>
+        )}
+        {CONTACT_CONFIG.socialLinks.map((social) => (
+          <li>
+            <a href={social.href} target="_blank" rel="noopener noreferrer">
+              {social.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    {LEGAL_LINKS.length > 0 && (
+      <ul class="flex gap-4 text-sm">
+        {LEGAL_LINKS.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    )}
+    <p class="footer-copy">
+      © {new Date().getFullYear()} {SITE.name}
+    </p>
+  </div>
+</footer>

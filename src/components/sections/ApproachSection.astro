@@ -1,0 +1,20 @@
+---
+import ApproachTabs from "@/components/sections/ApproachTabs";
+import { APPROACH_CONTENT } from "@/data/homepage";
+---
+
+<section
+  id="approccio"
+  aria-labelledby="approach-heading"
+  class="section-pad approach-section px-5 sm:px-8"
+>
+  <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+    <div>
+      <h2 id="approach-heading" class="section-title">
+        {APPROACH_CONTENT.heading}
+      </h2>
+      <p class="section-intro">{APPROACH_CONTENT.intro}</p>
+    </div>
+    <ApproachTabs client:visible items={APPROACH_CONTENT.tabs} />
+  </div>
+</section>

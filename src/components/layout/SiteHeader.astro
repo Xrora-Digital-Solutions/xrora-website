@@ -1,0 +1,90 @@
+---
+import { AnimatedThemeToggler } from "@/components/magicui/animated-theme-toggler";
+import { NAVIGATION_ITEMS, SITE } from "@/data/site";
+---
+
+<header class="site-header">
+  <div class="site-header-inner mx-auto flex max-w-6xl items-center justify-between gap-5 px-5 sm:px-8">
+    <a
+      href="#top"
+      aria-label={`${SITE.name} — torna all'inizio`}
+      class="wordmark-placeholder"
+    >
+      {SITE.shortName}
+    </a>
+    <nav aria-label="Navigazione principale" class="hidden md:block">
+      <ul class="site-nav flex items-center gap-6">
+        {NAVIGATION_ITEMS.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-3">
+      <AnimatedThemeToggler client:load className="theme-toggle" />
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Apri menu di navigazione"
+        class="mobile-menu-toggle md:hidden"
+      >
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          aria-hidden="true"
+        >
+          <path d="M4 8h16M4 16h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <nav
+    id="mobile-nav"
+    aria-label="Navigazione mobile"
+    hidden
+    class="mobile-nav md:hidden"
+  >
+    <ul>
+      {NAVIGATION_ITEMS.map((item) => (
+        <li>
+          <a class="mobile-nav-link" href={item.href}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+<script>
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const nav = document.getElementById("mobile-nav");
+  if (toggle && nav) {
+    const close = (focus = false) => {
+      nav.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Apri menu di navigazione");
+      if (focus) toggle.focus();
+    };
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") === "true";
+      nav.hidden = open;
+      toggle.setAttribute("aria-expanded", String(!open));
+      toggle.setAttribute(
+        "aria-label",
+        open ? "Apri menu di navigazione" : "Chiudi menu di navigazione",
+      );
+    });
+    nav
+      .querySelectorAll(".mobile-nav-link")
+      .forEach((link) => link.addEventListener("click", () => close()));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !nav.hidden) close(true);
+    });
+  }
+</script>

@@ -1,0 +1,37 @@
+---
+interface Props {
+  eyebrow: string;
+  heading: string;
+  intro?: string;
+  headingId: string;
+  align?: "left" | "center";
+}
+
+const { eyebrow, heading, intro, headingId, align = "left" } = Astro.props;
+const alignClasses =
+  align === "center" ? "mx-auto text-center items-center" : "text-left";
+---
+
+<div class={`flex max-w-3xl flex-col gap-4 ${alignClasses}`}>
+  <span
+    class="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-surface/80 px-3.5 py-1 text-xs font-semibold tracking-wider text-aurora-cyan uppercase"
+  >
+    <span
+      class="size-1.5 rounded-full bg-linear-to-r from-aurora-green to-aurora-violet"
+      aria-hidden="true"></span>
+    {eyebrow}
+  </span>
+  <h2
+    id={headingId}
+    class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]"
+  >
+    {heading}
+  </h2>
+  {
+    intro && (
+      <p class="text-base leading-relaxed text-muted-foreground sm:text-lg">
+        {intro}
+      </p>
+    )
+  }
+</div>

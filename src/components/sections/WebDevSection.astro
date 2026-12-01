@@ -1,0 +1,39 @@
+---
+import { NumberTicker } from "@/components/magicui/number-ticker";
+import { WEB_DEV_CONTENT } from "@/data/homepage";
+---
+
+<section
+  id="sviluppo-web"
+  aria-labelledby="webdev-heading"
+  class="section-pad service-section px-5 sm:px-8"
+>
+  <div class="mx-auto max-w-6xl">
+    <div class="service-intro">
+      <h2 id="webdev-heading" class="section-title">
+        {WEB_DEV_CONTENT.heading}
+      </h2>
+      <div class="service-focus">
+        <NumberTicker
+          client:visible
+          value={WEB_DEV_CONTENT.activeServiceCount}
+          startValue={1}
+          aria-label="un"
+        />{" "}
+        <span>
+          ambito attivo oggi
+          <br />
+          <strong>Sviluppo Web</strong>
+        </span>
+      </div>
+    </div>
+    <div class="service-list">
+      {WEB_DEV_CONTENT.pillars.map((pillar) => (
+        <article class="service-row">
+          <h3>{pillar.title}</h3>
+          <p>{pillar.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

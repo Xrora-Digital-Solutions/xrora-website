@@ -1,0 +1,31 @@
+---
+import { VISION_CONTENT } from "@/data/homepage";
+---
+
+<section
+  id="visione"
+  aria-labelledby="vision-heading"
+  class="section-pad vision-section px-5 sm:px-8"
+>
+  <div class="mx-auto max-w-6xl">
+    <h2 id="vision-heading" class="section-title vision-title">
+      {VISION_CONTENT.heading}
+    </h2>
+    <div class="vision-track">
+      <article class="vision-item vision-current">
+        <p class="vision-time">Oggi</p>
+        <div>
+          <h3>{VISION_CONTENT.currentTitle}</h3>
+          <p>{VISION_CONTENT.currentDescription}</p>
+        </div>
+      </article>
+      <article class="vision-item">
+        <p class="vision-time">In prospettiva</p>
+        <div>
+          <h3>{VISION_CONTENT.futureTitle}</h3>
+          <p>{VISION_CONTENT.futureDescription}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
