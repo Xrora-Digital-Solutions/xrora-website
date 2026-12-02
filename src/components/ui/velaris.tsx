@@ -8,15 +8,19 @@ void main() {
   gl_Position = vec4(position, 0.0, 1.0);
 }`;
 
+// The field is built from long, deformed curtains. Noise only bends and
+// breaks their edges; it never becomes the light shape by itself.
 const fragmentShader = `
 precision mediump float;
 varying vec2 vUv;
 uniform vec2 u_resolution;
 uniform float u_time;
-uniform vec2 u_pointer;
 uniform vec3 u_bg;
 uniform vec3 u_green;
 uniform vec3 u_teal;
+uniform vec3 u_cyan;
+uniform vec3 u_violet;
+
 vec3 permute(vec3 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
 float snoise(vec2 v) {
   const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
@@ -39,44 +43,67 @@ float snoise(vec2 v) {
   g.yz = a0.yz * x12.xz + h.yz * x12.yw;
   return 130.0 * dot(m, g);
 }
+float curtain(float x, float y, float anchor, float phase, float width) {
+  float drift = u_time * 0.035;
+  float warp = snoise(vec2(anchor * 2.3 + phase, y * 1.2 - drift)) * 0.075
+             + snoise(vec2(anchor * 5.1 - phase, y * 2.3 + drift * 0.7)) * 0.022;
+  float waviness = sin(y * 5.2 + phase + drift) * 0.10
+                 + sin(y * 11.0 - phase * 1.8 - drift * 0.7) * 0.035;
+  float center = anchor + waviness + warp;
+  float d = abs(x - center);
+  float core = exp(-pow(d / width, 2.0));
+  float veil = exp(-pow(d / (width * 2.8), 2.0));
+  float vertical = smoothstep(0.02, 0.18, y) * (1.0 - smoothstep(0.55, 0.92, y));
+  float folds = 0.78 + 0.22 * sin(y * 12.0 + anchor * 4.0 + phase + drift);
+  return (core * 0.72 + veil * 0.28) * vertical * folds;
+}
 void main() {
   vec2 uv = vUv;
-  float ratio = u_resolution.x / max(u_resolution.y, 1.0);
+  float aspect = u_resolution.x / max(u_resolution.y, 1.0);
   vec2 p = uv - 0.5;
-  p.x *= ratio;
-  float t = u_time * 0.1;
-  vec2 drift = (u_pointer - 0.5) * 0.12;
-  float n1 = snoise(p * 0.4 + vec2(t * 0.2, -t * 0.3) + drift);
-  float n2 = snoise(p * 0.55 + vec2(-t * 0.15, t * 0.25) + n1 * 0.25 + drift * 0.55);
-  float n3 = snoise(p * 0.75 + vec2(t * 0.1, -t * 0.2) + n2 * 0.2);
-  float dist = length(p) * 1.5;
-  float vignette = 1.0 - smoothstep(0.3, 1.2, dist);
-  float greenField = smoothstep(-0.2, 0.5, n1) * 0.85;
-  float tealField = smoothstep(-0.1, 0.6, n2) * 0.5;
-  vec3 color = mix(u_bg, u_green, greenField);
-  color = mix(color, u_teal, tealField * 0.4);
-  color *= 0.74 + vignette * 0.26;
+  p.x *= aspect;
+  float x = p.x / max(aspect * 0.5, 0.001);
+  float y = uv.y;
+  float time = u_time * 0.035;
+
+  vec3 color = u_bg;
+  // Broad translucent veils sit behind narrow, brighter folded rays.
+  float veilA = curtain(x, y, -0.46, 0.4, 0.24) * 0.62
+              + curtain(x, y, 0.18, 2.2, 0.22) * 0.56
+              + curtain(x, y, 0.76, 4.1, 0.20) * 0.48;
+  float veilB = curtain(x, y, -0.08, 1.7, 0.18) * 0.46
+              + curtain(x, y, 0.54, 3.0, 0.17) * 0.40;
+  float raysA = curtain(x, y, -0.68, 0.8, 0.042) * 0.56
+              + curtain(x, y, -0.30, 2.8, 0.035) * 0.48
+              + curtain(x, y, 0.08, 4.6, 0.044) * 0.46
+              + curtain(x, y, 0.42, 1.2, 0.034) * 0.50
+              + curtain(x, y, 0.84, 3.7, 0.040) * 0.42;
+  float raysB = curtain(x, y, -0.52, 3.4, 0.026) * 0.32
+              + curtain(x, y, 0.26, 5.2, 0.025) * 0.30
+              + curtain(x, y, 0.67, 2.1, 0.022) * 0.27;
+  color += u_teal * veilA * 0.90;
+  color += u_green * veilB * 0.78;
+  color += u_green * raysA * (0.82 + 0.08 * sin(time + x * 4.0));
+  color += u_cyan * raysB * 0.55;
+  // Violet and blue only tint the high, faint edge of the curtains.
+  float highEdge = smoothstep(0.55, 0.98, y) * (veilA + raysB) * 0.12;
+  color += mix(u_violet, u_cyan, 0.62) * highEdge;
+
+  float edge = smoothstep(0.0, 0.16, uv.x) * (1.0 - smoothstep(0.84, 1.0, uv.x));
+  float topFade = smoothstep(0.0, 0.13, y);
+  color = mix(u_bg, color, edge * (0.94 + topFade * 0.06));
   float grain = fract(sin(dot(gl_FragCoord.xy + u_time, vec2(12.9898, 78.233))) * 43758.5453);
-  color += (grain - 0.5) * 0.018;
-  color += max(n3, 0.0) * 0.018;
+  color += (grain - 0.5) * 0.006;
   gl_FragColor = vec4(color, 1.0);
-}
 }`;
 
-function compileShader(
-  gl: WebGLRenderingContext,
-  type: number,
-  source: string,
-) {
+function compileShader(gl: WebGLRenderingContext, type: number, source: string) {
   const shader = gl.createShader(type);
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.error(
-      "Velaris shader compile failed:",
-      gl.getShaderInfoLog(shader),
-    );
+    console.error("Velaris shader compile failed:", gl.getShaderInfoLog(shader));
     gl.deleteShader(shader);
     return null;
   }
@@ -88,14 +115,13 @@ export default function Velaris() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const host = canvas?.parentElement;
+    // Astro wraps hydrated React islands in <astro-island>; that wrapper has
+    // no layout size. Measure the actual hero layer or WebGL renders at 1×1.
+    const host = canvas?.closest<HTMLElement>(".hero-art");
     if (!canvas || !host) return;
 
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionQuery.matches) return;
-
     const gl = canvas.getContext("webgl", {
-      alpha: true,
+      alpha: false,
       antialias: false,
       powerPreference: "low-power",
     });
@@ -108,19 +134,19 @@ export default function Velaris() {
       if (fragment) gl.deleteShader(fragment);
       return;
     }
-
     const program = gl.createProgram();
-    if (!program) return;
+    if (!program) {
+      gl.deleteShader(vertex);
+      gl.deleteShader(fragment);
+      return;
+    }
     gl.attachShader(program, vertex);
     gl.attachShader(program, fragment);
     gl.linkProgram(program);
     gl.deleteShader(vertex);
     gl.deleteShader(fragment);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      console.error(
-        "Velaris program link failed:",
-        gl.getProgramInfoLog(program),
-      );
+      console.error("Velaris program link failed:", gl.getProgramInfoLog(program));
       gl.deleteProgram(program);
       return;
     }
@@ -131,35 +157,32 @@ export default function Velaris() {
       return;
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
-      gl.STATIC_DRAW,
-    );
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     gl.useProgram(program);
     const position = gl.getAttribLocation(program, "position");
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-    const resolution = gl.getUniformLocation(program, "u_resolution");
-    const time = gl.getUniformLocation(program, "u_time");
-    const pointerLocation = gl.getUniformLocation(program, "u_pointer");
-    const bg = gl.getUniformLocation(program, "u_bg");
-    const green = gl.getUniformLocation(program, "u_green");
-    const teal = gl.getUniformLocation(program, "u_teal");
-    const pointer = { x: 0.76, y: 0.52 };
-    gl.uniform3f(bg, 0.018, 0.055, 0.036);
-    gl.uniform3f(green, 0.055, 0.48, 0.19);
-    gl.uniform3f(teal, 0.025, 0.24, 0.12);
+
+    const uniforms = {
+      resolution: gl.getUniformLocation(program, "u_resolution"),
+      time: gl.getUniformLocation(program, "u_time"),
+    };
+    gl.uniform3f(gl.getUniformLocation(program, "u_bg"), 0.012, 0.030, 0.042);
+    gl.uniform3f(gl.getUniformLocation(program, "u_green"), 0.13, 0.58, 0.34);
+    gl.uniform3f(gl.getUniformLocation(program, "u_teal"), 0.07, 0.43, 0.42);
+    gl.uniform3f(gl.getUniformLocation(program, "u_cyan"), 0.11, 0.47, 0.60);
+    gl.uniform3f(gl.getUniformLocation(program, "u_violet"), 0.12, 0.10, 0.26);
 
     let frame = 0;
-    let visible = true;
-    let lost = false;
+    let inView = false;
+    let contextLost = false;
     let disposed = false;
     const start = performance.now();
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const width = Math.min(Math.floor(host.clientWidth * dpr), 1800);
-      const height = Math.min(Math.floor(host.clientHeight * dpr), 900);
+      const width = Math.min(Math.max(1, Math.floor(host.clientWidth * dpr)), 1800);
+      const height = Math.min(Math.max(1, Math.floor(host.clientHeight * dpr)), 1000);
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
@@ -167,69 +190,50 @@ export default function Velaris() {
       }
     };
     const draw = (now: number) => {
-      if (disposed || lost || !visible || document.hidden) return;
+      frame = 0;
+      if (disposed || contextLost || !inView || document.hidden || motionQuery.matches) return;
       resize();
-      gl.uniform2f(resolution, canvas.width, canvas.height);
-      gl.uniform1f(time, (now - start) / 1000);
-      gl.uniform2f(pointerLocation, pointer.x, pointer.y);
+      gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
+      gl.uniform1f(uniforms.time, (now - start) / 1000);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      if (!canvas.dataset.ready && !gl.getError())
-        canvas.dataset.ready = "true";
+      if (!gl.getError()) canvas.dataset.ready = "true";
       frame = requestAnimationFrame(draw);
     };
     const startLoop = () => {
-      if (!frame && visible && !document.hidden && !lost)
+      if (!frame && inView && !document.hidden && !motionQuery.matches && !contextLost)
         frame = requestAnimationFrame(draw);
     };
     const stopLoop = () => {
-      cancelAnimationFrame(frame);
+      if (frame) cancelAnimationFrame(frame);
       frame = 0;
     };
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = Boolean(entry?.isIntersecting);
-        visible ? startLoop() : stopLoop();
-      },
-      { threshold: 0.01 },
-    );
-    const onVisibility = () => (document.hidden ? stopLoop() : startLoop());
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = Boolean(entry?.isIntersecting);
+      if (inView) startLoop(); else stopLoop();
+    }, { threshold: 0.01 });
+    const resizeObserver = new ResizeObserver(resize);
+    const onVisibility = () => document.hidden ? stopLoop() : startLoop();
     const onMotion = () => {
       if (motionQuery.matches) {
         stopLoop();
         delete canvas.dataset.ready;
       } else startLoop();
     };
-    const updatePointer = (event: PointerEvent) => {
-      const rect = host.getBoundingClientRect();
-      if (
-        event.clientX < rect.left ||
-        event.clientX > rect.right ||
-        event.clientY < rect.top ||
-        event.clientY > rect.bottom
-      )
-        return;
-      pointer.x = Math.min(
-        1,
-        Math.max(0, (event.clientX - rect.left) / rect.width),
-      );
-      pointer.y =
-        1 - Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
-    };
     const onLost = (event: Event) => {
       event.preventDefault();
-      lost = true;
+      contextLost = true;
       stopLoop();
       delete canvas.dataset.ready;
       canvas.dataset.contextLost = "true";
     };
-    // Do not reuse invalid GPU handles after restoration; the CSS aurora remains visible.
     const onRestored = () => {
-      lost = true;
+      // Rebuilding GPU resources is deferred to a fresh React mount; CSS remains visible.
       canvas.dataset.contextLost = "true";
     };
+
     observer.observe(host);
-    document.addEventListener("pointermove", updatePointer, { passive: true });
-    document.addEventListener("pointerdown", updatePointer, { passive: true });
+    resizeObserver.observe(host);
+    window.addEventListener("resize", resize, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
     motionQuery.addEventListener("change", onMotion);
     canvas.addEventListener("webglcontextlost", onLost);
@@ -241,8 +245,8 @@ export default function Velaris() {
       disposed = true;
       stopLoop();
       observer.disconnect();
-      document.removeEventListener("pointermove", updatePointer);
-      document.removeEventListener("pointerdown", updatePointer);
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
       motionQuery.removeEventListener("change", onMotion);
       canvas.removeEventListener("webglcontextlost", onLost);
@@ -252,7 +256,5 @@ export default function Velaris() {
     };
   }, []);
 
-  return (
-    <canvas ref={canvasRef} aria-hidden="true" className="velaris-canvas" />
-  );
+  return <canvas ref={canvasRef} aria-hidden="true" className="velaris-canvas" />;
 }
