@@ -97,13 +97,20 @@ void main() {
   gl_FragColor = vec4(color, 1.0);
 }`;
 
-function compileShader(gl: WebGLRenderingContext, type: number, source: string) {
+function compileShader(
+  gl: WebGLRenderingContext,
+  type: number,
+  source: string,
+) {
   const shader = gl.createShader(type);
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.error("Velaris shader compile failed:", gl.getShaderInfoLog(shader));
+    console.error(
+      "Velaris shader compile failed:",
+      gl.getShaderInfoLog(shader),
+    );
     gl.deleteShader(shader);
     return null;
   }
@@ -146,7 +153,10 @@ export default function Velaris() {
     gl.deleteShader(vertex);
     gl.deleteShader(fragment);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      console.error("Velaris program link failed:", gl.getProgramInfoLog(program));
+      console.error(
+        "Velaris program link failed:",
+        gl.getProgramInfoLog(program),
+      );
       gl.deleteProgram(program);
       return;
     }
@@ -157,7 +167,11 @@ export default function Velaris() {
       return;
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+      gl.STATIC_DRAW,
+    );
     gl.useProgram(program);
     const position = gl.getAttribLocation(program, "position");
     gl.enableVertexAttribArray(position);
@@ -167,11 +181,11 @@ export default function Velaris() {
       resolution: gl.getUniformLocation(program, "u_resolution"),
       time: gl.getUniformLocation(program, "u_time"),
     };
-    gl.uniform3f(gl.getUniformLocation(program, "u_bg"), 0.012, 0.030, 0.042);
+    gl.uniform3f(gl.getUniformLocation(program, "u_bg"), 0.012, 0.03, 0.042);
     gl.uniform3f(gl.getUniformLocation(program, "u_green"), 0.13, 0.58, 0.34);
     gl.uniform3f(gl.getUniformLocation(program, "u_teal"), 0.07, 0.43, 0.42);
-    gl.uniform3f(gl.getUniformLocation(program, "u_cyan"), 0.11, 0.47, 0.60);
-    gl.uniform3f(gl.getUniformLocation(program, "u_violet"), 0.12, 0.10, 0.26);
+    gl.uniform3f(gl.getUniformLocation(program, "u_cyan"), 0.11, 0.47, 0.6);
+    gl.uniform3f(gl.getUniformLocation(program, "u_violet"), 0.12, 0.1, 0.26);
 
     let frame = 0;
     let inView = false;
@@ -181,8 +195,14 @@ export default function Velaris() {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const width = Math.min(Math.max(1, Math.floor(host.clientWidth * dpr)), 1800);
-      const height = Math.min(Math.max(1, Math.floor(host.clientHeight * dpr)), 1000);
+      const width = Math.min(
+        Math.max(1, Math.floor(host.clientWidth * dpr)),
+        1800,
+      );
+      const height = Math.min(
+        Math.max(1, Math.floor(host.clientHeight * dpr)),
+        1000,
+      );
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
@@ -191,7 +211,14 @@ export default function Velaris() {
     };
     const draw = (now: number) => {
       frame = 0;
-      if (disposed || contextLost || !inView || document.hidden || motionQuery.matches) return;
+      if (
+        disposed ||
+        contextLost ||
+        !inView ||
+        document.hidden ||
+        motionQuery.matches
+      )
+        return;
       resize();
       gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
       gl.uniform1f(uniforms.time, (now - start) / 1000);
@@ -200,19 +227,29 @@ export default function Velaris() {
       frame = requestAnimationFrame(draw);
     };
     const startLoop = () => {
-      if (!frame && inView && !document.hidden && !motionQuery.matches && !contextLost)
+      if (
+        !frame &&
+        inView &&
+        !document.hidden &&
+        !motionQuery.matches &&
+        !contextLost
+      )
         frame = requestAnimationFrame(draw);
     };
     const stopLoop = () => {
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = Boolean(entry?.isIntersecting);
-      if (inView) startLoop(); else stopLoop();
-    }, { threshold: 0.01 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = Boolean(entry?.isIntersecting);
+        if (inView) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.01 },
+    );
     const resizeObserver = new ResizeObserver(resize);
-    const onVisibility = () => document.hidden ? stopLoop() : startLoop();
+    const onVisibility = () => (document.hidden ? stopLoop() : startLoop());
     const onMotion = () => {
       if (motionQuery.matches) {
         stopLoop();
@@ -256,5 +293,7 @@ export default function Velaris() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="velaris-canvas" />;
+  return (
+    <canvas ref={canvasRef} aria-hidden="true" className="velaris-canvas" />
+  );
 }
