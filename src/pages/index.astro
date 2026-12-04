@@ -1,11 +1,6 @@
 ---
-import SiteFooter from "@/components/layout/SiteFooter.astro";
 import SiteHeader from "@/components/layout/SiteHeader.astro";
-import AboutSection from "@/components/sections/AboutSection.astro";
-import ContactCtaSection from "@/components/sections/ContactCtaSection.astro";
 import HeroSection from "@/components/sections/HeroSection.astro";
-import PortfolioSection from "@/components/sections/PortfolioSection.astro";
-import ProductsSection from "@/components/sections/ProductsSection.astro";
 import { SITE } from "@/data/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
@@ -14,10 +9,4 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
   <SiteHeader slot="header" />
 
   <HeroSection />
-  <AboutSection />
-  <ProductsSection />
-  <PortfolioSection />
-  <ContactCtaSection />
-
-  <SiteFooter slot="footer" />
 </BaseLayout>
