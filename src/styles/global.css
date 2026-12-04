@@ -100,13 +100,43 @@
   inset: 0;
   background-color: #06121a;
   background-image:
-    linear-gradient(180deg, transparent 10%, rgb(10 83 63 / 15%) 40%, transparent 76%),
-    repeating-linear-gradient(102deg, transparent 0 8%, rgb(35 161 119 / 10%) 9%, rgb(74 209 171 / 23%) 9.4%, transparent 10.1% 13%),
-    repeating-linear-gradient(78deg, transparent 0 16%, rgb(16 109 88 / 14%) 17%, transparent 19% 23%),
+    linear-gradient(
+      180deg,
+      transparent 10%,
+      rgb(10 83 63 / 15%) 40%,
+      transparent 76%
+    ),
+    repeating-linear-gradient(
+      102deg,
+      transparent 0 8%,
+      rgb(35 161 119 / 10%) 9%,
+      rgb(74 209 171 / 23%) 9.4%,
+      transparent 10.1% 13%
+    ),
+    repeating-linear-gradient(
+      78deg,
+      transparent 0 16%,
+      rgb(16 109 88 / 14%) 17%,
+      transparent 19% 23%
+    ),
     linear-gradient(180deg, #06121a 0%, #071d20 57%, #071511 100%);
-  background-size: 100% 100%, 150% 120%, 180% 110%, 100% 100%;
-  background-position: center, 48% 42%, 52% 38%, center;
-  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 78%, transparent 100%);
+  background-size:
+    100% 100%,
+    150% 120%,
+    180% 110%,
+    100% 100%;
+  background-position:
+    center,
+    48% 42%,
+    52% 38%,
+    center;
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 14%,
+    #000 78%,
+    transparent 100%
+  );
 }
 .aurora-fallback[hidden],
 .hero-art:has(.velaris-canvas[data-ready="true"]) .aurora-fallback {
@@ -170,15 +200,20 @@
   color: #f0fff8 !important;
   -webkit-backdrop-filter: blur(3px) saturate(175%) brightness(1.12);
   backdrop-filter: blur(3px) saturate(175%) brightness(1.12);
-  -webkit-backdrop-filter: url(#xrora-liquid-refraction) blur(3px) saturate(175%) brightness(1.12);
-  backdrop-filter: url(#xrora-liquid-refraction) blur(3px) saturate(175%) brightness(1.12);
+  -webkit-backdrop-filter: url(#xrora-liquid-refraction) blur(3px)
+    saturate(175%) brightness(1.12);
+  backdrop-filter: url(#xrora-liquid-refraction) blur(3px) saturate(175%)
+    brightness(1.12);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 68%),
     inset 0 -1px 0 rgb(159 246 219 / 26%),
     inset 1px 0 0 rgb(255 255 255 / 18%),
     0 10px 28px rgb(1 11 13 / 32%),
     0 0 18px rgb(95 230 190 / 10%);
-  transition: transform 220ms var(--xrora-ease-out), box-shadow 220ms ease, background-color 220ms ease;
+  transition:
+    transform 220ms var(--xrora-ease-out),
+    box-shadow 220ms ease,
+    background-color 220ms ease;
 }
 .hero-primary::before {
   position: absolute;
@@ -561,4 +596,301 @@ body.xrora-smooth-cursor-active input,
 body.xrora-smooth-cursor-active textarea,
 body.xrora-smooth-cursor-active [contenteditable="true"] {
   cursor: text !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Orizzonte: hero con aurora e montagne, sezioni a schede             */
+/* ------------------------------------------------------------------ */
+
+.oz-header {
+  position: absolute;
+  inset: 0 0 auto;
+  background: transparent;
+  color: #eef3f0;
+}
+.oz-header .theme-toggle,
+.oz-header .mobile-menu-toggle {
+  color: #eef3f0 !important;
+}
+.oz-header .mobile-nav {
+  background: #07101a;
+}
+.oz-header .mobile-nav-link {
+  color: #eef3f0;
+}
+.oz-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.oz-nav {
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 5%);
+  backdrop-filter: blur(10px);
+}
+.oz-nav a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0 1rem;
+  border-radius: 999px;
+  color: #cfdcd6;
+  font-size: 0.9rem;
+  transition:
+    background var(--xrora-dur-fast) ease,
+    color var(--xrora-dur-fast) ease;
+}
+.oz-nav a:hover {
+  background: rgb(255 255 255 / 8%);
+  color: #ffffff;
+}
+
+.oz-btn {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition:
+    transform var(--xrora-dur-fast) ease,
+    box-shadow var(--xrora-dur-fast) ease,
+    border-color var(--xrora-dur-fast) ease;
+}
+.oz-btn-white {
+  background: #ffffff;
+  color: #06131a;
+}
+.oz-btn-white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgb(100 255 190 / 30%);
+}
+.oz-btn-line {
+  border: 1px solid rgb(255 255 255 / 30%);
+  color: #eef3f0;
+}
+.oz-btn-line:hover {
+  border-color: #64ffbf;
+}
+
+.oz-hero {
+  --oz-hz: 66%;
+  --oz-fh: clamp(150px, 22vw, 340px);
+  height: 100svh;
+  min-height: 660px;
+  color: #eef3f0;
+  background: linear-gradient(
+    #04060f 0%,
+    #08182a 50%,
+    #0c2732 var(--oz-hz),
+    #03060b var(--oz-hz)
+  );
+}
+.oz-sky {
+  position: absolute;
+  inset: 0;
+}
+.oz-stars {
+  position: absolute;
+  inset: 0 0 40% 0;
+  background-image:
+    radial-gradient(1px 1px at 40px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 180px 140px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 300px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 420px 190px, #dff, transparent),
+    radial-gradient(1px 1px at 90px 210px, #fff, transparent);
+  background-size: 460px 230px;
+  animation: oz-twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes oz-twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+.oz-aurora {
+  position: absolute;
+  inset: 4% -10% auto;
+  height: 58%;
+  animation: oz-move 20s ease-in-out infinite alternate;
+}
+@keyframes oz-move {
+  to {
+    transform: translateX(4%) scaleY(1.08);
+  }
+}
+.oz-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0.85;
+  filter: blur(50px);
+}
+.oz-glow span {
+  position: absolute;
+  border-radius: 50%;
+}
+.oz-g1 {
+  inset: 40% auto auto 8%;
+  width: 45%;
+  height: 40%;
+  background: #34e3a2;
+}
+.oz-g2 {
+  inset: 25% auto auto 40%;
+  width: 35%;
+  height: 40%;
+  background: #33b8dc;
+  opacity: 0.75;
+}
+.oz-g3 {
+  inset: 8% auto auto 62%;
+  width: 32%;
+  height: 38%;
+  background: #8a6cf0;
+  opacity: 0.6;
+}
+.oz-rays {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 14px,
+    rgb(200 255 235 / 50%) 14px 16px,
+    transparent 16px 26px
+  );
+  mask-image: radial-gradient(50% 45% at 45% 55%, #000, transparent);
+  filter: blur(3px);
+}
+.oz-word {
+  position: absolute;
+  inset: auto 0 calc(100% - var(--oz-hz) + var(--oz-fh) * 0.62);
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 17vw;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  background: linear-gradient(#f0fffa 10%, rgb(100 255 190 / 20%) 90%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 30px rgb(100 255 190 / 30%));
+}
+.oz-defs {
+  position: absolute;
+}
+.oz-mountains {
+  position: absolute;
+  bottom: calc(100% - var(--oz-hz));
+  left: -2%;
+  width: 104%;
+}
+.oz-m1 {
+  height: var(--oz-fh);
+}
+.oz-mist {
+  height: calc(var(--oz-fh) * 0.7);
+  background: linear-gradient(
+    to top,
+    rgb(90 190 180 / 16%),
+    rgb(90 190 180 / 4%) 55%,
+    transparent
+  );
+  filter: blur(6px);
+}
+.oz-m2 {
+  height: calc(var(--oz-fh) * 0.66);
+}
+.oz-m3 {
+  height: calc(var(--oz-fh) * 0.34);
+}
+.oz-horizon,
+.oz-ground {
+  position: absolute;
+  inset: var(--oz-hz) 0 auto;
+}
+.oz-horizon {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(120 255 200 / 50%),
+    transparent
+  );
+}
+.oz-ground {
+  bottom: 0;
+  background: radial-gradient(
+    60% 50% at 40% 0%,
+    rgb(60 220 160 / 10%),
+    transparent 70%
+  );
+}
+.oz-text {
+  position: absolute;
+  inset: var(--oz-hz) 0 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+.oz-text-in {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.oz-title {
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.oz-title span {
+  background: linear-gradient(90deg, #64ffbf, #4de1ff);
+  background-clip: text;
+  color: transparent;
+}
+.oz-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .oz-header-cta {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .oz-hero {
+    --oz-hz: 58%;
+  }
+  .oz-word {
+    bottom: calc(100% - var(--oz-hz) + var(--oz-fh) * 0.7);
+    font-size: 20vw;
+  }
+  .oz-mountains {
+    left: -45%;
+    width: 190%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oz-aurora,
+  .oz-stars {
+    animation: none;
+  }
 }

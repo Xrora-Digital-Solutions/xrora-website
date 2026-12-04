@@ -9,6 +9,8 @@ export interface SiteConfig {
 export interface NavigationItem {
   readonly label: string;
   readonly href: string;
+  /** Opens in a new tab (external site). */
+  readonly external?: boolean;
 }
 
 export interface ContactConfig {
@@ -40,9 +42,13 @@ export const SITE: SiteConfig = {
 
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { label: "Chi siamo", href: "#chi-siamo" },
-  { label: "Sviluppo Web", href: "#sviluppo-web" },
-  { label: "Approccio", href: "#approccio" },
-  { label: "Visione", href: "#visione" },
+  { label: "Prodotti", href: "#prodotti" },
+  { label: "Portfolio", href: "#portfolio" },
+  {
+    label: "GitHub",
+    href: "https://github.com/Xrora-Digital-Solutions",
+    external: true,
+  },
 ];
 
 /**

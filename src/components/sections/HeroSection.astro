@@ -1,53 +1,72 @@
 ---
-import { AuroraText } from "@/components/magicui/aurora-text";
-import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button";
-import Velaris from "@/components/ui/velaris";
 import { HERO_CONTENT } from "@/data/homepage";
+import { MOUNTAINS_FAR, MOUNTAINS_MID, MOUNTAINS_NEAR } from "@/data/mountains";
 ---
 
 <section
   id="top"
   aria-labelledby="hero-heading"
-  class="hero-section relative isolate overflow-hidden"
+  class="oz-hero relative isolate overflow-hidden"
 >
-  <div class="hero-art" aria-hidden="true">
-    <div class="aurora-fallback" />
-    <Velaris client:load />
+  <div class="oz-sky" aria-hidden="true">
+    <div class="oz-stars"></div>
+    <div class="oz-aurora">
+      <div class="oz-glow">
+        <span class="oz-g1"></span>
+        <span class="oz-g2"></span>
+        <span class="oz-g3"></span>
+      </div>
+      <div class="oz-rays"></div>
+    </div>
+
+    <div class="oz-word">XRORA</div>
+
+    <svg class="oz-defs" width="0" height="0">
+      <defs>
+        <linearGradient id="oz-edge" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#64ffbf"></stop>
+          <stop offset=".6" stop-color="#4de1ff"></stop>
+          <stop offset="1" stop-color="#a98bff"></stop>
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg
+      class="oz-mountains oz-m1"
+      viewBox="0 0 1600 400"
+      preserveAspectRatio="none"
+      set:html={MOUNTAINS_FAR}
+    />
+    <div class="oz-mountains oz-mist"></div>
+    <svg
+      class="oz-mountains oz-m2"
+      viewBox="0 0 1600 400"
+      preserveAspectRatio="none"
+      set:html={MOUNTAINS_MID}
+    />
+    <svg
+      class="oz-mountains oz-m3"
+      viewBox="0 0 1600 400"
+      preserveAspectRatio="none"
+      set:html={MOUNTAINS_NEAR}
+    />
+    <div class="oz-ground"></div>
+    <div class="oz-horizon"></div>
   </div>
-  <svg class="liquid-glass-defs" aria-hidden="true" focusable="false">
-    <filter id="xrora-liquid-refraction" x="-15%" y="-30%" width="130%" height="160%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="1" seed="8" result="glass-map" />
-      <feGaussianBlur in="glass-map" stdDeviation="7" result="smooth-glass-map" />
-      <feDisplacementMap in="SourceGraphic" in2="smooth-glass-map" scale="18" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-  </svg>
-  <div class="hero-layout mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="hero-copy">
-      <h1 id="hero-heading" class="hero-title">
-        {HERO_CONTENT.titlePrefix}
+
+  <div class="oz-text">
+    <div class="oz-text-in mx-auto max-w-6xl px-5 sm:px-8">
+      <h1 id="hero-heading" class="oz-title">
+        {HERO_CONTENT.titleLine}
         <br />
-        prende{" "}
-        <AuroraText
-          className="aurora-word"
-          colors={["var(--xrora-aurora-green)", "var(--xrora-aurora-green)"]}
-          speed={0.45}
-        >
-          {HERO_CONTENT.titleHighlight}
-        </AuroraText>
+        {HERO_CONTENT.titlePrefix} <span>{HERO_CONTENT.titleHighlight}</span>
       </h1>
-      <div class="hero-bottom">
-        <p class="hero-description">{HERO_CONTENT.description}</p>
-        <div class="hero-actions">
-          <InteractiveHoverButton
-            href={HERO_CONTENT.primaryCta.href}
-            className="hero-primary"
-          >
-            {HERO_CONTENT.primaryCta.label}
-          </InteractiveHoverButton>
-          <a class="hero-link" href={HERO_CONTENT.secondaryCta.href}>
-            {HERO_CONTENT.secondaryCta.label} <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+      <div class="oz-buttons">
+        <a href={HERO_CONTENT.primaryCta.href} class="oz-btn oz-btn-white">
+          {HERO_CONTENT.primaryCta.label} <span aria-hidden="true">→</span>
+        </a>
+        <a href={HERO_CONTENT.secondaryCta.href} class="oz-btn oz-btn-line">
+          {HERO_CONTENT.secondaryCta.label}
+        </a>
       </div>
     </div>
   </div>

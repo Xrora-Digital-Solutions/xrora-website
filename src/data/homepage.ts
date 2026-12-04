@@ -6,12 +6,12 @@ export interface WebDevPillar {
 }
 
 export const HERO_CONTENT = {
-  titlePrefix: "Il web",
-  titleHighlight: "forma",
-  description:
-    "XRORA progetta e sviluppa siti e interfacce web, con attenzione a struttura, leggibilità e manutenzione.",
-  primaryCta: { label: "Scopri lo sviluppo web", href: "#sviluppo-web" },
-  secondaryCta: { label: "Il nostro metodo", href: "#approccio" },
+  titleLine: "Un nuovo orizzonte",
+  titlePrefix: "per il tuo",
+  titleHighlight: "software.",
+  primaryCta: { label: "Scopri i prodotti", href: "#prodotti" },
+  secondaryCta: { label: "Guarda il portfolio", href: "#portfolio" },
+  headerCta: { label: "Inizia un progetto", href: "#contatti" },
 } as const;
 
 export const ABOUT_CONTENT = {

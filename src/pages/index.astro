@@ -1,30 +1,12 @@
 ---
-import SiteFooter from "@/components/layout/SiteFooter.astro";
 import SiteHeader from "@/components/layout/SiteHeader.astro";
-import { ScrollProgress } from "@/components/magicui/scroll-progress";
-import { SmoothCursor } from "@/components/magicui/smooth-cursor";
-import AboutSection from "@/components/sections/AboutSection.astro";
-import ApproachSection from "@/components/sections/ApproachSection.astro";
 import HeroSection from "@/components/sections/HeroSection.astro";
-import VisionSection from "@/components/sections/VisionSection.astro";
-import WebDevSection from "@/components/sections/WebDevSection.astro";
 import { SITE } from "@/data/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
-<BaseLayout
-  title={`${SITE.name} — Sviluppo Web`}
-  description={SITE.description}
->
-  <ScrollProgress slot="top" client:load />
-  <SmoothCursor slot="top" client:load />
+<BaseLayout title={SITE.name} description={SITE.description}>
   <SiteHeader slot="header" />
 
   <HeroSection />
-  <AboutSection />
-  <WebDevSection />
-  <ApproachSection />
-  <VisionSection />
-
-  <SiteFooter slot="footer" />
 </BaseLayout>

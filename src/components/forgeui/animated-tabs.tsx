@@ -41,7 +41,10 @@ const AnimatedTabs = ({
     onTabChange?.(tab);
   };
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+  const handleKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    idx: number,
+  ) => {
     if (event.key === "ArrowRight") {
       event.preventDefault();
       const next = tabs[(idx + 1) % tabs.length];
