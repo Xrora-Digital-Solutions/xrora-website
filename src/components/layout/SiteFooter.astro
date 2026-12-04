@@ -15,17 +15,20 @@ const hasContactInfo =
       <a href="#top" class="wordmark-placeholder">
         {SITE.shortName}
       </a>
-      <p class="footer-subtitle">
-        {SITE.name}
-        <br />
-        Sviluppo Web
-      </p>
+      <p class="footer-subtitle">{SITE.name}</p>
     </div>
     <nav aria-label="Collegamenti rapidi">
       <ul class="footer-nav flex flex-wrap gap-x-6 gap-y-3">
         {NAVIGATION_ITEMS.map((item) => (
           <li>
-            <a href={item.href}>{item.label}</a>
+            <a
+              href={item.href}
+              {...(item.external
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+            >
+              {item.label}
+            </a>
           </li>
         ))}
       </ul>
