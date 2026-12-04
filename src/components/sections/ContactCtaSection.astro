@@ -1,26 +1,18 @@
 ---
-import ContactCtaAction from "@/components/sections/ContactCtaAction";
 import { CONTACT_CTA_CONTENT } from "@/data/homepage";
-import { CONTACT_CONFIG } from "@/data/site";
 ---
 
 <section
   id="contatti"
   aria-labelledby="contact-heading"
-  class="oz-block px-5 sm:px-8"
+  class="contact-section px-5 py-24 sm:px-8 lg:py-32"
 >
-  <div class="oz-contact mx-auto max-w-6xl">
-    <div>
-      <h2 id="contact-heading" class="oz-h2">
-        {CONTACT_CTA_CONTENT.heading}
-      </h2>
-      <p class="oz-contact-text">{CONTACT_CTA_CONTENT.text}</p>
-    </div>
-    <ContactCtaAction
-      client:visible
-      label={CONTACT_CTA_CONTENT.buttonLabel}
-      email={CONTACT_CONFIG.email}
-      pendingNotice={CONTACT_CTA_CONTENT.pendingNotice}
-    />
+  <div class="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_0.7fr] md:items-end">
+    <h2 id="contact-heading" class="contact-title">
+      Parliamo del tuo
+      <br />
+      progetto web
+    </h2>
+    <p class="contact-note">{CONTACT_CTA_CONTENT.pendingNotice}</p>
   </div>
 </section>
