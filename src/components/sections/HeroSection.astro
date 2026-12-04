@@ -1,53 +1,92 @@
 ---
-import { AuroraText } from "@/components/magicui/aurora-text";
-import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button";
-import Velaris from "@/components/ui/velaris";
 import { HERO_CONTENT } from "@/data/homepage";
+
+const ridgeFar =
+  "M0 130 L60 110 L95 120 L150 70 L190 95 L240 40 L285 80 L330 65 L380 115 L430 90 L480 120 L540 60 L575 75 L620 20 L670 70 L720 55 L770 100 L830 80 L880 110 L940 45 L985 70 L1030 30 L1080 85 L1130 70 L1180 105 L1240 60 L1290 90 L1340 75 L1400 110 L1440 95";
 ---
 
 <section
   id="top"
   aria-labelledby="hero-heading"
-  class="hero-section relative isolate overflow-hidden"
+  class="oz-hero relative isolate overflow-hidden"
 >
-  <div class="hero-art" aria-hidden="true">
-    <div class="aurora-fallback" />
-    <Velaris client:load />
+  <div class="oz-sky" aria-hidden="true">
+    <div class="oz-stars"></div>
+    <div class="oz-aurora">
+      <div class="oz-glow">
+        <span class="oz-g1"></span>
+        <span class="oz-g2"></span>
+        <span class="oz-g3"></span>
+      </div>
+      <div class="oz-rays"></div>
+    </div>
+
+    <div class="oz-word">XRORA</div>
+
+    <svg
+      class="oz-mountains oz-m1"
+      viewBox="0 0 1440 230"
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <linearGradient id="oz-f1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1b4252"></stop>
+          <stop offset="1" stop-color="#0a1c27"></stop>
+        </linearGradient>
+        <linearGradient id="oz-edge" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#64ffbf"></stop>
+          <stop offset=".6" stop-color="#4de1ff"></stop>
+          <stop offset="1" stop-color="#a98bff"></stop>
+        </linearGradient>
+      </defs>
+      <path d={`${ridgeFar} L1440 230 L0 230 Z`} fill="url(#oz-f1)"></path>
+      <path
+        d={ridgeFar}
+        fill="none"
+        stroke="url(#oz-edge)"
+        stroke-width="1.5"
+        opacity=".7"
+        vector-effect="non-scaling-stroke"
+      ></path>
+    </svg>
+    <svg
+      class="oz-mountains oz-m2"
+      viewBox="0 0 1440 150"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M0 150 L0 80 L110 50 L200 85 L320 35 L430 80 L540 55 L660 95 L780 40 L900 85 L1010 50 L1130 90 L1250 45 L1360 75 L1440 60 L1440 150 Z"
+        fill="#0b1f2a"
+      ></path>
+    </svg>
+    <svg
+      class="oz-mountains oz-m3"
+      viewBox="0 0 1440 80"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M0 80 L0 50 L150 30 L300 55 L470 25 L640 55 L800 30 L980 58 L1150 28 L1320 52 L1440 40 L1440 80 Z"
+        fill="#050d14"
+      ></path>
+    </svg>
+    <div class="oz-ground"></div>
+    <div class="oz-horizon"></div>
   </div>
-  <svg class="liquid-glass-defs" aria-hidden="true" focusable="false">
-    <filter id="xrora-liquid-refraction" x="-15%" y="-30%" width="130%" height="160%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="1" seed="8" result="glass-map" />
-      <feGaussianBlur in="glass-map" stdDeviation="7" result="smooth-glass-map" />
-      <feDisplacementMap in="SourceGraphic" in2="smooth-glass-map" scale="18" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-  </svg>
-  <div class="hero-layout mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="hero-copy">
-      <h1 id="hero-heading" class="hero-title">
-        {HERO_CONTENT.titlePrefix}
+
+  <div class="oz-text">
+    <div class="oz-text-in mx-auto max-w-6xl px-5 sm:px-8">
+      <h1 id="hero-heading" class="oz-title">
+        {HERO_CONTENT.titleLine}
         <br />
-        prende{" "}
-        <AuroraText
-          className="aurora-word"
-          colors={["var(--xrora-aurora-green)", "var(--xrora-aurora-green)"]}
-          speed={0.45}
-        >
-          {HERO_CONTENT.titleHighlight}
-        </AuroraText>
+        {HERO_CONTENT.titlePrefix} <span>{HERO_CONTENT.titleHighlight}</span>
       </h1>
-      <div class="hero-bottom">
-        <p class="hero-description">{HERO_CONTENT.description}</p>
-        <div class="hero-actions">
-          <InteractiveHoverButton
-            href={HERO_CONTENT.primaryCta.href}
-            className="hero-primary"
-          >
-            {HERO_CONTENT.primaryCta.label}
-          </InteractiveHoverButton>
-          <a class="hero-link" href={HERO_CONTENT.secondaryCta.href}>
-            {HERO_CONTENT.secondaryCta.label} <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+      <div class="oz-buttons">
+        <a href={HERO_CONTENT.primaryCta.href} class="oz-btn oz-btn-white">
+          {HERO_CONTENT.primaryCta.label} <span aria-hidden="true">→</span>
+        </a>
+        <a href={HERO_CONTENT.secondaryCta.href} class="oz-btn oz-btn-line">
+          {HERO_CONTENT.secondaryCta.label}
+        </a>
       </div>
     </div>
   </div>

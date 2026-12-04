@@ -1,34 +1,20 @@
 ---
-import TextReveal from "@/components/forgeui/text-reveal";
-import { TextAnimate } from "@/components/magicui/text-animate";
 import { ABOUT_CONTENT } from "@/data/homepage";
 ---
 
 <section
   id="chi-siamo"
   aria-labelledby="about-heading"
-  class="section-pad about-section px-5 sm:px-8"
+  class="oz-block px-5 sm:px-8"
 >
-  <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-[0.55fr_1.45fr] md:gap-16">
-    <p class="section-side-note">XRORA Digital Solutions</p>
-    <div class="about-copy">
-      <TextAnimate
-        client:visible
-        as="h2"
-        text={ABOUT_CONTENT.heading}
-        id="about-heading"
-        animation="slideUp"
-        by="word"
-        once={true}
-        className="editorial-heading"
-      />
-      <TextReveal
-        client:visible
-        text={ABOUT_CONTENT.revealText}
-        className="about-lead"
-      />
-      <div class="about-details">
-        {ABOUT_CONTENT.details.map((paragraph) => (
+  <div class="mx-auto max-w-6xl">
+    <p class="oz-label">{ABOUT_CONTENT.label}</p>
+    <div class="oz-two">
+      <h2 id="about-heading" class="oz-h2">
+        {ABOUT_CONTENT.heading}
+      </h2>
+      <div class="oz-two-text">
+        {ABOUT_CONTENT.paragraphs.map((paragraph) => (
           <p>{paragraph}</p>
         ))}
       </div>
