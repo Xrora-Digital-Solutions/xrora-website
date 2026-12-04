@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.describe("XRORA Homepage", () => {
-  test("renders all sections, supports theme persistence, tabs, and passes axe-core in both themes", async ({
+  test("renders all sections, supports theme persistence, and passes axe-core in both themes", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -19,9 +19,9 @@ test.describe("XRORA Homepage", () => {
     for (const id of [
       "#top",
       "#chi-siamo",
-      "#sviluppo-web",
-      "#approccio",
-      "#visione",
+      "#prodotti",
+      "#portfolio",
+      "#contatti",
     ]) {
       await expect(page.locator(id)).toBeVisible();
     }
@@ -38,13 +38,6 @@ test.describe("XRORA Homepage", () => {
 
     await page.reload();
     await expect(themeButton).toContainText(toggledLabel.trim());
-
-    const approachTab = page.getByRole("tab", { name: "Direzione futura" });
-    await approachTab.click();
-    await expect(approachTab).toHaveAttribute("aria-selected", "true");
-    await expect(
-      page.getByText("Evoluzione verso Soluzioni Software"),
-    ).toBeVisible();
 
     const a11yCurrent = await new AxeBuilder({ page }).analyze();
     expect(a11yCurrent.violations).toEqual([]);
