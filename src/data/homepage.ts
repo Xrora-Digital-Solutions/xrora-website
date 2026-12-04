@@ -6,22 +6,76 @@ export interface WebDevPillar {
 }
 
 export const HERO_CONTENT = {
-  titlePrefix: "Il web",
-  titleHighlight: "forma",
-  description:
-    "XRORA progetta e sviluppa siti e interfacce web, con attenzione a struttura, leggibilità e manutenzione.",
-  primaryCta: { label: "Scopri lo sviluppo web", href: "#sviluppo-web" },
-  secondaryCta: { label: "Il nostro metodo", href: "#approccio" },
+  titleLine: "Un nuovo orizzonte",
+  titlePrefix: "per il tuo",
+  titleHighlight: "software.",
+  primaryCta: { label: "Scopri i prodotti", href: "#prodotti" },
+  secondaryCta: { label: "Guarda il portfolio", href: "#portfolio" },
+  headerCta: { label: "Inizia un progetto", href: "#contatti" },
 } as const;
 
 export const ABOUT_CONTENT = {
-  heading: "Progetti web, pensati per durare",
-  revealText:
-    "XRORA traduce esigenze e contenuti in pagine web curate nella struttura, nell’interazione e nel tempo.",
-  details: [
-    "Il lavoro privilegia codice leggibile e una struttura che resta comprensibile.",
-    "Ogni interfaccia è progettata per adattarsi a schermi diversi e rendere chiaro il contenuto.",
+  label: "Chi siamo",
+  heading: "Prodotti digitali chiari, solidi e pensati per durare.",
+  paragraphs: [
+    "XRORA nasce per dare a imprese e professionisti un partner tecnico affidabile: qualcuno che ascolta, progetta con metodo e scrive codice che si può leggere, mantenere e far crescere.",
+    "Lavoriamo su siti, applicazioni web e interfacce, dal primo schema fino alla messa online e oltre.",
   ],
+} as const;
+
+export interface ProductItem {
+  readonly title: string;
+  readonly description: string;
+  readonly icon: "site" | "app" | "ui" | "care";
+}
+
+export const PRODUCTS_CONTENT = {
+  label: "Prodotti",
+  heading: "Cosa realizziamo",
+  intro: "Ogni progetto parte da cosa deve fare, non da come deve apparire.",
+  items: [
+    {
+      title: "Siti web",
+      description:
+        "Siti istituzionali e vetrine veloci, accessibili e facili da aggiornare.",
+      icon: "site",
+    },
+    {
+      title: "Applicazioni web",
+      description:
+        "Gestionali, aree riservate e strumenti su misura per il tuo lavoro.",
+      icon: "app",
+    },
+    {
+      title: "Interfacce",
+      description:
+        "Schermate e componenti coerenti, leggibili e piacevoli da usare.",
+      icon: "ui",
+    },
+    {
+      title: "Manutenzione",
+      description:
+        "Aggiornamenti, sicurezza e nuove funzioni anche dopo il lancio.",
+      icon: "care",
+    },
+  ] satisfies readonly ProductItem[],
+} as const;
+
+export interface PortfolioProject {
+  readonly title: string;
+  readonly description: string;
+  readonly href: string;
+}
+
+export const PORTFOLIO_CONTENT = {
+  label: "Portfolio",
+  heading: "Lavori selezionati",
+  intro: "Una selezione dei progetti realizzati.",
+  /** Only verified, published projects. Empty slots show "In arrivo". */
+  projects: [] as readonly PortfolioProject[],
+  placeholderSlots: 3,
+  placeholderTitle: "Progetto in arrivo",
+  placeholderDescription: "Presto qui un nuovo lavoro.",
 } as const;
 
 export const WEB_DEV_CONTENT = {
@@ -105,6 +159,9 @@ export const VISION_CONTENT = {
 } as const;
 
 export const CONTACT_CTA_CONTENT = {
+  heading: "Hai un progetto in mente?",
+  text: "Raccontacelo: ti rispondiamo con una prima idea di percorso, tempi e costi.",
+  buttonLabel: "Scrivici",
   pendingNotice:
     "I riferimenti di contatto ufficiali non sono ancora configurati.",
 } as const;
