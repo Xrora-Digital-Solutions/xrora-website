@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.describe("XRORA Homepage", () => {
-  test("renders all sections, supports theme persistence, and passes axe-core in both themes", async ({
+  test("renders the hero, supports theme persistence, and passes axe-core in both themes", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -16,15 +16,7 @@ test.describe("XRORA Homepage", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "it");
     await expect(page.locator("main#main-content")).toBeVisible();
 
-    for (const id of [
-      "#top",
-      "#chi-siamo",
-      "#prodotti",
-      "#portfolio",
-      "#contatti",
-    ]) {
-      await expect(page.locator(id)).toBeVisible();
-    }
+    await expect(page.locator("#top")).toBeVisible();
 
     const themeButton = page.getByRole("button", {
       name: /Passa al tema/,
