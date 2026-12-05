@@ -1085,3 +1085,68 @@ body.xrora-smooth-cursor-active [contenteditable="true"] {
 @media (prefers-reduced-motion: reduce) {
   .oz-landscape { animation: none; transform: none; }
 }
+
+
+/* Mountain foreground mask: the ridge physically occludes the XRORA wordmark. */
+.oz-sky { isolation: isolate; }
+.oz-landscape { z-index: 0; }
+.oz-landscape-fade { z-index: 1; }
+.oz-word {
+  z-index: 2;
+  top: clamp(105px, 17vh, 185px);
+}
+.oz-landscape-foreground {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  pointer-events: none;
+  clip-path: polygon(
+    0 42%,
+    8% 37%,
+    14% 41%,
+    20% 46%,
+    27% 43%,
+    35% 37%,
+    43% 42%,
+    51% 37%,
+    63% 30%,
+    70% 39%,
+    78% 36%,
+    86% 41%,
+    93% 38%,
+    100% 41%,
+    100% 100%,
+    0 100%
+  );
+  animation: oz-landscape-drift 32s ease-in-out infinite alternate;
+}
+.oz-text { z-index: 4; }
+
+@media (max-width: 760px) {
+  .oz-word { top: clamp(150px, 23vh, 230px); }
+  .oz-landscape-foreground {
+    object-position: 52% 25%;
+    clip-path: polygon(
+      0 43%,
+      8% 39%,
+      17% 44%,
+      25% 45%,
+      35% 39%,
+      45% 42%,
+      57% 32%,
+      68% 40%,
+      78% 38%,
+      88% 42%,
+      100% 40%,
+      100% 100%,
+      0 100%
+    );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oz-landscape-foreground { animation: none; transform: none; }
+}
