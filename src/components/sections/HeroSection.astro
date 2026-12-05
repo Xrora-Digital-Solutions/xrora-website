@@ -1,6 +1,5 @@
 ---
 import { HERO_CONTENT } from "@/data/homepage";
-import { MOUNTAINS_FAR, MOUNTAINS_MID, MOUNTAINS_NEAR } from "@/data/mountains";
 ---
 
 <section
@@ -9,48 +8,15 @@ import { MOUNTAINS_FAR, MOUNTAINS_MID, MOUNTAINS_NEAR } from "@/data/mountains";
   class="oz-hero relative isolate overflow-hidden"
 >
   <div class="oz-sky" aria-hidden="true">
-    <div class="oz-stars"></div>
-    <div class="oz-aurora">
-      <div class="oz-glow">
-        <span class="oz-g1"></span>
-        <span class="oz-g2"></span>
-        <span class="oz-g3"></span>
-      </div>
-      <div class="oz-rays"></div>
-    </div>
-
+    <img
+      class="oz-landscape"
+      src={`${import.meta.env.BASE_URL}images/hero-mountains.webp`}
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="oz-landscape-fade"></div>
     <div class="oz-word">XRORA</div>
-
-    <svg class="oz-defs" width="0" height="0">
-      <defs>
-        <linearGradient id="oz-edge" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#64ffbf"></stop>
-          <stop offset=".6" stop-color="#4de1ff"></stop>
-          <stop offset="1" stop-color="#a98bff"></stop>
-        </linearGradient>
-      </defs>
-    </svg>
-    <svg
-      class="oz-mountains oz-m1"
-      viewBox="0 0 1600 400"
-      preserveAspectRatio="none"
-      set:html={MOUNTAINS_FAR}
-    />
-    <div class="oz-mountains oz-mist"></div>
-    <svg
-      class="oz-mountains oz-m2"
-      viewBox="0 0 1600 400"
-      preserveAspectRatio="none"
-      set:html={MOUNTAINS_MID}
-    />
-    <svg
-      class="oz-mountains oz-m3"
-      viewBox="0 0 1600 400"
-      preserveAspectRatio="none"
-      set:html={MOUNTAINS_NEAR}
-    />
-    <div class="oz-ground"></div>
-    <div class="oz-horizon"></div>
   </div>
 
   <div class="oz-text">
