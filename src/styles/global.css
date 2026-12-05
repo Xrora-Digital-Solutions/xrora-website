@@ -894,3 +894,196 @@ body.xrora-smooth-cursor-active [contenteditable="true"] {
     animation: none;
   }
 }
+
+
+/* XRORA cinematic hero refresh */
+@import url("https://fonts.googleapis.com/css2?family=Climate+Crisis&display=swap");
+
+.oz-hero {
+  --oz-hz: 69%;
+  min-height: 660px;
+  height: 100svh;
+  background: #030811;
+}
+
+.oz-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgb(10 67 72 / 22%), transparent 58%),
+    #030811;
+}
+
+.oz-landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  transform: scale(1.015);
+  animation: oz-landscape-drift 32s ease-in-out infinite alternate;
+}
+
+.oz-landscape-fade {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(3 8 17 / 8%) 38%,
+    rgb(3 8 17 / 72%) 76%,
+    #030811 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes oz-landscape-drift {
+  from { transform: scale(1.015) translate3d(0, 0, 0); }
+  to { transform: scale(1.07) translate3d(-0.45%, -0.3%, 0); }
+}
+
+.oz-word {
+  position: absolute;
+  top: clamp(105px, 17vh, 185px);
+  left: 50%;
+  width: max-content;
+  max-width: 96vw;
+  transform: translateX(-50%);
+  color: #eafff8;
+  font-family: "Climate Crisis", Impact, sans-serif;
+  font-size: clamp(5.5rem, 17vw, 18rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #f3fffc 6%, #b8fff0 54%, #46dcb8 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 10px 34px rgb(34 224 179 / 20%));
+  pointer-events: none;
+}
+
+.oz-text {
+  position: absolute;
+  inset: var(--oz-hz) 0 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, rgb(3 8 17 / 0%), #030811 48%);
+}
+
+.oz-title {
+  max-width: 12.5em;
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: clamp(1.9rem, 3.35vw, 3.2rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.oz-title span {
+  background: linear-gradient(90deg, #64ffbf, #4de1ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.oz-nav {
+  border: 1px solid rgb(226 255 248 / 22%);
+  background: linear-gradient(135deg, rgb(231 255 250 / 12%), rgb(157 201 219 / 5%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), 0 12px 36px rgb(0 0 0 / 18%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  backdrop-filter: blur(18px) saturate(155%);
+}
+
+.oz-nav a {
+  transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.oz-nav a:hover {
+  background: rgb(235 255 249 / 13%);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.oz-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 48px;
+  border: 1px solid rgb(220 255 247 / 28%);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgb(231 255 250 / 16%), rgb(134 178 207 / 7%));
+  color: #f3fffb;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 30%),
+    inset 0 -1px 0 rgb(255 255 255 / 7%),
+    0 10px 30px rgb(0 0 0 / 22%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(165%);
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1), border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.oz-btn::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgb(100 255 191 / 15%), transparent 48%, rgb(169 139 255 / 14%));
+  content: "";
+  opacity: .8;
+  transition: opacity 220ms ease;
+}
+
+.oz-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgb(199 255 241 / 55%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 42%), 0 14px 36px rgb(0 0 0 / 30%), 0 0 24px rgb(74 226 190 / 12%);
+}
+
+.oz-btn:hover::before { opacity: 1; }
+
+.oz-btn-white {
+  color: #f5fffb;
+  background: linear-gradient(125deg, rgb(77 225 190 / 25%), rgb(102 149 198 / 14%) 56%, rgb(169 139 255 / 20%));
+  border-color: rgb(211 255 246 / 44%);
+}
+
+.oz-btn-line {
+  color: #eef9f5;
+  background: rgb(9 19 29 / 30%);
+}
+
+.oz-header-cta {
+  background: linear-gradient(120deg, rgb(77 225 190 / 24%), rgb(102 149 198 / 13%) 58%, rgb(169 139 255 / 22%));
+}
+
+.oz-header .mobile-nav {
+  border: 1px solid rgb(226 255 248 / 16%);
+  border-radius: 0 0 1.25rem 1.25rem;
+  background: rgb(4 12 22 / 88%);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+@media (max-width: 760px) {
+  .oz-hero { --oz-hz: 65%; }
+  .oz-landscape { object-position: 52% 25%; }
+  .oz-word {
+    top: clamp(150px, 23vh, 230px);
+    font-size: clamp(4.5rem, 18vw, 8rem);
+    letter-spacing: -0.065em;
+  }
+  .oz-title { font-size: clamp(1.8rem, 7vw, 2.6rem); }
+  .oz-text-in { align-content: center; }
+  .oz-buttons { gap: .6rem; }
+  .oz-btn { min-height: 44px; padding-inline: 1rem; font-size: .85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oz-landscape { animation: none; transform: none; }
+}
