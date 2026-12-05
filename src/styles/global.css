@@ -897,8 +897,6 @@ body.xrora-smooth-cursor-active [contenteditable="true"] {
 
 
 /* XRORA cinematic hero refresh */
-@import url("https://fonts.googleapis.com/css2?family=Climate+Crisis&display=swap");
-
 .oz-hero {
   --oz-hz: 69%;
   min-height: 660px;
