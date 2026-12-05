@@ -1150,3 +1150,20 @@ body.xrora-smooth-cursor-active [contenteditable="true"] {
 @media (prefers-reduced-motion: reduce) {
   .oz-landscape-foreground { animation: none; transform: none; }
 }
+
+
+/* Precision foreground layer: use the matching alpha-cut image, not a polygon. */
+.oz-landscape-foreground {
+  clip-path: none !important;
+  object-fit: cover;
+  object-position: center 28%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+@media (max-width: 760px) {
+  .oz-landscape-foreground {
+    object-position: 52% 25%;
+  }
+}
