@@ -1,0 +1,61 @@
+---
+import SiteFooter from "@/components/layout/SiteFooter.astro";
+import SiteHeader from "@/components/layout/SiteHeader.astro";
+import ContactForm from "@/components/pages/ContactForm.astro";
+import PageHeader from "@/components/pages/PageHeader.astro";
+import { CONTACT_PAGE } from "@/data/pages";
+import { CONTACT_CONFIG, SITE } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title={`${CONTACT_PAGE.title} — ${SITE.name}`}
+  description={CONTACT_PAGE.intro}
+>
+  <SiteHeader slot="header" />
+
+  <PageHeader title={CONTACT_PAGE.title} intro={CONTACT_PAGE.intro} />
+
+  <section class="oz-block px-5 sm:px-8" aria-labelledby="form-h">
+    <div class="oz-contact-grid mx-auto max-w-6xl">
+      <div>
+        <h2 id="form-h" class="oz-h3">
+          {CONTACT_PAGE.form.heading}
+        </h2>
+        <ContactForm />
+      </div>
+      <aside class="oz-contact-side">
+        <div class="oz-card">
+          <h2 class="oz-h3">{CONTACT_PAGE.email.heading}</h2>
+          {CONTACT_CONFIG.email ? (
+            <p>
+              <a href={`mailto:${CONTACT_CONFIG.email}`}>
+                {CONTACT_CONFIG.email}
+              </a>
+            </p>
+          ) : (
+            <p>{CONTACT_PAGE.email.pending}</p>
+          )}
+        </div>
+        <div class="oz-card">
+          <h2 class="oz-h3">{CONTACT_PAGE.social.heading}</h2>
+          {CONTACT_CONFIG.socialLinks.length > 0 ? (
+            <ul class="oz-footer-list">
+              {CONTACT_CONFIG.socialLinks.map((s) => (
+                <li>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>{CONTACT_PAGE.social.pending}</p>
+          )}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <SiteFooter slot="footer" />
+</BaseLayout>

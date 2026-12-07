@@ -1,0 +1,96 @@
+---
+import { CONTACT_PAGE } from "@/data/pages";
+import { CONTACT_CONFIG } from "@/data/site";
+import { withBase } from "@/lib/url";
+
+const f = CONTACT_PAGE.form;
+const configured = Boolean(CONTACT_CONFIG.formEndpoint || CONTACT_CONFIG.email);
+---
+
+<form
+  id="contact-form"
+  class="oz-form"
+  novalidate
+  data-endpoint={CONTACT_CONFIG.formEndpoint ?? ""}
+  data-email={CONTACT_CONFIG.email ?? ""}
+  data-sending={f.sending}
+  data-success={f.success}
+  data-error={f.error}
+  data-mailto={f.mailtoNotice}
+  data-pending={f.pending}
+>
+  <div class="oz-field">
+    <label for="cf-name">{f.nameLabel}</label>
+    <input id="cf-name" name="nome" type="text" autocomplete="name" required />
+  </div>
+  <div class="oz-field">
+    <label for="cf-email">{f.emailLabel}</label>
+    <input
+      id="cf-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+    />
+  </div>
+  <div class="oz-field">
+    <label for="cf-message">{f.messageLabel}</label>
+    <textarea id="cf-message" name="messaggio" rows="6" required></textarea>
+  </div>
+  <label class="oz-check">
+    <input type="checkbox" name="privacy" required />
+    <span>
+      {`${f.consentLabel} `}
+      <a href={withBase("/privacy-policy/")}>{f.consentLink}</a>
+    </span>
+  </label>
+  <button type="submit" class="oz-btn oz-btn-accent">
+    {f.submit}
+  </button>
+  <p id="cf-status" class="oz-form-status" role="status" aria-live="polite">
+    {configured ? "" : f.pending}
+  </p>
+</form>
+
+<script>
+  const form = document.getElementById(
+    "contact-form",
+  ) as HTMLFormElement | null;
+  const status = document.getElementById("cf-status");
+  if (form && status) {
+    const d = form.dataset;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const data = new FormData(form);
+      if (d.endpoint) {
+        status.textContent = d.sending ?? "";
+        try {
+          const res = await fetch(d.endpoint, {
+            method: "POST",
+            body: data,
+            headers: { Accept: "application/json" },
+          });
+          status.textContent = (res.ok ? d.success : d.error) ?? "";
+          if (res.ok) form.reset();
+        } catch {
+          status.textContent = d.error ?? "";
+        }
+      } else if (d.email) {
+        const subject = encodeURIComponent(
+          `Contatto dal sito: ${data.get("nome")}`,
+        );
+        const body = encodeURIComponent(
+          `${data.get("messaggio")}\n\n${data.get("nome")} — ${data.get("email")}`,
+        );
+        status.textContent = d.mailto ?? "";
+        window.location.href = `mailto:${d.email}?subject=${subject}&body=${body}`;
+      } else {
+        status.textContent = d.pending ?? "";
+      }
+    });
+  }
+</script>

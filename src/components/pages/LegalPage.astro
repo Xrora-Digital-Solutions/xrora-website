@@ -1,0 +1,52 @@
+---
+import { getEntry, render } from "astro:content";
+import SiteFooter from "@/components/layout/SiteFooter.astro";
+import SiteHeader from "@/components/layout/SiteHeader.astro";
+import PageHeader from "@/components/pages/PageHeader.astro";
+import { LEGAL_PAGE } from "@/data/pages";
+import { SITE } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+interface Props {
+  /** File name in src/content/legal without ".md". */
+  id: string;
+  fallbackTitle: string;
+}
+
+const { id, fallbackTitle } = Astro.props;
+const entry = await getEntry("legal", id);
+const rendered = entry ? await render(entry) : null;
+const title = entry?.data.title ?? fallbackTitle;
+const updated = entry?.data.updatedAt?.toLocaleDateString("it-IT", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<BaseLayout
+  title={`${title} — ${SITE.name}`}
+  description={entry?.data.description ?? title}
+>
+  <SiteHeader slot="header" />
+
+  <PageHeader title={title}>
+    {updated && (
+      <p class="oz-status">
+        {LEGAL_PAGE.updatedLabel}: {updated}
+      </p>
+    )}
+  </PageHeader>
+
+  <article class="oz-block px-5 sm:px-8">
+    <div class="oz-prose mx-auto max-w-3xl">
+      {rendered ? (
+        <rendered.Content />
+      ) : (
+        <p class="oz-empty">{LEGAL_PAGE.pending}</p>
+      )}
+    </div>
+  </article>
+
+  <SiteFooter slot="footer" />
+</BaseLayout>

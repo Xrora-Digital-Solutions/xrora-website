@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { PRODUCTS_PAGE } from "@/data/pages";
+import { productUrl } from "@/lib/products";
+import { withBase } from "@/lib/url";
+
+interface Props {
+  product: CollectionEntry<"products">;
+}
+
+const { product } = Astro.props;
+const { title, summary, category, status } = product.data;
+---
+
+<a href={withBase(productUrl(product))} class="oz-card oz-product-card">
+  <span class="oz-tag">{category}</span>
+  <h3>{title}</h3>
+  <p>{summary}</p>
+  <span class="oz-card-foot">
+    <span>{PRODUCTS_PAGE.statusLabels[status]}</span>
+    <span aria-hidden="true">→</span>
+  </span>
+</a>

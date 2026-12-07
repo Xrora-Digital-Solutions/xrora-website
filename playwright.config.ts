@@ -7,7 +7,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: "list",
   use: {
-    baseURL: "http://localhost:4321",
+    baseURL: "http://localhost:4321/xrora-website/",
     trace: "on-first-retry",
   },
   projects: [
@@ -18,7 +18,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run preview",
-    url: "http://localhost:4321",
+    url: "http://localhost:4321/xrora-website/",
     reuseExistingServer: !process.env.CI,
   },
 });

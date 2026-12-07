@@ -1,12 +1,17 @@
 ---
+import SiteFooter from "@/components/layout/SiteFooter.astro";
 import SiteHeader from "@/components/layout/SiteHeader.astro";
+import HomeSections from "@/components/pages/HomeSections.astro";
 import HeroSection from "@/components/sections/HeroSection.astro";
 import { SITE } from "@/data/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title={SITE.name} description={SITE.description}>
-  <SiteHeader slot="header" />
+  <SiteHeader slot="header" overlay />
 
   <HeroSection />
+  <HomeSections />
+
+  <SiteFooter slot="footer" />
 </BaseLayout>
