@@ -24,6 +24,11 @@ export interface ContactConfig {
     readonly label: string;
     readonly href: string;
   }[];
+  /**
+   * Optional form endpoint (e.g. a Formspree URL) that accepts POST requests.
+   * When null the contact form falls back to the email, if configured.
+   */
+  readonly formEndpoint: string | null;
 }
 
 export interface LegalLink {
@@ -41,9 +46,9 @@ export const SITE: SiteConfig = {
 };
 
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
-  { label: "Chi siamo", href: "#chi-siamo" },
-  { label: "Prodotti", href: "#prodotti" },
-  { label: "Portfolio", href: "#portfolio" },
+  { label: "Prodotti", href: "/prodotti/" },
+  { label: "Chi siamo", href: "/chi-siamo/" },
+  { label: "Contatti", href: "/contatti/" },
   {
     label: "GitHub",
     href: "https://github.com/Xrora-Digital-Solutions",
@@ -58,9 +63,13 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
 export const CONTACT_CONFIG: ContactConfig = {
   email: null,
   socialLinks: [],
+  formEndpoint: null,
 };
 
 /**
  * Verified legal links only (populated when legal pages/routes are approved).
  */
-export const LEGAL_LINKS: readonly LegalLink[] = [];
+export const LEGAL_LINKS: readonly LegalLink[] = [
+  { label: "Privacy Policy", href: "/privacy-policy/" },
+  { label: "Cookie Policy", href: "/cookie-policy/" },
+];

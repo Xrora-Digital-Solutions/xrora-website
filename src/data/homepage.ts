@@ -9,9 +9,9 @@ export const HERO_CONTENT = {
   titleLine: "Un nuovo orizzonte",
   titlePrefix: "per il tuo",
   titleHighlight: "software.",
-  primaryCta: { label: "Scopri i prodotti", href: "#prodotti" },
-  secondaryCta: { label: "Guarda il portfolio", href: "#portfolio" },
-  headerCta: { label: "Inizia un progetto", href: "#contatti" },
+  primaryCta: { label: "Scopri i prodotti", href: "/prodotti/" },
+  secondaryCta: { label: "Contattaci", href: "/contatti/" },
+  headerCta: { label: "Inizia un progetto", href: "/contatti/" },
 } as const;
 
 export const ABOUT_CONTENT = {
