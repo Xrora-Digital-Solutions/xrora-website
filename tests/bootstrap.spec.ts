@@ -10,7 +10,7 @@ test.describe("XRORA Homepage", () => {
       if (msg.type() === "error") consoleErrors.push(msg.text());
     });
 
-    const response = await page.goto("/");
+    const response = await page.goto("./");
     expect(response?.status()).toBe(200);
 
     await expect(page.locator("html")).toHaveAttribute("lang", "it");
@@ -23,13 +23,17 @@ test.describe("XRORA Homepage", () => {
     });
     await expect(themeButton).toBeVisible();
 
-    const initialLabel = await themeButton.innerText();
+    const html = page.locator("html");
+    const wasDark = await html.evaluate((el) => el.classList.contains("dark"));
     await themeButton.click();
-    const toggledLabel = await themeButton.innerText();
-    expect(toggledLabel).not.toBe(initialLabel);
+    await expect
+      .poll(() => html.evaluate((el) => el.classList.contains("dark")))
+      .toBe(!wasDark);
 
     await page.reload();
-    await expect(themeButton).toContainText(toggledLabel.trim());
+    await expect
+      .poll(() => html.evaluate((el) => el.classList.contains("dark")))
+      .toBe(!wasDark);
 
     const a11yCurrent = await new AxeBuilder({ page }).analyze();
     expect(a11yCurrent.violations).toEqual([]);
@@ -40,4 +44,24 @@ test.describe("XRORA Homepage", () => {
 
     expect(consoleErrors).toEqual([]);
   });
+});
+
+test.describe("XRORA pagine interne", () => {
+  for (const [path, heading] of [
+    ["prodotti/", "Prodotti"],
+    ["chi-siamo/", "Chi siamo"],
+    ["contatti/", "Contatti"],
+    ["privacy-policy/", "Privacy Policy"],
+    ["cookie-policy/", "Cookie Policy"],
+  ] as const) {
+    test(`/${path} si apre e passa axe-core`, async ({ page }) => {
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(200);
+      await expect(
+        page.getByRole("heading", { level: 1, name: heading }),
+      ).toBeVisible();
+      const results = await new AxeBuilder({ page }).analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
 });
