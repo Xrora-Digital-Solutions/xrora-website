@@ -1,0 +1,29 @@
+---
+import SiteFooter from "@/components/layout/SiteFooter.astro";
+import SiteHeader from "@/components/layout/SiteHeader.astro";
+import PageHeader from "@/components/pages/PageHeader.astro";
+import { SITE } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { withBase } from "@/lib/url";
+---
+
+<BaseLayout
+  title={`Pagina non trovata — ${SITE.name}`}
+  description="La pagina cercata non esiste."
+>
+  <SiteHeader slot="header" />
+
+  <PageHeader
+    label="Errore 404"
+    title="Pagina non trovata"
+    intro="L'indirizzo potrebbe essere sbagliato o la pagina potrebbe essere stata spostata."
+  >
+    <div class="oz-chips">
+      <a href={withBase("/")}>Torna alla home</a>
+      <a href={withBase("/prodotti/")}>Prodotti</a>
+      <a href={withBase("/contatti/")}>Contatti</a>
+    </div>
+  </PageHeader>
+
+  <SiteFooter slot="footer" />
+</BaseLayout>
