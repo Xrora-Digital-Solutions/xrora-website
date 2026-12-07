@@ -731,6 +731,22 @@ body.xrora-smooth-cursor-active [contenteditable="true"] {
     transform: translateX(4%) scaleY(1.08);
   }
 }
+.oz-aurora-gl {
+  position: absolute;
+  inset: 0 0 calc(100% - var(--oz-hz)) 0;
+  width: 100%;
+  height: var(--oz-hz);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+.oz-has-gl .oz-aurora-gl {
+  opacity: 1;
+}
+.oz-has-gl .oz-aurora {
+  display: none;
+}
 .oz-glow {
   position: absolute;
   inset: 0;
@@ -1272,6 +1288,39 @@ a.oz-card:hover {
 }
 .oz-prose a {
   color: var(--xrora-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.oz-prose strong {
+  color: var(--xrora-text);
+  font-weight: 650;
+}
+.oz-prose h3 {
+  font-size: 1.15rem;
+}
+.oz-prose table {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.oz-prose :where(th, td) {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--xrora-border);
+  text-align: left;
+  vertical-align: top;
+}
+.oz-prose th {
+  color: var(--xrora-text);
+  font-weight: 650;
+}
+.oz-prose code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  background: var(--xrora-surface);
+  font-size: 0.9em;
 }
 .oz-product-image {
   width: 100%;
@@ -1290,6 +1339,9 @@ a.oz-card:hover {
   padding-block: 3.5rem 2.5rem;
 }
 .oz-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   color: var(--xrora-text);
   font-family: var(--font-heading);
   font-size: 1.15rem;
