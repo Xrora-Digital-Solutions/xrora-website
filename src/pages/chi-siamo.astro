@@ -1,0 +1,105 @@
+---
+import SiteFooter from "@/components/layout/SiteFooter.astro";
+import SiteHeader from "@/components/layout/SiteHeader.astro";
+import PageHeader from "@/components/pages/PageHeader.astro";
+import { ABOUT_PAGE } from "@/data/pages";
+import { SITE } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const { company, missionVision, team, skills } = ABOUT_PAGE;
+---
+
+<BaseLayout
+  title={`${ABOUT_PAGE.title} — ${SITE.name}`}
+  description={ABOUT_PAGE.intro}
+>
+  <SiteHeader slot="header" />
+
+  <PageHeader title={ABOUT_PAGE.title} intro={ABOUT_PAGE.intro}>
+    <nav class="oz-chips" aria-label="Sezioni della pagina">
+      <a href="#azienda">Azienda</a>
+      <a href="#mission-vision">Mission & Vision</a>
+      <a href="#team">Team</a>
+      <a href="#competenze">Competenze</a>
+    </nav>
+  </PageHeader>
+
+  <section
+    id="azienda"
+    class="oz-block px-5 sm:px-8"
+    aria-labelledby="azienda-h"
+  >
+    <div class="oz-two mx-auto max-w-6xl">
+      <h2 id="azienda-h" class="oz-h2">
+        {company.heading}
+      </h2>
+      <div class="oz-two-text">
+        {company.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="mission-vision"
+    class="oz-block px-5 sm:px-8"
+    aria-labelledby="mv-h"
+  >
+    <div class="mx-auto max-w-6xl">
+      <h2 id="mv-h" class="oz-h2">
+        {missionVision.heading}
+      </h2>
+      <div class="oz-grid-2">
+        {[missionVision.mission, missionVision.vision].map((item) => (
+          <div class="oz-card">
+            <span class="oz-area-name">{item.title}</span>
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="team" class="oz-block px-5 sm:px-8" aria-labelledby="team-h">
+    <div class="mx-auto max-w-6xl">
+      <h2 id="team-h" class="oz-h2">
+        {team.heading}
+      </h2>
+      {team.members.length > 0 ? (
+        <ul class="oz-grid-3">
+          {team.members.map((m) => (
+            <li class="oz-card">
+              <h3>{m.name}</h3>
+              <p>{m.role}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="oz-empty">{team.empty}</p>
+      )}
+    </div>
+  </section>
+
+  <section
+    id="competenze"
+    class="oz-block px-5 sm:px-8"
+    aria-labelledby="skills-h"
+  >
+    <div class="mx-auto max-w-6xl">
+      <h2 id="skills-h" class="oz-h2">
+        {skills.heading}
+      </h2>
+      <ul class="oz-grid-4">
+        {skills.items.map((s) => (
+          <li class="oz-card">
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <SiteFooter slot="footer" />
+</BaseLayout>
