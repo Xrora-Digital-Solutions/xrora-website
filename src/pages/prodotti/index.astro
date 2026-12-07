@@ -1,0 +1,56 @@
+---
+import SiteFooter from "@/components/layout/SiteFooter.astro";
+import SiteHeader from "@/components/layout/SiteHeader.astro";
+import PageHeader from "@/components/pages/PageHeader.astro";
+import ProductCard from "@/components/pages/ProductCard.astro";
+import { MARKET_AREAS, PRODUCTS_PAGE } from "@/data/pages";
+import { SITE } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getProducts } from "@/lib/products";
+
+const products = await getProducts();
+---
+
+<BaseLayout
+  title={`${PRODUCTS_PAGE.title} — ${SITE.name}`}
+  description={PRODUCTS_PAGE.intro}
+>
+  <SiteHeader slot="header" />
+
+  <PageHeader title={PRODUCTS_PAGE.title} intro={PRODUCTS_PAGE.intro}>
+    <nav class="oz-chips" aria-label="Aree prodotto">
+      {MARKET_AREAS.map((area) => (
+        <a href={`#${area.slug}`}>{area.title}</a>
+      ))}
+    </nav>
+  </PageHeader>
+
+  {MARKET_AREAS.map((area) => {
+    const items = products.filter((p) => p.data.category === area.category);
+    return (
+      <section
+        id={area.slug}
+        class="oz-block px-5 sm:px-8"
+        aria-labelledby={`${area.slug}-heading`}
+      >
+        <div class="mx-auto max-w-6xl">
+          <h2 id={`${area.slug}-heading`} class="oz-h2">
+            {area.title}
+          </h2>
+          <p class="oz-intro">{area.description}</p>
+          {items.length > 0 ? (
+            <div class="oz-grid-3">
+              {items.map((product) => (
+                <ProductCard product={product} />
+              ))}
+            </div>
+          ) : (
+            <p class="oz-empty">{PRODUCTS_PAGE.emptyCategory}</p>
+          )}
+        </div>
+      </section>
+    );
+  })}
+
+  <SiteFooter slot="footer" />
+</BaseLayout>
