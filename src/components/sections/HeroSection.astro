@@ -1,5 +1,6 @@
 ---
 import { HERO_CONTENT } from "@/data/homepage";
+import { withBase } from "@/lib/url";
 import { MOUNTAINS_FAR, MOUNTAINS_MID, MOUNTAINS_NEAR } from "@/data/mountains";
 ---
 
@@ -61,10 +62,16 @@ import { MOUNTAINS_FAR, MOUNTAINS_MID, MOUNTAINS_NEAR } from "@/data/mountains";
         {HERO_CONTENT.titlePrefix} <span>{HERO_CONTENT.titleHighlight}</span>
       </h1>
       <div class="oz-buttons">
-        <a href={HERO_CONTENT.primaryCta.href} class="oz-btn oz-btn-white">
+        <a
+          href={withBase(HERO_CONTENT.primaryCta.href)}
+          class="oz-btn oz-btn-white"
+        >
           {HERO_CONTENT.primaryCta.label} <span aria-hidden="true">→</span>
         </a>
-        <a href={HERO_CONTENT.secondaryCta.href} class="oz-btn oz-btn-line">
+        <a
+          href={withBase(HERO_CONTENT.secondaryCta.href)}
+          class="oz-btn oz-btn-line"
+        >
           {HERO_CONTENT.secondaryCta.label}
         </a>
       </div>
