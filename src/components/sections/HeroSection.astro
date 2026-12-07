@@ -11,6 +11,7 @@ import { MOUNTAINS_FAR, MOUNTAINS_MID, MOUNTAINS_NEAR } from "@/data/mountains";
 >
   <div class="oz-sky" aria-hidden="true">
     <div class="oz-stars"></div>
+    <canvas class="oz-aurora-gl" aria-hidden="true"></canvas>
     <div class="oz-aurora">
       <div class="oz-glow">
         <span class="oz-g1"></span>
@@ -78,3 +79,11 @@ import { MOUNTAINS_FAR, MOUNTAINS_MID, MOUNTAINS_NEAR } from "@/data/mountains";
     </div>
   </div>
 </section>
+
+<script>
+  import { startAurora } from "@/scripts/aurora";
+
+  const hero = document.getElementById("top");
+  const canvas = hero?.querySelector<HTMLCanvasElement>(".oz-aurora-gl");
+  if (hero && canvas) startAurora(canvas, hero);
+</script>
