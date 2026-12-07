@@ -2,15 +2,20 @@
 import { AnimatedThemeToggler } from "@/components/magicui/animated-theme-toggler";
 import { HERO_CONTENT } from "@/data/homepage";
 import { NAVIGATION_ITEMS, SITE } from "@/data/site";
+import { isCurrent, withBase } from "@/lib/url";
+
+interface Props {
+  /** Transparent header on top of the home hero. */
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+const pathname = Astro.url.pathname;
 ---
 
-<header class="site-header oz-header">
+<header class:list={["site-header oz-header", { "oz-header-solid": !overlay }]}>
   <div class="site-header-inner mx-auto flex max-w-6xl items-center justify-between gap-5 px-5 sm:px-8">
-    <a
-      href="#top"
-      aria-label={`${SITE.name} — torna all'inizio`}
-      class="oz-logo"
-    >
+    <a href={withBase("/")} aria-label={`${SITE.name} — home`} class="oz-logo">
       <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
         <path d="M3 26 L11 15 L15 20 L20 12 L29 26 Z" fill="#1b4252"></path>
         <path
@@ -28,7 +33,8 @@ import { NAVIGATION_ITEMS, SITE } from "@/data/site";
         {NAVIGATION_ITEMS.map((item) => (
           <li>
             <a
-              href={item.href}
+              href={withBase(item.href)}
+              aria-current={isCurrent(item.href, pathname) ? "page" : undefined}
               {...(item.external
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
@@ -41,7 +47,7 @@ import { NAVIGATION_ITEMS, SITE } from "@/data/site";
     </nav>
     <div class="flex items-center gap-3">
       <a
-        href={HERO_CONTENT.headerCta.href}
+        href={withBase(HERO_CONTENT.headerCta.href)}
         class="oz-btn oz-btn-white oz-header-cta"
       >
         {HERO_CONTENT.headerCta.label}
@@ -79,7 +85,8 @@ import { NAVIGATION_ITEMS, SITE } from "@/data/site";
         <li>
           <a
             class="mobile-nav-link"
-            href={item.href}
+            href={withBase(item.href)}
+            aria-current={isCurrent(item.href, pathname) ? "page" : undefined}
             {...(item.external
               ? { target: "_blank", rel: "noopener noreferrer" }
               : {})}
