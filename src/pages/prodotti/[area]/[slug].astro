@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import SiteFooter from "@/components/layout/SiteFooter.astro";
+import SiteHeader from "@/components/layout/SiteHeader.astro";
+import PageHeader from "@/components/pages/PageHeader.astro";
+import { MARKET_AREAS, PRODUCTS_PAGE } from "@/data/pages";
+import { SITE } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { areaSlug, getProducts, productSlug } from "@/lib/products";
+import { withBase } from "@/lib/url";
+
+export async function getStaticPaths() {
+  const products = await getProducts();
+  return products.map((product) => ({
+    params: { area: areaSlug(product), slug: productSlug(product) },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: CollectionEntry<"products">;
+}
+
+const { product } = Astro.props;
+const { Content } = await render(product);
+const { title, summary, category, status, heroImage, heroImageAlt, seo } =
+  product.data;
+const area = MARKET_AREAS.find((a) => a.category === category);
+---
+
+<BaseLayout
+  title={seo?.title ?? `${title} — ${SITE.name}`}
+  description={seo?.description ?? summary}
+>
+  <SiteHeader slot="header" />
+
+  <PageHeader title={title} intro={summary} label={`Prodotti · ${category}`}>
+    <p class="oz-status">{PRODUCTS_PAGE.statusLabels[status]}</p>
+  </PageHeader>
+
+  <article class="oz-block px-5 sm:px-8">
+    <div class="oz-prose mx-auto max-w-3xl">
+      {heroImage && (
+        <img
+          src={heroImage.src}
+          width={heroImage.width}
+          height={heroImage.height}
+          alt={heroImageAlt ?? ""}
+          class="oz-product-image"
+        />
+      )}
+      <Content />
+      <p>
+        <a
+          href={withBase(`/prodotti/#${area?.slug ?? "altri"}`)}
+          class="oz-link"
+        >
+          <span aria-hidden="true">←</span> Torna ai prodotti {category}
+        </a>
+      </p>
+    </div>
+  </article>
+
+  <SiteFooter slot="footer" />
+</BaseLayout>
