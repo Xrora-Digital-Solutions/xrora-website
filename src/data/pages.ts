@@ -49,7 +49,14 @@ export type IconName =
   | "care"
   | "mail"
   | "chat"
-  | "plan";
+  | "plan"
+  | "briefcase"
+  | "users"
+  | "spark"
+  | "building"
+  | "compass"
+  | "layers"
+  | "star";
 
 /** Il metodo di lavoro, in ordine. */
 export const PROCESS_STEPS = [
@@ -190,7 +197,28 @@ export const ABOUT_PAGE = {
   skills: {
     heading: "Competenze",
     intro: "I principi che guidano ogni progetto.",
-    items: WEB_DEV_CONTENT.pillars,
+    items: [
+      {
+        title: "Struttura",
+        description:
+          "Pagine organizzate in modo chiaro, con componenti comprensibili e facili da mantenere.",
+      },
+      {
+        title: "Prestazioni",
+        description:
+          "Asset e rendering scelti in base al progetto, senza aggiungere peso al browser senza motivo.",
+      },
+      {
+        title: "Accessibilità",
+        description:
+          "Contenuti semantici, uso da tastiera e rispetto delle preferenze di movimento.",
+      },
+      {
+        title: "Continuità",
+        description:
+          "Scelte tecniche documentate per rendere più semplice l’evoluzione del sito.",
+      },
+    ],
   },
 } as const;
 
