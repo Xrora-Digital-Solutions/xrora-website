@@ -2,6 +2,7 @@
 import { AnimatedThemeToggler } from "@/components/magicui/animated-theme-toggler";
 import { HERO_CONTENT } from "@/data/homepage";
 import { NAVIGATION_ITEMS } from "@/data/site";
+import Icon from "@/components/ui/Icon.astro";
 import Wordmark from "@/components/ui/Wordmark.astro";
 import { isCurrent, withBase } from "@/lib/url";
 
@@ -12,28 +13,94 @@ interface Props {
 
 const { overlay = false } = Astro.props;
 const pathname = Astro.url.pathname;
+const external = (item: { external?: boolean }) =>
+  item.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
 ---
 
-<header class:list={["site-header oz-header", { "oz-header-solid": !overlay }]}>
+<header
+  class:list={[
+    "site-header oz-header",
+    overlay ? "oz-header-overlay" : "oz-header-solid",
+  ]}
+  data-header
+>
   <div class="site-header-inner mx-auto flex max-w-6xl items-center justify-between gap-5 px-5 sm:px-8">
     <a href={withBase("/")} class="oz-logo">
       <Wordmark />
     </a>
-    <nav aria-label="Navigazione principale" class="hidden md:block">
+    <nav
+      aria-label="Navigazione principale"
+      class="oz-nav-wrap hidden md:block"
+      data-nav
+    >
+      <span class="oz-nav-pill" aria-hidden="true"></span>
       <ul class="oz-nav flex items-center">
-        {NAVIGATION_ITEMS.map((item) => (
-          <li>
-            <a
-              href={withBase(item.href)}
-              aria-current={isCurrent(item.href, pathname) ? "page" : undefined}
-              {...(item.external
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
+        {NAVIGATION_ITEMS.map((item, i) =>
+          item.children ? (
+            <li class="oz-dd" data-dd>
+              <button
+                type="button"
+                class="oz-dd-trigger"
+                aria-expanded="false"
+                aria-controls={`dd-${i}`}
+                data-current={isCurrent(item.href, pathname) ? "" : undefined}
+              >
+                {item.label}
+                <svg
+                  class="oz-dd-chevron"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M3 4.5 6 7.5l3-3" />
+                </svg>
+              </button>
+              <div
+                class:list={[
+                  "oz-dd-panel",
+                  { "oz-dd-narrow": item.children.length % 2 === 1 },
+                ]}
+                id={`dd-${i}`}
+              >
+                <ul class="oz-dd-grid">
+                  {item.children.map((child) => (
+                    <li>
+                      <a href={withBase(child.href)} class="oz-dd-item">
+                        <span class="oz-dd-icon">
+                          <Icon name={child.icon} size={20} />
+                        </span>
+                        <span class="oz-dd-copy">
+                          <span class="oz-dd-title">{child.label}</span>
+                          <span class="oz-dd-desc">{child.description}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a href={withBase(item.href)} class="oz-dd-all">
+                  {item.overview ?? item.label}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </li>
+          ) : (
+            <li>
+              <a
+                href={withBase(item.href)}
+                aria-current={
+                  isCurrent(item.href, pathname) ? "page" : undefined
+                }
+                {...external(item)}
+              >
+                {item.label}
+              </a>
+            </li>
+          ),
+        )}
       </ul>
     </nav>
     <div class="flex items-center gap-3">
@@ -58,9 +125,11 @@ const pathname = Astro.url.pathname;
           fill="none"
           stroke="currentColor"
           stroke-width="1.7"
+          stroke-linecap="round"
           aria-hidden="true"
         >
-          <path d="M4 8h16M4 16h16" />
+          <path class="oz-burger-a" d="M4 8h16" />
+          <path class="oz-burger-b" d="M4 16h16" />
         </svg>
       </button>
     </div>
@@ -69,50 +138,155 @@ const pathname = Astro.url.pathname;
     id="mobile-nav"
     aria-label="Navigazione mobile"
     hidden
-    class="mobile-nav md:hidden"
+    class="mobile-nav oz-drawer md:hidden"
   >
-    <ul>
-      {NAVIGATION_ITEMS.map((item) => (
-        <li>
+    <ul class="oz-drawer-list">
+      {NAVIGATION_ITEMS.map((item, i) => (
+        <li style={`--d:${i}`}>
           <a
-            class="mobile-nav-link"
+            class="mobile-nav-link oz-drawer-main"
             href={withBase(item.href)}
             aria-current={isCurrent(item.href, pathname) ? "page" : undefined}
-            {...(item.external
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
+            {...external(item)}
           >
             {item.label}
           </a>
+          {item.children && (
+            <ul class="oz-drawer-sub">
+              {item.children.map((child) => (
+                <li>
+                  <a
+                    class="mobile-nav-link oz-drawer-item"
+                    href={withBase(child.href)}
+                  >
+                    <span class="oz-dd-icon">
+                      <Icon name={child.icon} size={18} />
+                    </span>
+                    {child.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
     </ul>
   </nav>
 </header>
 <script>
+  // Header: sfondo sfocato quando si scorre, pannelli a tendina, menu mobile.
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  if (header) {
+    const onScroll = () =>
+      header.classList.toggle("is-scrolled", window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  // Evidenziatore che scivola sotto la voce su cui passi.
+  const navWrap = document.querySelector<HTMLElement>("[data-nav]");
+  const pill = navWrap?.querySelector<HTMLElement>(".oz-nav-pill");
+  if (navWrap && pill) {
+    const items = [
+      ...navWrap.querySelectorAll<HTMLElement>(
+        ".oz-nav > li > a, .oz-dd-trigger",
+      ),
+    ];
+    const current = items.find(
+      (el) =>
+        el.hasAttribute("aria-current") || el.hasAttribute("data-current"),
+    );
+    const moveTo = (el?: HTMLElement) => {
+      if (!el) {
+        pill.style.opacity = "0";
+        return;
+      }
+      const a = navWrap.getBoundingClientRect();
+      const b = el.getBoundingClientRect();
+      pill.style.width = `${b.width}px`;
+      pill.style.transform = `translateX(${b.left - a.left}px)`;
+      pill.style.opacity = "1";
+    };
+    items.forEach((el) => {
+      el.addEventListener("pointerenter", () => moveTo(el));
+      el.addEventListener("focus", () => moveTo(el));
+    });
+    navWrap.addEventListener("pointerleave", () => moveTo(current));
+    window.addEventListener("resize", () => moveTo(current));
+    requestAnimationFrame(() => {
+      pill.classList.add("no-anim");
+      moveTo(current);
+      requestAnimationFrame(() => pill.classList.remove("no-anim"));
+    });
+  }
+
+  const dropdowns = [...document.querySelectorAll<HTMLElement>("[data-dd]")];
+  const setOpen = (dd: HTMLElement, open: boolean) => {
+    dd.toggleAttribute("data-open", open);
+    dd.querySelector(".oz-dd-trigger")?.setAttribute(
+      "aria-expanded",
+      String(open),
+    );
+  };
+  const closeAll = (except?: HTMLElement) =>
+    dropdowns.forEach((dd) => dd !== except && setOpen(dd, false));
+
+  dropdowns.forEach((dd) => {
+    const trigger = dd.querySelector<HTMLButtonElement>(".oz-dd-trigger");
+    let timer = 0;
+    const canHover = window.matchMedia("(hover: hover)");
+    dd.addEventListener("pointerenter", () => {
+      if (!canHover.matches) return;
+      clearTimeout(timer);
+      closeAll(dd);
+      setOpen(dd, true);
+    });
+    dd.addEventListener("pointerleave", () => {
+      if (!canHover.matches) return;
+      timer = window.setTimeout(() => setOpen(dd, false), 160);
+    });
+    trigger?.addEventListener("click", () => {
+      const open = !dd.hasAttribute("data-open");
+      closeAll(dd);
+      setOpen(dd, open);
+    });
+    dd.addEventListener("focusout", (event) => {
+      if (!dd.contains(event.relatedTarget as Node)) setOpen(dd, false);
+    });
+    dd.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && dd.hasAttribute("data-open")) {
+        setOpen(dd, false);
+        trigger?.focus();
+      }
+    });
+  });
+  document.addEventListener("click", (event) => {
+    if (!dropdowns.some((dd) => dd.contains(event.target as Node))) closeAll();
+  });
+
   const toggle = document.getElementById("mobile-menu-toggle");
   const nav = document.getElementById("mobile-nav");
   if (toggle && nav) {
-    const close = (focus = false) => {
-      nav.hidden = true;
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Apri menu di navigazione");
-      if (focus) toggle.focus();
-    };
-    toggle.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") === "true";
-      nav.hidden = open;
-      toggle.setAttribute("aria-expanded", String(!open));
+    const setMobile = (open: boolean, focus = false) => {
+      nav.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute(
         "aria-label",
-        open ? "Apri menu di navigazione" : "Chiudi menu di navigazione",
+        open ? "Chiudi menu di navigazione" : "Apri menu di navigazione",
       );
-    });
+      document.documentElement.classList.toggle("oz-drawer-open", open);
+      if (!open && focus) toggle.focus();
+    };
+    toggle.addEventListener("click", () =>
+      setMobile(toggle.getAttribute("aria-expanded") !== "true"),
+    );
     nav
       .querySelectorAll(".mobile-nav-link")
-      .forEach((link) => link.addEventListener("click", () => close()));
+      .forEach((link) =>
+        link.addEventListener("click", () => setMobile(false)),
+      );
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !nav.hidden) close(true);
+      if (event.key === "Escape" && !nav.hidden) setMobile(false, true);
     });
   }
 </script>
