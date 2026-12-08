@@ -1,5 +1,6 @@
 import {
   ABOUT_CONTENT,
+  APPROACH_CONTENT,
   VISION_CONTENT,
   WEB_DEV_CONTENT,
 } from "@/data/homepage";
@@ -38,6 +39,61 @@ export const MARKET_AREAS: readonly MarketArea[] = [
   },
 ];
 
+export type IconName =
+  | "structure"
+  | "speed"
+  | "access"
+  | "continuity"
+  | "listen"
+  | "build"
+  | "care"
+  | "mail"
+  | "chat"
+  | "plan";
+
+/** Il metodo di lavoro, in ordine. */
+export const PROCESS_STEPS = [
+  {
+    icon: "listen",
+    title: "Ascolto",
+    text: "Partiamo da obiettivi, contenuti e persone che useranno il sito.",
+  },
+  {
+    icon: "structure",
+    title: "Struttura",
+    text: "Organizziamo pagine e contenuti prima di pensare all'aspetto.",
+  },
+  {
+    icon: "build",
+    title: "Sviluppo",
+    text: "Costruiamo con codice leggibile, veloce e accessibile.",
+  },
+  {
+    icon: "care",
+    title: "Cura nel tempo",
+    text: "Scelte documentate, così il sito resta facile da far crescere.",
+  },
+] as const satisfies readonly {
+  icon: IconName;
+  title: string;
+  text: string;
+}[];
+
+export const PILLAR_ICONS: readonly IconName[] = [
+  "structure",
+  "speed",
+  "access",
+  "continuity",
+];
+
+export const SERVICE_CONTENT = {
+  label: "Cosa facciamo oggi",
+  heading: "Sviluppo web su misura",
+  text: WEB_DEV_CONTENT.intro,
+  pillars: WEB_DEV_CONTENT.pillars,
+  link: { label: "Raccontaci la tua idea", href: "/contatti/" },
+} as const;
+
 export const HOME_CONTENT = {
   intro: {
     label: "Introduzione",
@@ -56,6 +112,11 @@ export const HOME_CONTENT = {
     label: "Aree di mercato",
     heading: "Per chi lavoriamo",
   },
+  process: {
+    label: "Come lavoriamo",
+    heading: APPROACH_CONTENT.heading,
+    intro: APPROACH_CONTENT.intro,
+  },
   cta: {
     heading: "Hai un progetto in mente?",
     text: "Raccontacelo: ti rispondiamo con una prima idea di percorso, tempi e costi.",
@@ -68,6 +129,14 @@ export const PRODUCTS_PAGE = {
   intro:
     "I prodotti XRORA, divisi per area. Ogni scheda porta alla pagina del prodotto.",
   emptyCategory: "Nessun prodotto pubblicato in quest'area per il momento.",
+  emptyCta: {
+    label: "Hai un'idea per quest'area? Scrivici",
+    href: "/contatti/",
+  },
+  future: {
+    title: VISION_CONTENT.futureTitle,
+    text: "Stiamo lavorando per estendere l'offerta verso prodotti software. I primi verranno presentati qui quando saranno pronti.",
+  },
   statusLabels: {
     active: "Disponibile",
     "coming-soon": "In arrivo",
@@ -89,12 +158,21 @@ export const ABOUT_PAGE = {
     heading: "Mission & Vision",
     mission: {
       title: "Mission",
-      text: WEB_DEV_CONTENT.intro,
+      text: "Progettare e sviluppare siti e interfacce web chiari, veloci e accessibili, che restano facili da mantenere nel tempo.",
     },
     vision: {
       title: "Vision",
-      text: `${VISION_CONTENT.currentDescription} ${VISION_CONTENT.futureTitle}: ${VISION_CONTENT.futureDescription.toLowerCase()}`,
+      text: `${VISION_CONTENT.heading}: oggi lo sviluppo web è la nostra attività, domani vogliamo crescere verso soluzioni software, quando saranno pronte.`,
     },
+  },
+  approach: {
+    heading: "Il nostro approccio",
+    intro: APPROACH_CONTENT.intro,
+    items: APPROACH_CONTENT.tabs.map((tab) => ({
+      title: tab.heading,
+      text: tab.summary,
+      points: tab.points,
+    })),
   },
   team: {
     heading: "Team",
@@ -104,15 +182,40 @@ export const ABOUT_PAGE = {
       readonly role: string;
     }[],
     empty: "Le persone del team saranno presentate a breve.",
+    join: {
+      text: "Vuoi collaborare con noi?",
+      link: { label: "Scrivici", href: "/contatti/" },
+    },
   },
   skills: {
     heading: "Competenze",
+    intro: "I principi che guidano ogni progetto.",
     items: WEB_DEV_CONTENT.pillars,
   },
 } as const;
 
 export const CONTACT_PAGE = {
   title: "Contatti",
+  nextSteps: {
+    heading: "Cosa succede dopo",
+    items: [
+      {
+        icon: "mail",
+        title: "Ci scrivi",
+        text: "Raccontaci in poche righe cosa ti serve e i tempi che hai in mente.",
+      },
+      {
+        icon: "chat",
+        title: "Ti rispondiamo",
+        text: "Leggiamo la richiesta e ti ricontattiamo per capire meglio il progetto.",
+      },
+      {
+        icon: "plan",
+        title: "Definiamo il percorso",
+        text: "Ti proponiamo una prima idea di struttura, tempi e costi.",
+      },
+    ] satisfies readonly { icon: IconName; title: string; text: string }[],
+  },
   intro:
     "Scrivici per un progetto, una domanda o una collaborazione. Ti rispondiamo il prima possibile.",
   form: {
@@ -144,5 +247,4 @@ export const CONTACT_PAGE = {
 export const LEGAL_PAGE = {
   pending:
     "Il testo di questa informativa è in preparazione e sarà pubblicato a breve.",
-  updatedLabel: "Ultimo aggiornamento",
 } as const;

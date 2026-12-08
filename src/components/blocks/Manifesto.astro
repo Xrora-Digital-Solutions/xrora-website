@@ -1,0 +1,45 @@
+---
+import { withBase } from "@/lib/url";
+
+interface Props {
+  label: string;
+  /** Testo; le parole tra *asterischi* vengono evidenziate. */
+  text: string;
+  details?: readonly string[];
+  link?: { label: string; href: string };
+}
+
+const { label, text, details = [], link } = Astro.props;
+const words = text.split(" ").map((w) => {
+  const hl = w.startsWith("*");
+  return { text: w.replace(/\*/g, ""), hl };
+});
+---
+
+<section class="oz-block oz-manifesto px-5 sm:px-8" aria-label={label}>
+  <div class="oz-manifesto-inner mx-auto max-w-6xl">
+    <span class="oz-manifesto-light" aria-hidden="true" />
+    <p class="oz-label" data-reveal>
+      {label}
+    </p>
+    <p class="oz-manifesto-text" data-reveal>
+      {words.map((w) => (
+        <>
+          <span class:list={{ hl: w.hl }}>{w.text}</span>{" "}
+        </>
+      ))}
+    </p>
+    {(details.length > 0 || link) && (
+      <div class="oz-manifesto-foot" data-reveal>
+        {details.map((d) => (
+          <p>{d}</p>
+        ))}
+        {link && (
+          <a href={withBase(link.href)} class="oz-link">
+            {link.label} <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</section>

@@ -5,7 +5,7 @@ import {
   NAVIGATION_ITEMS,
   SITE,
 } from "@/data/site";
-import Logo from "@/components/ui/Logo.astro";
+import Wordmark from "@/components/ui/Wordmark.astro";
 import { withBase } from "@/lib/url";
 
 const internalLinks = [
@@ -19,8 +19,7 @@ const externalLinks = NAVIGATION_ITEMS.filter((item) => item.external);
   <div class="oz-footer-grid mx-auto max-w-6xl">
     <div>
       <a href={withBase("/")} class="oz-footer-logo">
-        <Logo size={28} />
-        {SITE.shortName}
+        <Wordmark />
       </a>
       <p class="footer-subtitle">{SITE.description}</p>
     </div>
@@ -84,3 +83,9 @@ const externalLinks = NAVIGATION_ITEMS.filter((item) => item.external);
     {`© ${new Date().getFullYear()} ${SITE.name}`}
   </p>
 </footer>
+
+<script>
+  import { initReveal } from "@/scripts/reveal";
+
+  initReveal();
+</script>

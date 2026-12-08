@@ -17,11 +17,6 @@ const { id, fallbackTitle } = Astro.props;
 const entry = await getEntry("legal", id);
 const rendered = entry ? await render(entry) : null;
 const title = entry?.data.title ?? fallbackTitle;
-const updated = entry?.data.updatedAt?.toLocaleDateString("it-IT", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
 ---
 
 <BaseLayout
@@ -30,13 +25,7 @@ const updated = entry?.data.updatedAt?.toLocaleDateString("it-IT", {
 >
   <SiteHeader slot="header" />
 
-  <PageHeader title={title}>
-    {updated && (
-      <p class="oz-status">
-        {LEGAL_PAGE.updatedLabel}: {updated}
-      </p>
-    )}
-  </PageHeader>
+  <PageHeader title={title} />
 
   <article class="oz-block px-5 sm:px-8">
     <div class="oz-prose mx-auto max-w-3xl">

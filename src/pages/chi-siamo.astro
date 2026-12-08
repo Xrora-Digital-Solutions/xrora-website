@@ -1,12 +1,17 @@
 ---
+import BigList from "@/components/blocks/BigList.astro";
 import SiteFooter from "@/components/layout/SiteFooter.astro";
 import SiteHeader from "@/components/layout/SiteHeader.astro";
 import PageHeader from "@/components/pages/PageHeader.astro";
+import ApproachTabs from "@/components/sections/ApproachTabs";
+import { APPROACH_CONTENT } from "@/data/homepage";
 import { ABOUT_PAGE } from "@/data/pages";
 import { SITE } from "@/data/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { withBase } from "@/lib/url";
 
-const { company, missionVision, team, skills } = ABOUT_PAGE;
+const { company, missionVision, approach, team, skills } = ABOUT_PAGE;
+const [lead, ...rest] = company.paragraphs;
 ---
 
 <BaseLayout
@@ -19,8 +24,9 @@ const { company, missionVision, team, skills } = ABOUT_PAGE;
     <nav class="oz-chips" aria-label="Sezioni della pagina">
       <a href="#azienda">Azienda</a>
       <a href="#mission-vision">Mission & Vision</a>
-      <a href="#team">Team</a>
+      <a href="#approccio">Approccio</a>
       <a href="#competenze">Competenze</a>
+      <a href="#team">Team</a>
     </nav>
   </PageHeader>
 
@@ -29,37 +35,64 @@ const { company, missionVision, team, skills } = ABOUT_PAGE;
     class="oz-block px-5 sm:px-8"
     aria-labelledby="azienda-h"
   >
-    <div class="oz-two mx-auto max-w-6xl">
-      <h2 id="azienda-h" class="oz-h2">
+    <div class="oz-quote mx-auto max-w-6xl">
+      <h2 id="azienda-h" class="oz-label">
         {company.heading}
       </h2>
-      <div class="oz-two-text">
-        {company.paragraphs.map((p) => (
+      <blockquote class="oz-quote-text" data-reveal>
+        <span class="oz-quote-mark" aria-hidden="true">
+          “
+        </span>
+        {lead}
+      </blockquote>
+      <div class="oz-quote-foot" data-reveal>
+        {rest.map((p) => (
           <p>{p}</p>
         ))}
       </div>
     </div>
   </section>
 
-  <section
-    id="mission-vision"
-    class="oz-block px-5 sm:px-8"
-    aria-labelledby="mv-h"
-  >
-    <div class="mx-auto max-w-6xl">
-      <h2 id="mv-h" class="oz-h2">
-        {missionVision.heading}
-      </h2>
-      <div class="oz-grid-2">
-        {[missionVision.mission, missionVision.vision].map((item) => (
-          <div class="oz-card">
-            <span class="oz-area-name">{item.title}</span>
-            <p>{item.text}</p>
-          </div>
-        ))}
+  <section id="mission-vision" class="oz-mv" aria-labelledby="mv-h">
+    <h2 id="mv-h" class="sr-only">
+      {missionVision.heading}
+    </h2>
+    <div class="oz-mv-panel">
+      <div class="oz-mv-in" data-reveal>
+        <p class="oz-label">{missionVision.mission.title}</p>
+        <p class="oz-mv-text">{missionVision.mission.text}</p>
+      </div>
+    </div>
+    <div class="oz-mv-panel oz-mv-vision">
+      <div class="oz-mv-in" data-reveal>
+        <p class="oz-label">{missionVision.vision.title}</p>
+        <p class="oz-mv-text">{missionVision.vision.text}</p>
       </div>
     </div>
   </section>
+
+  <section
+    id="approccio"
+    class="oz-block px-5 sm:px-8"
+    aria-labelledby="approach-h"
+  >
+    <div class="mx-auto max-w-6xl">
+      <h2 id="approach-h" class="oz-h2">
+        {approach.heading}
+      </h2>
+      <p class="oz-intro">{approach.intro}</p>
+      <div class="oz-tabs-wrap">
+        <ApproachTabs client:visible items={APPROACH_CONTENT.tabs} />
+      </div>
+    </div>
+  </section>
+
+  <BigList
+    id="competenze"
+    heading={skills.heading}
+    intro={skills.intro}
+    items={skills.items}
+  />
 
   <section id="team" class="oz-block px-5 sm:px-8" aria-labelledby="team-h">
     <div class="mx-auto max-w-6xl">
@@ -76,28 +109,16 @@ const { company, missionVision, team, skills } = ABOUT_PAGE;
           ))}
         </ul>
       ) : (
-        <p class="oz-empty">{team.empty}</p>
+        <a href={withBase(team.join.link.href)} class="oz-strip" data-reveal>
+          <span>
+            <span class="oz-strip-small">{team.empty}</span>
+            <span class="oz-strip-big">{team.join.text}</span>
+          </span>
+          <span class="oz-strip-go">
+            {team.join.link.label} <span aria-hidden="true">→</span>
+          </span>
+        </a>
       )}
-    </div>
-  </section>
-
-  <section
-    id="competenze"
-    class="oz-block px-5 sm:px-8"
-    aria-labelledby="skills-h"
-  >
-    <div class="mx-auto max-w-6xl">
-      <h2 id="skills-h" class="oz-h2">
-        {skills.heading}
-      </h2>
-      <ul class="oz-grid-4">
-        {skills.items.map((s) => (
-          <li class="oz-card">
-            <h3>{s.title}</h3>
-            <p>{s.description}</p>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 

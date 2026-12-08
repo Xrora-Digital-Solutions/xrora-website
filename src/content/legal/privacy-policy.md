@@ -1,7 +1,6 @@
 ---
 title: Privacy Policy
 description: Come XRORA Digital Solutions tratta i dati personali di chi visita questo sito.
-updatedAt: 2026-12-07
 ---
 
 Questa informativa spiega quali dati personali vengono trattati quando visiti questo sito e come puoi esercitare i tuoi diritti, ai sensi del Regolamento (UE) 2016/679 ("GDPR") e del D.Lgs. 196/2003.
@@ -47,4 +46,4 @@ Se ritieni che il trattamento non rispetti la normativa, puoi presentare reclamo
 
 ## Modifiche
 
-Questa informativa può essere aggiornata. La data dell'ultimo aggiornamento è indicata in cima alla pagina.
+Questa informativa può essere aggiornata: eventuali modifiche saranno pubblicate in questa pagina.

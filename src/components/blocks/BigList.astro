@@ -1,0 +1,27 @@
+---
+interface Props {
+  id?: string;
+  heading: string;
+  intro?: string;
+  items: readonly { title: string; description: string }[];
+}
+
+const { id, heading, intro, items } = Astro.props;
+---
+
+<section {id} class="oz-block px-5 sm:px-8" aria-labelledby={`${id}-h`}>
+  <div class="mx-auto max-w-6xl">
+    <h2 id={`${id}-h`} class="oz-h2">
+      {heading}
+    </h2>
+    {intro && <p class="oz-intro">{intro}</p>}
+    <ul class="oz-biglist">
+      {items.map((item) => (
+        <li data-reveal>
+          <span class="oz-biglist-word">{item.title}</span>
+          <p>{item.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

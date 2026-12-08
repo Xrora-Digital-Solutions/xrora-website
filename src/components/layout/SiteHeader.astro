@@ -1,8 +1,8 @@
 ---
 import { AnimatedThemeToggler } from "@/components/magicui/animated-theme-toggler";
 import { HERO_CONTENT } from "@/data/homepage";
-import { NAVIGATION_ITEMS, SITE } from "@/data/site";
-import Logo from "@/components/ui/Logo.astro";
+import { NAVIGATION_ITEMS } from "@/data/site";
+import Wordmark from "@/components/ui/Wordmark.astro";
 import { isCurrent, withBase } from "@/lib/url";
 
 interface Props {
@@ -16,9 +16,8 @@ const pathname = Astro.url.pathname;
 
 <header class:list={["site-header oz-header", { "oz-header-solid": !overlay }]}>
   <div class="site-header-inner mx-auto flex max-w-6xl items-center justify-between gap-5 px-5 sm:px-8">
-    <a href={withBase("/")} aria-label={`${SITE.name} — home`} class="oz-logo">
-      <Logo size={30} />
-      {SITE.shortName}
+    <a href={withBase("/")} class="oz-logo">
+      <Wordmark />
     </a>
     <nav aria-label="Navigazione principale" class="hidden md:block">
       <ul class="oz-nav flex items-center">

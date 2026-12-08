@@ -57,6 +57,7 @@ const ogImage = new URL(
           ).matches;
           const isDark = saved === "dark" || (!saved && prefersDark);
           const root = document.documentElement;
+          root.classList.add("js");
           root.classList.toggle("dark", isDark);
           root.style.colorScheme = isDark ? "dark" : "light";
         } catch {

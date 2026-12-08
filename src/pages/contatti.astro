@@ -18,41 +18,53 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 
   <section class="oz-block px-5 sm:px-8" aria-labelledby="form-h">
     <div class="oz-contact-grid mx-auto max-w-6xl">
-      <div>
+      <div class="oz-form-panel">
         <h2 id="form-h" class="oz-h3">
           {CONTACT_PAGE.form.heading}
         </h2>
         <ContactForm />
       </div>
-      <aside class="oz-contact-side">
-        <div class="oz-card">
-          <h2 class="oz-h3">{CONTACT_PAGE.email.heading}</h2>
-          {CONTACT_CONFIG.email ? (
-            <p>
-              <a href={`mailto:${CONTACT_CONFIG.email}`}>
-                {CONTACT_CONFIG.email}
-              </a>
-            </p>
-          ) : (
-            <p>{CONTACT_PAGE.email.pending}</p>
-          )}
-        </div>
-        <div class="oz-card">
-          <h2 class="oz-h3">{CONTACT_PAGE.social.heading}</h2>
-          {CONTACT_CONFIG.socialLinks.length > 0 ? (
-            <ul class="oz-footer-list">
-              {CONTACT_CONFIG.socialLinks.map((s) => (
-                <li>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>{CONTACT_PAGE.social.pending}</p>
-          )}
-        </div>
+      <aside class="oz-contact-side" aria-labelledby="steps-h">
+        <h2 id="steps-h" class="oz-label">
+          {CONTACT_PAGE.nextSteps.heading}
+        </h2>
+        <ol class="oz-vsteps">
+          {CONTACT_PAGE.nextSteps.items.map((step, i) => (
+            <li data-reveal>
+              <span class="oz-vsteps-num">{i + 1}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <dl class="oz-contact-list">
+          <div>
+            <dt>{CONTACT_PAGE.email.heading}</dt>
+            <dd>
+              {CONTACT_CONFIG.email ? (
+                <a href={`mailto:${CONTACT_CONFIG.email}`}>
+                  {CONTACT_CONFIG.email}
+                </a>
+              ) : (
+                CONTACT_PAGE.email.pending
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>{CONTACT_PAGE.social.heading}</dt>
+            <dd>
+              {CONTACT_CONFIG.socialLinks.length > 0
+                ? CONTACT_CONFIG.socialLinks.map((s) => (
+                    <a href={s.href} target="_blank" rel="noopener noreferrer">
+                      {s.label}
+                    </a>
+                  ))
+                : CONTACT_PAGE.social.pending}
+            </dd>
+          </div>
+        </dl>
       </aside>
     </div>
   </section>

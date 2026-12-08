@@ -1,7 +1,6 @@
 ---
 title: Cookie Policy
 description: Cookie e tecnologie simili usati da questo sito.
-updatedAt: 2026-12-07
 ---
 
 Questa pagina spiega quali cookie e tecnologie simili usa questo sito, secondo le Linee guida del Garante per la protezione dei dati personali del 10 giugno 2021.

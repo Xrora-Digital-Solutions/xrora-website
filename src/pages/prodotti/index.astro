@@ -1,14 +1,21 @@
 ---
+import AuroraBand from "@/components/blocks/AuroraBand.astro";
+import StickyList from "@/components/blocks/StickyList.astro";
 import SiteFooter from "@/components/layout/SiteFooter.astro";
 import SiteHeader from "@/components/layout/SiteHeader.astro";
 import PageHeader from "@/components/pages/PageHeader.astro";
 import ProductCard from "@/components/pages/ProductCard.astro";
-import { MARKET_AREAS, PRODUCTS_PAGE } from "@/data/pages";
+import { MARKET_AREAS, PRODUCTS_PAGE, SERVICE_CONTENT } from "@/data/pages";
 import { SITE } from "@/data/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getProducts } from "@/lib/products";
+import { withBase } from "@/lib/url";
 
 const products = await getProducts();
+const areas = MARKET_AREAS.map((area) => ({
+  ...area,
+  items: products.filter((p) => p.data.category === area.category),
+}));
 ---
 
 <BaseLayout
@@ -17,19 +24,46 @@ const products = await getProducts();
 >
   <SiteHeader slot="header" />
 
-  <PageHeader title={PRODUCTS_PAGE.title} intro={PRODUCTS_PAGE.intro}>
-    <nav class="oz-chips" aria-label="Aree prodotto">
-      {MARKET_AREAS.map((area) => (
-        <a href={`#${area.slug}`}>{area.title}</a>
-      ))}
-    </nav>
-  </PageHeader>
+  <PageHeader title={PRODUCTS_PAGE.title} intro={PRODUCTS_PAGE.intro} />
 
-  {MARKET_AREAS.map((area) => {
-    const items = products.filter((p) => p.data.category === area.category);
-    return (
+  <section class="oz-block px-5 sm:px-8" aria-labelledby="index-h">
+    <div class="mx-auto max-w-6xl">
+      <h2 id="index-h" class="oz-label">
+        Aree
+      </h2>
+      <ul class="oz-index">
+        {areas.map((area) => (
+          <li id={area.slug} data-reveal>
+            <span class="oz-index-name">{area.title}</span>
+            <span class="oz-index-text">{area.description}</span>
+            <span class="oz-index-meta">
+              {area.items.length > 0 ? (
+                <a href={`#${area.slug}-prodotti`} class="oz-link">
+                  {area.items.length} prodotti <span aria-hidden="true">↓</span>
+                </a>
+              ) : (
+                <>
+                  <span class="oz-status">In arrivo</span>
+                  <a
+                    href={withBase(PRODUCTS_PAGE.emptyCta.href)}
+                    class="oz-link"
+                  >
+                    Proponi un’idea <span aria-hidden="true">→</span>
+                  </a>
+                </>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {areas
+    .filter((area) => area.items.length > 0)
+    .map((area) => (
       <section
-        id={area.slug}
+        id={`${area.slug}-prodotti`}
         class="oz-block px-5 sm:px-8"
         aria-labelledby={`${area.slug}-heading`}
       >
@@ -37,20 +71,29 @@ const products = await getProducts();
           <h2 id={`${area.slug}-heading`} class="oz-h2">
             {area.title}
           </h2>
-          <p class="oz-intro">{area.description}</p>
-          {items.length > 0 ? (
-            <div class="oz-grid-3">
-              {items.map((product) => (
-                <ProductCard product={product} />
-              ))}
-            </div>
-          ) : (
-            <p class="oz-empty">{PRODUCTS_PAGE.emptyCategory}</p>
-          )}
+          <div class="oz-grid-3">
+            {area.items.map((product) => (
+              <ProductCard product={product} />
+            ))}
+          </div>
         </div>
       </section>
-    );
-  })}
+    ))}
+
+  <StickyList
+    id="servizi"
+    label={SERVICE_CONTENT.label}
+    heading={SERVICE_CONTENT.heading}
+    intro={SERVICE_CONTENT.text}
+    link={SERVICE_CONTENT.link}
+    items={SERVICE_CONTENT.pillars}
+  />
+
+  <AuroraBand
+    label="Direzione futura"
+    heading={PRODUCTS_PAGE.future.title}
+    text={PRODUCTS_PAGE.future.text}
+  />
 
   <SiteFooter slot="footer" />
 </BaseLayout>

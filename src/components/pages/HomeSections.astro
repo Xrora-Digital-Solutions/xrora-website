@@ -1,105 +1,86 @@
 ---
+import AuroraBand from "@/components/blocks/AuroraBand.astro";
+import Bento from "@/components/blocks/Bento.astro";
+import Manifesto from "@/components/blocks/Manifesto.astro";
+import StickyList from "@/components/blocks/StickyList.astro";
+import Arc from "@/components/blocks/Arc.astro";
 import ProductCard from "@/components/pages/ProductCard.astro";
-import { HOME_CONTENT, MARKET_AREAS } from "@/data/pages";
+import {
+  HOME_CONTENT,
+  MARKET_AREAS,
+  PROCESS_STEPS,
+  SERVICE_CONTENT,
+} from "@/data/pages";
 import { getProducts } from "@/lib/products";
 import { withBase } from "@/lib/url";
 
 const products = await getProducts();
 const featured = products.filter((p) => p.data.featured).slice(0, 3);
-const { intro, featured: feat, markets, cta } = HOME_CONTENT;
+const counts = Object.fromEntries(
+  MARKET_AREAS.map((a) => [
+    a.category,
+    products.filter((p) => p.data.category === a.category).length,
+  ]),
+);
+const { intro, featured: feat, markets, process, cta } = HOME_CONTENT;
 ---
 
-<section
-  id="introduzione"
-  class="oz-block px-5 sm:px-8"
-  aria-labelledby="intro-heading"
->
-  <div class="oz-two mx-auto max-w-6xl">
-    <div>
-      <p class="oz-label">{intro.label}</p>
-      <h2 id="intro-heading" class="oz-h2">
-        {intro.heading}
-      </h2>
-    </div>
-    <div class="oz-two-text">
-      <p>{intro.text}</p>
-      {intro.details.map((detail) => (
-        <p>{detail}</p>
-      ))}
-      <a href={withBase(intro.link.href)} class="oz-link">
-        {intro.link.label} <span aria-hidden="true">→</span>
-      </a>
-    </div>
-  </div>
-</section>
+<Manifesto
+  label={intro.label}
+  text="XRORA traduce esigenze e contenuti in pagine web curate nella *struttura,* nell’*interazione* e nel *tempo.*"
+  details={intro.details}
+  link={intro.link}
+/>
 
-<section
-  id="prodotti-in-evidenza"
-  class="oz-block px-5 sm:px-8"
-  aria-labelledby="featured-heading"
->
-  <div class="mx-auto max-w-6xl">
-    <div class="oz-head-row">
-      <div>
-        <p class="oz-label">{feat.label}</p>
-        <h2 id="featured-heading" class="oz-h2">
-          {feat.heading}
-        </h2>
+<StickyList
+  id="cosa-facciamo"
+  label={SERVICE_CONTENT.label}
+  heading={SERVICE_CONTENT.heading}
+  intro={SERVICE_CONTENT.text}
+  link={SERVICE_CONTENT.link}
+  items={SERVICE_CONTENT.pillars}
+/>
+
+<Bento
+  label={markets.label}
+  heading={markets.heading}
+  areas={MARKET_AREAS}
+  counts={counts}
+/>
+
+{featured.length > 0 && (
+  <section
+    id="prodotti-in-evidenza"
+    class="oz-block px-5 sm:px-8"
+    aria-labelledby="featured-heading"
+  >
+    <div class="mx-auto max-w-6xl">
+      <div class="oz-head-row">
+        <div>
+          <p class="oz-label">{feat.label}</p>
+          <h2 id="featured-heading" class="oz-h2">
+            {feat.heading}
+          </h2>
+        </div>
+        <a href={withBase(feat.link.href)} class="oz-link">
+          {feat.link.label} <span aria-hidden="true">→</span>
+        </a>
       </div>
-      <a href={withBase(feat.link.href)} class="oz-link">
-        {feat.link.label} <span aria-hidden="true">→</span>
-      </a>
-    </div>
-    {featured.length > 0 ? (
       <div class="oz-grid-3">
         {featured.map((product) => (
           <ProductCard product={product} />
         ))}
       </div>
-    ) : (
-      <p class="oz-empty">{feat.empty}</p>
-    )}
-  </div>
-</section>
-
-<section
-  id="aree-di-mercato"
-  class="oz-block px-5 sm:px-8"
-  aria-labelledby="markets-heading"
->
-  <div class="mx-auto max-w-6xl">
-    <p class="oz-label">{markets.label}</p>
-    <h2 id="markets-heading" class="oz-h2">
-      {markets.heading}
-    </h2>
-    <div class="oz-grid-3">
-      {MARKET_AREAS.map((area) => (
-        <a
-          href={withBase(`/prodotti/#${area.slug}`)}
-          class="oz-card oz-area-card"
-        >
-          <span class="oz-area-name">{area.title}</span>
-          <p>{area.description}</p>
-          <span class="oz-card-foot">
-            <span>Vedi i prodotti</span>
-            <span aria-hidden="true">→</span>
-          </span>
-        </a>
-      ))}
     </div>
-  </div>
-</section>
+  </section>
+)}
 
-<section class="oz-block px-5 sm:px-8" aria-labelledby="cta-heading">
-  <div class="oz-contact mx-auto max-w-6xl">
-    <div>
-      <h2 id="cta-heading" class="oz-h2">
-        {cta.heading}
-      </h2>
-      <p class="oz-contact-text">{cta.text}</p>
-    </div>
-    <a href={withBase(cta.button.href)} class="oz-btn oz-btn-accent">
-      {cta.button.label} <span aria-hidden="true">→</span>
-    </a>
-  </div>
-</section>
+<Arc
+  id="come-lavoriamo"
+  label={process.label}
+  heading={process.heading}
+  intro={process.intro}
+  steps={PROCESS_STEPS}
+/>
+
+<AuroraBand heading={cta.heading} text={cta.text} button={cta.button} />
