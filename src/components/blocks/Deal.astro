@@ -1,0 +1,123 @@
+---
+import type { MarketArea } from "@/data/pages";
+import { withBase } from "@/lib/url";
+
+interface Props {
+  heading: string;
+  areas: readonly MarketArea[];
+  counts: Readonly<Record<string, number>>;
+}
+
+const { heading, areas, counts } = Astro.props;
+const symbols = ["◇", "○", "△"];
+---
+
+<section
+  id="aree-di-mercato"
+  class="oz-deal px-5 sm:px-8"
+  aria-labelledby="deal-heading"
+  data-deal
+>
+  <div class="oz-deal-stage">
+    <div class="oz-deal-glow" aria-hidden="true"></div>
+    <div class="relative mx-auto w-full max-w-6xl">
+      <h2 id="deal-heading" class="oz-h2 oz-deal-title">
+        {heading}
+      </h2>
+      <div class="oz-deal-grid">
+        {areas.map((area, i) => (
+          <a
+            href={withBase(`/prodotti/#${area.slug}`)}
+            class="oz-deal-card"
+            style={`--i:${i}`}
+            data-deal-card
+          >
+            <span class="oz-deal-sym" aria-hidden="true">
+              {symbols[i % symbols.length]}
+            </span>
+            <span class="oz-deal-name">{area.title}</span>
+            <span class="oz-deal-text">{area.description}</span>
+            <span class="oz-deal-foot">
+              <span
+                class:list={[
+                  "oz-deal-count",
+                  { "oz-status": !counts[area.category] },
+                ]}
+              >
+                {counts[area.category]
+                  ? `${counts[area.category]} prodotti`
+                  : "In arrivo"}
+              </span>
+              <span class="oz-deal-go" aria-hidden="true">
+                →
+              </span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Le carte arrivano una alla volta mentre scorri, come carte distribuite
+  // sul tavolo, e la luce dell'aurora dietro diventa più forte.
+  const sections = document.querySelectorAll<HTMLElement>("[data-deal]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const wide = window.matchMedia("(min-width: 900px)");
+
+  sections.forEach((section) => {
+    const cards = [
+      ...section.querySelectorAll<HTMLElement>("[data-deal-card]"),
+    ];
+    const n = cards.length;
+    let frame = 0;
+
+    const setAll = (t: number) => {
+      cards.forEach((c) => c.style.setProperty("--t", String(t)));
+      section.style.setProperty("--glow", String(t));
+    };
+
+    const update = () => {
+      frame = 0;
+      if (reduce.matches) return setAll(1);
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (wide.matches) {
+        // Sezione alta e "ferma": il progresso va da 0 a 1 mentre la scorri.
+        const total = rect.height - vh;
+        const p = Math.min(1, Math.max(0, -rect.top / Math.max(total, 1)));
+        let dealt = 0;
+        cards.forEach((card, i) => {
+          const start = (i / n) * 0.75;
+          const t = Math.min(1, Math.max(0, (p - start) / 0.3));
+          card.style.setProperty("--t", t.toFixed(3));
+          dealt += t;
+        });
+        section.style.setProperty("--glow", (dealt / n).toFixed(3));
+      } else {
+        // Telefono: ogni carta arriva quando entra nello schermo.
+        // Posizione della carta senza l'animazione (offsetTop non conta transform).
+        const grid = cards[0]?.parentElement;
+        const gridTop = grid ? grid.getBoundingClientRect().top : 0;
+        const base = grid ? grid.offsetTop : 0;
+        let dealt = 0;
+        cards.forEach((card) => {
+          const top = gridTop + card.offsetTop - base;
+          const t = Math.min(1, Math.max(0, (vh - top) / (vh * 0.45)));
+          card.style.setProperty("--t", t.toFixed(3));
+          dealt += t;
+        });
+        section.style.setProperty("--glow", (dealt / n).toFixed(3));
+      }
+    };
+
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    reduce.addEventListener("change", request);
+    update();
+  });
+</script>
