@@ -1,6 +1,6 @@
 ---
-import AuroraBand from "@/components/blocks/AuroraBand.astro";
-import StickyList from "@/components/blocks/StickyList.astro";
+import Horizon from "@/components/blocks/Horizon.astro";
+import Services from "@/components/blocks/Services.astro";
 import SiteFooter from "@/components/layout/SiteFooter.astro";
 import SiteHeader from "@/components/layout/SiteHeader.astro";
 import PageHeader from "@/components/pages/PageHeader.astro";
@@ -80,7 +80,7 @@ const areas = MARKET_AREAS.map((area) => ({
       </section>
     ))}
 
-  <StickyList
+  <Services
     id="servizi"
     label={SERVICE_CONTENT.label}
     heading={SERVICE_CONTENT.heading}
@@ -89,10 +89,10 @@ const areas = MARKET_AREAS.map((area) => ({
     items={SERVICE_CONTENT.pillars}
   />
 
-  <AuroraBand
-    label="Direzione futura"
+  <Horizon
     heading={PRODUCTS_PAGE.future.title}
     text={PRODUCTS_PAGE.future.text}
+    button={{ label: "Scrivici", href: "/contatti/" }}
   />
 
   <SiteFooter slot="footer" />
