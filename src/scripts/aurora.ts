@@ -120,6 +120,10 @@ export function startAurora(canvas: HTMLCanvasElement, hero: HTMLElement) {
 
   hero.classList.add("oz-has-gl");
 
+  // Con il tema chiaro l'hero diventa giorno: l'aurora si ferma.
+  const root = document.documentElement;
+  const isNight = () => root.classList.contains("dark");
+
   const start = performance.now();
   let visible = true;
   let running = false;
@@ -136,7 +140,7 @@ export function startAurora(canvas: HTMLCanvasElement, hero: HTMLElement) {
     if (running) return;
     running = true;
     const frame = (now: number) => {
-      if (!visible || document.hidden) {
+      if (!visible || document.hidden || !isNight()) {
         running = false;
         return;
       }
@@ -154,6 +158,9 @@ export function startAurora(canvas: HTMLCanvasElement, hero: HTMLElement) {
     visible = entry?.isIntersecting ?? true;
     if (visible) loop();
   }).observe(hero);
+  new MutationObserver(() => {
+    if (isNight()) loop();
+  }).observe(root, { attributes: true, attributeFilter: ["class"] });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) loop();
   });
