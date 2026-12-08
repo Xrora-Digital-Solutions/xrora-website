@@ -1897,9 +1897,6 @@ a.oz-card:hover {
 }
 .oz-row {
   position: relative;
-  display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr);
-  gap: 1.25rem;
   padding-block: 2rem;
   border-bottom: 1px solid var(--xrora-border);
 }
@@ -1917,17 +1914,6 @@ a.oz-card:hover {
 }
 .oz-row:hover::before {
   transform: scaleY(1);
-}
-.oz-row-num {
-  padding-top: 0.3rem;
-  color: var(--xrora-text-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-  transition: color 0.35s ease;
-}
-.oz-row:hover .oz-row-num {
-  color: var(--xrora-accent);
 }
 .oz-row h3 {
   font-size: 1.35rem;
@@ -2111,13 +2097,6 @@ a.oz-card:hover {
   gap: 1.5rem;
   margin-top: 1.5rem;
   text-align: center;
-}
-.oz-arc-phase {
-  color: var(--xrora-accent);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 .oz-arc-steps h3 {
   margin-top: 0.4rem;
@@ -2434,17 +2413,22 @@ a.oz-card:hover {
   grid-template-columns: 2.2rem minmax(0, 1fr);
   gap: 1rem;
 }
-.oz-vsteps-num {
-  display: flex;
+.oz-vsteps-dot {
+  position: relative;
+  display: block;
   width: 2.2rem;
   height: 2.2rem;
-  align-items: center;
-  justify-content: center;
   border: 2px solid var(--xrora-accent);
   border-radius: 50%;
   background: var(--xrora-bg);
-  color: var(--xrora-accent);
-  font-weight: 700;
+}
+.oz-vsteps-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0.5rem;
+  border-radius: 50%;
+  background: var(--xrora-accent);
+  box-shadow: 0 0 12px var(--xrora-accent);
 }
 .oz-vsteps h3 {
   font-size: 1.1rem;
