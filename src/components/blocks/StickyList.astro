@@ -28,18 +28,13 @@ const headingId = `${id ?? "sticky"}-heading`;
         </a>
       )}
     </div>
-    <ol class="oz-rows">
-      {items.map((item, i) => (
+    <ul class="oz-rows">
+      {items.map((item) => (
         <li class="oz-row" data-reveal>
-          <span class="oz-row-num" aria-hidden="true">
-            /{String(i + 1).padStart(2, "0")}
-          </span>
-          <div>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-          </div>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
         </li>
       ))}
-    </ol>
+    </ul>
   </div>
 </section>
