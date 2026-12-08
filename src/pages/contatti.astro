@@ -29,9 +29,9 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
           {CONTACT_PAGE.nextSteps.heading}
         </h2>
         <ol class="oz-vsteps">
-          {CONTACT_PAGE.nextSteps.items.map((step, i) => (
+          {CONTACT_PAGE.nextSteps.items.map((step) => (
             <li data-reveal>
-              <span class="oz-vsteps-num">{i + 1}</span>
+              <span class="oz-vsteps-dot" aria-hidden="true" />
               <div>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
