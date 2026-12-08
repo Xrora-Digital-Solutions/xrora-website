@@ -5,13 +5,12 @@ interface Props {
   label?: string;
 }
 
-const { title, intro, label } = Astro.props;
+const { title, intro } = Astro.props;
 ---
 
 <section class="oz-page-head px-5 sm:px-8" aria-labelledby="page-title">
   <div class="oz-page-glow" aria-hidden="true"></div>
   <div class="relative mx-auto max-w-6xl">
-    {label && <p class="oz-label">{label}</p>}
     <h1 id="page-title" class="oz-page-title">
       {title}
     </h1>
