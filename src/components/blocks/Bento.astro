@@ -1,0 +1,59 @@
+---
+import Logo from "@/components/ui/Logo.astro";
+import type { MarketArea } from "@/data/pages";
+import { withBase } from "@/lib/url";
+
+interface Props {
+  label: string;
+  heading: string;
+  areas: readonly MarketArea[];
+  counts: Readonly<Record<string, number>>;
+}
+
+const { label, heading, areas, counts } = Astro.props;
+---
+
+<section
+  id="aree-di-mercato"
+  class="oz-block px-5 sm:px-8"
+  aria-labelledby="bento-heading"
+>
+  <div class="mx-auto max-w-6xl">
+    <p class="oz-label">{label}</p>
+    <h2 id="bento-heading" class="oz-h2">
+      {heading}
+    </h2>
+    <div class="oz-bento">
+      {areas.map((area, i) => (
+        <a
+          href={withBase(`/prodotti/#${area.slug}`)}
+          class:list={["oz-bento-tile", { "oz-bento-main": i === 0 }]}
+          data-reveal
+        >
+          {i === 0 && (
+            <span class="oz-bento-art" aria-hidden="true">
+              <Logo size={140} />
+            </span>
+          )}
+          <span class="oz-bento-top">
+            <span class="oz-bento-name">{area.title}</span>
+            <span
+              class:list={[
+                "oz-bento-count",
+                { "oz-status": !counts[area.category] },
+              ]}
+            >
+              {counts[area.category]
+                ? `${counts[area.category]} prodotti`
+                : "In arrivo"}
+            </span>
+          </span>
+          <span class="oz-bento-text">{area.description}</span>
+          <span class="oz-bento-go" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

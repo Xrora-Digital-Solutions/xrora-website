@@ -1,0 +1,30 @@
+---
+import { withBase } from "@/lib/url";
+
+interface Props {
+  label?: string;
+  heading: string;
+  text?: string;
+  button?: { label: string; href: string };
+}
+
+const { label, heading, text, button } = Astro.props;
+---
+
+<section class="oz-band" aria-label={heading}>
+  <div class="oz-band-sky" aria-hidden="true">
+    <span class="b1"></span>
+    <span class="b2"></span>
+    <span class="b3"></span>
+  </div>
+  <div class="oz-band-in mx-auto max-w-4xl px-5 sm:px-8" data-reveal>
+    {label && <p class="oz-label oz-band-label">{label}</p>}
+    <h2 class="oz-band-title">{heading}</h2>
+    {text && <p class="oz-band-text">{text}</p>}
+    {button && (
+      <a href={withBase(button.href)} class="oz-btn oz-btn-white">
+        {button.label} <span aria-hidden="true">→</span>
+      </a>
+    )}
+  </div>
+</section>

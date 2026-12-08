@@ -1,0 +1,66 @@
+---
+interface Props {
+  id?: string;
+  label: string;
+  heading: string;
+  intro?: string;
+  steps: readonly { title: string; text: string }[];
+}
+
+const { id, label, heading, intro, steps } = Astro.props;
+const n = steps.length;
+// Punti sulla curva M0 260 Q500 -40 1000 260 (viewBox 1000×300).
+const nodes = steps.map((_, i) => {
+  const t = (i + 0.5) / n;
+  const y = (1 - t) ** 2 * 260 + 2 * t * (1 - t) * -40 + t ** 2 * 260;
+  return { x: t * 100, y: (y / 300) * 100 };
+});
+---
+
+<section {id} class="oz-block px-5 sm:px-8" aria-labelledby={`${id}-heading`}>
+  <div class="mx-auto max-w-6xl">
+    <p class="oz-label">{label}</p>
+    <h2 id={`${id}-heading`} class="oz-h2">
+      {heading}
+    </h2>
+    {intro && <p class="oz-intro">{intro}</p>}
+    <div class="oz-arc" data-reveal style={`--n:${n}`}>
+      <div class="oz-arc-sky" aria-hidden="true">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="oz-arc-grad" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#34e3a2" />
+              <stop offset="0.55" stop-color="#33b8dc" />
+              <stop offset="1" stop-color="#8a6cf0" />
+            </linearGradient>
+          </defs>
+          <path
+            class="oz-arc-glow"
+            d="M0 260 Q500 -40 1000 260"
+            pathLength="1"
+          />
+          <path
+            class="oz-arc-line"
+            d="M0 260 Q500 -40 1000 260"
+            pathLength="1"
+          />
+        </svg>
+        {nodes.map((p, i) => (
+          <span
+            class="oz-arc-node"
+            style={`left:${p.x.toFixed(2)}%;top:${p.y.toFixed(2)}%;--i:${i}`}
+          />
+        ))}
+      </div>
+      <ol class="oz-arc-steps">
+        {steps.map((step, i) => (
+          <li style={`--i:${i}`}>
+            <span class="oz-arc-phase">Fase {i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
