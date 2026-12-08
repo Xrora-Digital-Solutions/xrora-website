@@ -10,6 +10,7 @@ test.describe("XRORA Homepage", () => {
       if (msg.type() === "error") consoleErrors.push(msg.text());
     });
 
+    await page.emulateMedia({ reducedMotion: "reduce" });
     const response = await page.goto("./");
     expect(response?.status()).toBe(200);
 
@@ -35,10 +36,12 @@ test.describe("XRORA Homepage", () => {
       .poll(() => html.evaluate((el) => el.classList.contains("dark")))
       .toBe(!wasDark);
 
+    await page.waitForTimeout(1000);
     const a11yCurrent = await new AxeBuilder({ page }).analyze();
     expect(a11yCurrent.violations).toEqual([]);
 
     await themeButton.click();
+    await page.waitForTimeout(1000);
     const a11yOther = await new AxeBuilder({ page }).analyze();
     expect(a11yOther.violations).toEqual([]);
 
@@ -55,11 +58,13 @@ test.describe("XRORA pagine interne", () => {
     ["cookie-policy/", "Cookie Policy"],
   ] as const) {
     test(`/${path} si apre e passa axe-core`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
       const response = await page.goto(path);
       expect(response?.status()).toBe(200);
       await expect(
         page.getByRole("heading", { level: 1, name: heading }),
       ).toBeVisible();
+      await page.waitForTimeout(1000);
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations).toEqual([]);
     });
