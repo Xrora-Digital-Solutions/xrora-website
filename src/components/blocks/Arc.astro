@@ -1,13 +1,13 @@
 ---
 interface Props {
   id?: string;
-  label: string;
+  label?: string;
   heading: string;
   intro?: string;
   steps: readonly { title: string; text: string }[];
 }
 
-const { id, label, heading, intro, steps } = Astro.props;
+const { id, heading, intro, steps } = Astro.props;
 const n = steps.length;
 // Punti sulla curva M0 260 Q500 -40 1000 260 (viewBox 1000×300).
 const nodes = steps.map((_, i) => {
@@ -19,7 +19,6 @@ const nodes = steps.map((_, i) => {
 
 <section {id} class="oz-block px-5 sm:px-8" aria-labelledby={`${id}-heading`}>
   <div class="mx-auto max-w-6xl">
-    <p class="oz-label">{label}</p>
     <h2 id={`${id}-heading`} class="oz-h2">
       {heading}
     </h2>
@@ -55,7 +54,6 @@ const nodes = steps.map((_, i) => {
       <ol class="oz-arc-steps">
         {steps.map((step, i) => (
           <li style={`--i:${i}`}>
-            <span class="oz-arc-phase">Fase {i + 1}</span>
             <h3>{step.title}</h3>
             <p>{step.text}</p>
           </li>

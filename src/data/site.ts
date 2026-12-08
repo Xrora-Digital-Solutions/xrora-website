@@ -1,3 +1,5 @@
+import type { IconName } from "@/data/pages";
+
 export interface SiteConfig {
   readonly name: string;
   readonly shortName: string;
@@ -6,11 +8,22 @@ export interface SiteConfig {
   readonly description: string;
 }
 
+export interface NavigationChild {
+  readonly label: string;
+  readonly href: string;
+  readonly description: string;
+  readonly icon: IconName;
+}
+
 export interface NavigationItem {
   readonly label: string;
   readonly href: string;
   /** Opens in a new tab (external site). */
   readonly external?: boolean;
+  /** Voci del pannello a tendina (desktop) e del gruppo (mobile). */
+  readonly children?: readonly NavigationChild[];
+  /** Testo del link alla pagina intera, in fondo al pannello. */
+  readonly overview?: string;
 }
 
 export interface ContactConfig {
@@ -46,8 +59,62 @@ export const SITE: SiteConfig = {
 };
 
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
-  { label: "Prodotti", href: "/prodotti/" },
-  { label: "Chi siamo", href: "/chi-siamo/" },
+  {
+    label: "Prodotti",
+    href: "/prodotti/",
+    overview: "Tutti i prodotti",
+    children: [
+      {
+        label: "B2B",
+        href: "/prodotti/#b2b",
+        description: "Strumenti per aziende e professionisti",
+        icon: "briefcase",
+      },
+      {
+        label: "B2C",
+        href: "/prodotti/#b2c",
+        description: "Prodotti digitali per le persone",
+        icon: "users",
+      },
+      {
+        label: "Altri",
+        href: "/prodotti/#altri",
+        description: "Progetti speciali e collaborazioni",
+        icon: "spark",
+      },
+    ],
+  },
+  {
+    label: "Chi siamo",
+    href: "/chi-siamo/",
+    overview: "Tutto su XRORA",
+    children: [
+      {
+        label: "Azienda",
+        href: "/chi-siamo/#azienda",
+        description: "Chi siamo e cosa facciamo",
+        icon: "building",
+      },
+      {
+        label: "Mission e Vision",
+        href: "/chi-siamo/#mission-vision",
+        description: "Dove vogliamo arrivare",
+        icon: "compass",
+      },
+      {
+        label: "Approccio",
+        href: "/chi-siamo/#approccio",
+        description: "Come lavoriamo ai progetti",
+        icon: "layers",
+      },
+      {
+        label: "Competenze",
+        href: "/chi-siamo/#competenze",
+        description: "I principi di ogni progetto",
+        icon: "star",
+      },
+    ],
+  },
   { label: "Contatti", href: "/contatti/" },
   {
     label: "GitHub",

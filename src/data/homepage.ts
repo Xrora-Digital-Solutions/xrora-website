@@ -28,27 +28,27 @@ export const WEB_DEV_CONTENT = {
   heading: "Sviluppo Web",
   activeServiceCount: 1,
   intro:
-    "Progettiamo siti e interfacce digitali. Il lavoro parte dalla struttura e tiene insieme contenuto, uso e manutenzione.",
+    "Facciamo siti e applicazioni web per aziende e professionisti. Partiamo da quello che ti serve davvero e lo costruiamo insieme a te.",
   pillars: [
     {
-      title: "Struttura",
+      title: "Siti aziendali",
       description:
-        "Pagine organizzate in modo chiaro, con componenti comprensibili e facili da mantenere.",
+        "Il sito della tua attività, chiaro e facile da aggiornare, fatto per farti trovare e contattare.",
     },
     {
-      title: "Prestazioni",
+      title: "Applicazioni web",
       description:
-        "Asset e rendering scelti in base al progetto, senza aggiungere peso al browser senza motivo.",
+        "Aree riservate, gestionali e strumenti interni da usare ogni giorno, anche dal telefono.",
     },
     {
-      title: "Accessibilità",
+      title: "Veloci ovunque",
       description:
-        "Contenuti semantici, uso da tastiera e rispetto delle preferenze di movimento.",
+        "Pagine leggere che si aprono subito, anche con poca connessione.",
     },
     {
-      title: "Continuità",
+      title: "Dopo il lancio",
       description:
-        "Scelte tecniche documentate per rendere più semplice l’evoluzione del sito.",
+        "Restiamo a disposizione per modifiche, nuove pagine e aggiornamenti.",
     },
   ] satisfies readonly WebDevPillar[],
 } as const;

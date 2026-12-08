@@ -1,8 +1,8 @@
 ---
-import AuroraBand from "@/components/blocks/AuroraBand.astro";
-import Bento from "@/components/blocks/Bento.astro";
+import Horizon from "@/components/blocks/Horizon.astro";
+import Deal from "@/components/blocks/Deal.astro";
 import Manifesto from "@/components/blocks/Manifesto.astro";
-import StickyList from "@/components/blocks/StickyList.astro";
+import Services from "@/components/blocks/Services.astro";
 import Arc from "@/components/blocks/Arc.astro";
 import ProductCard from "@/components/pages/ProductCard.astro";
 import {
@@ -32,7 +32,7 @@ const { intro, featured: feat, markets, process, cta } = HOME_CONTENT;
   link={intro.link}
 />
 
-<StickyList
+<Services
   id="cosa-facciamo"
   label={SERVICE_CONTENT.label}
   heading={SERVICE_CONTENT.heading}
@@ -41,12 +41,7 @@ const { intro, featured: feat, markets, process, cta } = HOME_CONTENT;
   items={SERVICE_CONTENT.pillars}
 />
 
-<Bento
-  label={markets.label}
-  heading={markets.heading}
-  areas={MARKET_AREAS}
-  counts={counts}
-/>
+<Deal heading={markets.heading} areas={MARKET_AREAS} counts={counts} />
 
 {featured.length > 0 && (
   <section
@@ -57,7 +52,6 @@ const { intro, featured: feat, markets, process, cta } = HOME_CONTENT;
     <div class="mx-auto max-w-6xl">
       <div class="oz-head-row">
         <div>
-          <p class="oz-label">{feat.label}</p>
           <h2 id="featured-heading" class="oz-h2">
             {feat.heading}
           </h2>
@@ -83,4 +77,4 @@ const { intro, featured: feat, markets, process, cta } = HOME_CONTENT;
   steps={PROCESS_STEPS}
 />
 
-<AuroraBand heading={cta.heading} text={cta.text} button={cta.button} />
+<Horizon heading={cta.heading} text={cta.text} button={cta.button} />
