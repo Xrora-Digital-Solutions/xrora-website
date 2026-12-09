@@ -660,10 +660,6 @@ html:not(.dark) .oz-footer .xr-s3 {
 .oz-nav {
   gap: 0.25rem;
   padding: 0.3rem;
-  border: 1px solid rgb(255 255 255 / 10%);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 5%);
-  backdrop-filter: blur(10px);
 }
 .oz-nav > li > a {
   display: inline-flex;
@@ -1207,11 +1203,6 @@ html:not(.dark) .oz-text .oz-btn-line:hover {
 .oz-header-solid .mobile-nav,
 .oz-header.is-scrolled .mobile-nav {
   background: var(--xrora-bg);
-}
-.oz-header-solid .oz-nav,
-.oz-header.is-scrolled .oz-nav {
-  border-color: var(--xrora-border);
-  background: var(--xrora-surface);
 }
 .oz-header-solid .oz-nav > li > a,
 .oz-header.is-scrolled .oz-nav > li > a {
