@@ -115,6 +115,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
       },
     ],
   },
+  { label: "Blog", href: "/blog/" },
   { label: "Contatti", href: "/contatti/" },
   {
     label: "GitHub",

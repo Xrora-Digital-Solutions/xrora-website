@@ -1,0 +1,197 @@
+---
+import SiteFooter from "@/components/layout/SiteFooter.astro";
+import SiteHeader from "@/components/layout/SiteHeader.astro";
+import PageHeader from "@/components/pages/PageHeader.astro";
+import { SITE } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const categories = ["Tutti", "Sviluppo", "Design", "Prodotto", "Accessibilità"];
+
+const featured = {
+  category: "Sviluppo",
+  title: "Un sito veloce lascia spazio alle idee",
+  excerpt:
+    "Le prestazioni non sono un dettaglio tecnico: aiutano le persone a trovare ciò che cercano, senza attese e senza attrito.",
+  image:
+    "https://cdn.21st.dev/assets/mirror/c8/c894c2bd61484440e20ce59d690902dc978262c43400a5eb72789e08bb5007aa.jpg",
+  readTime: "6 min di lettura",
+};
+
+const posts = [
+  {
+    category: "Design",
+    title: "Un design system comincia dalle decisioni",
+    excerpt:
+      "Colori e componenti funzionano quando rendono più semplici le scelte di ogni giorno.",
+    image:
+      "https://cdn.21st.dev/assets/mirror/30/306f48b6359097357c62172e23becab108ddbf852bb944b9b1783219250768bd.jpg",
+    readTime: "5 min",
+  },
+  {
+    category: "Prodotto",
+    title: "Una buona pagina accompagna, non interrompe",
+    excerpt:
+      "Gerarchia, contenuti e interazioni: progettare il percorso prima dei singoli elementi.",
+    image:
+      "https://cdn.21st.dev/assets/mirror/8a/8a54ed424f08d3d8c9a634c111fb92bc7066b5dbb1bc701ecc8ee1a978eb5236.jpg",
+    readTime: "7 min",
+  },
+  {
+    category: "Sviluppo",
+    title: "Meno complessità, più spazio per il progetto",
+    excerpt:
+      "Come scegliere strumenti web che aiutano a costruire e mantenere un prodotto digitale.",
+    image:
+      "https://cdn.21st.dev/assets/mirror/4e/4e235eed387a7868a218e4fbbc51af80d37cb8a06030273c2c5d41e3ce091e99.jpg",
+    readTime: "6 min",
+  },
+  {
+    category: "Design",
+    title: "La coerenza visiva si vede nei dettagli",
+    excerpt:
+      "Tipografia, spazi e stati interattivi: piccoli elementi che danno ritmo a un’esperienza.",
+    image:
+      "https://cdn.21st.dev/assets/mirror/18/18b91c11d5e76aef735bb1ed896ac562c4058dfaaf6a110219cea15088942569.jpg",
+    readTime: "4 min",
+  },
+  {
+    category: "Accessibilità",
+    title: "Accessibilità: un buon punto di partenza",
+    excerpt:
+      "Contrasto, tastiera e struttura semantica possono entrare nel lavoro fin dal primo giorno.",
+    image:
+      "https://cdn.21st.dev/assets/mirror/83/83e1fbccf7593d23be12525530591103414b7fe0d54dd78c536d298230b8531e.jpg",
+    readTime: "8 min",
+  },
+  {
+    category: "Prodotto",
+    title: "Prima del lancio, c’è la manutenzione",
+    excerpt:
+      "Un prodotto digitale cresce con verifiche regolari, contenuti aggiornati e scelte misurabili.",
+    image:
+      "https://cdn.21st.dev/assets/mirror/c6/c6c51783628e317008b03004640a273251c41c6373a6fc63738dc2d56df83965.jpg",
+    readTime: "5 min",
+  },
+];
+---
+
+<BaseLayout
+  title={`Blog — ${SITE.name}`}
+  description="Appunti e idee di XRORA su sviluppo web, design, prodotti digitali e accessibilità."
+>
+  <SiteHeader slot="header" />
+
+  <PageHeader
+    title="Idee che prendono forma."
+    intro="Appunti, metodi e prospettive sul digitale: quello che impariamo progettando e costruendo esperienze web."
+    label="Blog XRORA"
+  />
+
+  <section
+    class="oz-blog-feature px-5 sm:px-8"
+    aria-labelledby="blog-feature-title"
+  >
+    <div class="oz-blog-feature-card mx-auto max-w-6xl">
+      <div class="oz-blog-feature-image">
+        <img src={featured.image} alt="" fetchpriority="high" />
+        <span class="oz-blog-readtime">{featured.readTime}</span>
+      </div>
+      <div class="oz-blog-feature-copy">
+        <p class="oz-label">In evidenza · {featured.category}</p>
+        <h2 id="blog-feature-title">{featured.title}</h2>
+        <p>{featured.excerpt}</p>
+        <a class="oz-link" href="#articoli">
+          Esplora gli articoli <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="articoli"
+    class="oz-block oz-blog-list px-5 sm:px-8"
+    aria-labelledby="blog-list-title"
+  >
+    <div class="mx-auto max-w-6xl">
+      <div class="oz-head-row">
+        <div>
+          <p class="oz-label">Dal nostro lavoro</p>
+          <h2 id="blog-list-title" class="oz-h2">
+            Ultimi articoli
+          </h2>
+        </div>
+        <p class="oz-blog-count" data-blog-count aria-live="polite">
+          {posts.length} articoli
+        </p>
+      </div>
+
+      <div
+        class="oz-blog-filters"
+        role="group"
+        aria-label="Filtra gli articoli per argomento"
+      >
+        {categories.map((category, index) => (
+          <button
+            type="button"
+            class:list={["oz-blog-filter", { "is-active": index === 0 }]}
+            aria-pressed={index === 0 ? "true" : "false"}
+            data-blog-filter={category}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
+      <div class="oz-blog-grid" data-blog-grid>
+        {posts.map((post) => (
+          <article class="oz-blog-card" data-blog-category={post.category}>
+            <div class="oz-blog-card-image">
+              <img src={post.image} alt="" loading="lazy" />
+              <span class="oz-blog-readtime">{post.readTime}</span>
+            </div>
+            <div class="oz-blog-card-copy">
+              <p class="oz-tag">{post.category}</p>
+              <h3>{post.title}</h3>
+              <p class="oz-blog-excerpt">{post.excerpt}</p>
+              <p class="oz-blog-byline">Redazione XRORA</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const filters = [
+      ...document.querySelectorAll<HTMLButtonElement>("[data-blog-filter]"),
+    ];
+    const cards = [
+      ...document.querySelectorAll<HTMLElement>("[data-blog-category]"),
+    ];
+    const count = document.querySelector<HTMLElement>("[data-blog-count]");
+
+    filters.forEach((filter) => {
+      filter.addEventListener("click", () => {
+        const selected = filter.dataset.blogFilter;
+        let visible = 0;
+
+        filters.forEach((button) => {
+          const active = button === filter;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+
+        cards.forEach((card) => {
+          const show =
+            selected === "Tutti" || card.dataset.blogCategory === selected;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (count)
+          count.textContent = `${visible} ${visible === 1 ? "articolo" : "articoli"}`;
+      });
+    });
+  </script>
+  <SiteFooter slot="footer" />
+</BaseLayout>
