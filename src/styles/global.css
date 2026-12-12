@@ -6380,3 +6380,10 @@ html:not(.dark) .oz-tag {
     animation: none;
   }
 }
+
+/* Official XRORA wordmark: exact vector paths supplied in brand PDF. */
+.xr-wordmark { display: inline-flex; align-items: center; color: currentColor; }
+.xr-official-wordmark { display: block; width: clamp(6.6rem, 9vw, 8.25rem); height: auto; overflow: visible; }
+@media (max-width: 760px) {
+  .xr-official-wordmark { width: 6.35rem; }
+}
