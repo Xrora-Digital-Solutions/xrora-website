@@ -21,6 +21,8 @@ Se ci scrivi tramite il modulo di contatto, via email o su WhatsApp, trattiamo i
 
 I link a **Instagram** e **WhatsApp** portano a servizi di Meta Platforms: se li usi, i dati che condividi su quelle piattaforme sono trattati anche da Meta secondo la propria [informativa sulla privacy](https://www.facebook.com/privacy/policy/).
 
+La pagina Contatti contiene una **mappa di OpenStreetMap** che viene caricata solo se premi "Mostra la mappa interattiva": da quel momento il tuo browser si collega ai server di OpenStreetMap, che ricevono il tuo indirizzo IP secondo la propria [informativa sulla privacy](https://osmfoundation.org/wiki/Privacy_Policy). Lo stesso vale per i link "Indicazioni" (Google Maps) e "Apri in OpenStreetMap".
+
 ### Cosa non facciamo
 
 Il sito **non usa cookie di profilazione, strumenti di statistica o pubblicità**, e non condivide i tuoi dati con terzi per finalità di marketing. I caratteri tipografici sono ospitati direttamente sul sito, senza richieste a servizi esterni.
