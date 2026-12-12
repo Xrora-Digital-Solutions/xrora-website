@@ -216,7 +216,7 @@ export const BOT = {
     },
     {
       id: "chi",
-      keywords: ["chi siete", "chi sei", "xrora", "team", "storia", "siete"],
+      keywords: ["chi siete", "chi sei", "xrora", "team", "storia"],
       answer:
         "XRORA Digital Solutions sviluppa siti e interfacce web chiari, veloci e accessibili. Oggi il web è la nostra attività, domani vogliamo crescere verso il software.",
       links: [{ label: "Chi siamo", href: "/chi-siamo/" }],
