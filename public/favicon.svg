@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="8" y1="40" x2="40" y2="8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#64ffbf"/><stop offset=".55" stop-color="#4de1ff"/><stop offset="1" stop-color="#a98bff"/></linearGradient></defs><rect width="48" height="48" rx="11" fill="#03060b"/><circle cx="24" cy="23.5" r="13.5" fill="none" stroke="url(#g)" stroke-width="5.5"/><path d="M6.5 28H41.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="xrora-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#382653"/>
+      <stop offset="1" stop-color="#218c80"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="10" fill="url(#xrora-gradient)"/>
+  <g transform="translate(.15 -8.75) scale(.157)" fill="#fff">
+    <path d="M0 0-55.957-78.352H-88.988L-50.451-26.455C-47.003-21.829-40.47-14.318-29.94-8.397-17.579-1.446-5.993-.217 0 0" transform="matrix(1,0,0,-1,151.9305,208.71822)"/>
+    <path d="M0 0 55.957-78.352H88.988L50.451-26.455C47.003-21.829 40.47-14.318 29.94-8.397 17.579-1.446 5.993-.217 0 0" transform="matrix(1,0,0,-1,152.309,208.71822)"/>
+    <path d="M0 0 55.957 78.352H88.988L50.451 26.455C47.003 21.829 40.47 14.318 29.94 8.397 17.579 1.446 5.993 .217 0 0" transform="matrix(1,0,0,-1,152.309,208.32952)"/>
+    <path d="M0 0-55.957 78.352H-88.988L-50.451 26.455C-47.003 21.829-40.47 14.318-29.94 8.397-17.579 1.446-5.993 .217 0 0" transform="matrix(1,0,0,-1,151.9305,208.32952)"/>
+  </g>
+</svg>
