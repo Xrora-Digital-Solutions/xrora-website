@@ -1,6 +1,7 @@
 ---
 import "@/styles/global.css";
 import { SITE } from "@/data/site";
+import { XroraAssistant } from "@/components/chatbot/XroraAssistant";
 
 interface Props {
   title?: string;
@@ -15,6 +16,7 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const contactHref = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/contatti/`;
 const ogImage = new URL(
   `${import.meta.env.BASE_URL.replace(/\/$/, "")}/og-image.jpg`,
   Astro.site,
@@ -79,5 +81,6 @@ const ogImage = new URL(
       <slot />
     </main>
     <slot name="footer" />
+    <XroraAssistant client:load contactHref={contactHref} />
   </body>
 </html>
