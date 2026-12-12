@@ -6151,3 +6151,239 @@ html:not(.dark) .oz-dawn-stars {
 html:not(.dark) .oz-tag {
   color: #1c5f40;
 }
+
+
+/* ------------------------------------------------------------------ */
+/* XRORA — Art direction / Awwwards exploration                       */
+/* ------------------------------------------------------------------ */
+.xr-hero {
+  --pointer-x: .5;
+  --pointer-y: .5;
+  position: relative;
+  display: flex;
+  min-height: max(760px, 100svh);
+  align-items: center;
+  overflow: clip;
+  isolation: isolate;
+  padding: clamp(9rem, 17vh, 12rem) var(--page-gutter) clamp(6rem, 10vh, 8rem);
+  background: #0b1510;
+  color: #f0f3eb;
+}
+.xr-hero-atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.xr-aurora {
+  position: absolute;
+  inset: -12% -8% -4%;
+  width: 116%;
+  height: 116%;
+  overflow: visible;
+  transform: translate3d(calc((var(--pointer-x) - .5) * -22px), calc((var(--pointer-y) - .5) * -16px), 0);
+  transition: transform 900ms cubic-bezier(.2,.8,.2,1);
+}
+.xr-aurora path {
+  fill: none;
+  stroke: url(#xr-aurora-gradient);
+  stroke-linecap: round;
+}
+.xr-aurora-halo {
+  stroke-width: 110;
+  opacity: .16;
+  filter: url(#xr-aurora-blur);
+}
+.xr-aurora-line {
+  stroke-width: 2;
+  opacity: .8;
+  stroke-dasharray: 2 11;
+  animation: xr-aurora-drift 32s linear infinite;
+}
+.xr-hero-grain {
+  position: absolute;
+  inset: 0;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+.xr-hero-content {
+  width: min(100%, 1500px);
+  margin-inline: auto;
+}
+.xr-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: #b8c5bb;
+  font-size: .76rem;
+  font-weight: 550;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.xr-hero-eyebrow span {
+  width: .48rem;
+  height: .48rem;
+  border-radius: 50%;
+  background: #83e6ad;
+  box-shadow: 0 0 18px #83e6ad;
+}
+.xr-hero-eyebrow i {
+  color: #83e6ad;
+  font-style: normal;
+}
+.xr-hero h1 {
+  max-width: 12ch;
+  margin-top: clamp(2.4rem, 5vw, 5rem);
+  font-size: clamp(4.5rem, 12.2vw, 12.5rem);
+  font-weight: 560;
+  line-height: .84;
+  letter-spacing: -.085em;
+}
+.xr-hero h1 em {
+  color: #a4e9bb;
+  font-style: normal;
+}
+.xr-hero-foot {
+  display: grid;
+  grid-template-columns: minmax(240px, 410px) 1fr;
+  align-items: end;
+  gap: clamp(2rem, 8vw, 9rem);
+  margin-top: clamp(3rem, 7vw, 6.5rem);
+}
+.xr-hero-foot > p {
+  max-width: 36ch;
+  color: #c1ccc2;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.65;
+}
+.xr-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.8rem;
+}
+.xr-hero-primary,
+.xr-hero-secondary {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: .92rem;
+  font-weight: 600;
+}
+.xr-hero-primary {
+  padding: 0 1.2rem;
+  border: 1px solid #a4e9bb;
+  background: #a4e9bb;
+  color: #0b1510;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+.xr-hero-primary:hover {
+  transform: translateY(-3px);
+  background: transparent;
+  color: #d7f5e1;
+}
+.xr-hero-primary span,
+.xr-hero-secondary span {
+  transition: transform 180ms ease;
+}
+.xr-hero-primary:hover span {
+  transform: translate(2px, -2px);
+}
+.xr-hero-secondary {
+  color: #e4ece4;
+}
+.xr-hero-secondary:hover span {
+  transform: translateY(3px);
+}
+.xr-hero-index {
+  position: absolute;
+  right: var(--page-gutter);
+  bottom: 1.8rem;
+  left: var(--page-gutter);
+  display: flex;
+  justify-content: space-between;
+  color: #84948a;
+  font-family: var(--font-sans);
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.xr-hero-index span:first-child {
+  color: #d8e5d9;
+}
+.oz-header-overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  background: transparent;
+  color: #f0f3eb;
+}
+.oz-header-overlay .oz-logo,
+.oz-header-overlay .oz-nav > li > a,
+.oz-header-overlay .oz-dd-trigger,
+.oz-header-overlay .theme-toggle,
+.oz-header-overlay .mobile-menu-toggle {
+  color: #f0f3eb !important;
+}
+.oz-header-overlay .oz-nav > li > a,
+.oz-header-overlay .oz-dd-trigger {
+  border-radius: 0;
+}
+.oz-header-overlay .oz-nav-pill {
+  border-radius: 0;
+  background: rgb(255 255 255 / 9%);
+}
+.oz-header-overlay .oz-btn-white {
+  border-radius: 0;
+  background: #a4e9bb;
+  color: #0b1510;
+}
+@keyframes xr-aurora-drift {
+  to { stroke-dashoffset: -420; }
+}
+@media (max-width: 760px) {
+  .xr-hero {
+    min-height: max(720px, 100svh);
+    padding-top: 9rem;
+    padding-bottom: 5.5rem;
+  }
+  .xr-hero h1 {
+    font-size: clamp(4rem, 16vw, 7.5rem);
+    line-height: .88;
+  }
+  .xr-hero-foot {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    margin-top: 3rem;
+  }
+  .xr-hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .8rem;
+  }
+  .xr-hero-index {
+    gap: 1rem;
+    font-size: .58rem;
+  }
+  .xr-hero-index span:nth-child(2) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xr-aurora {
+    transform: none;
+    transition: none;
+  }
+  .xr-aurora-line {
+    animation: none;
+  }
+}
+
+/* Official XRORA wordmark: exact vector paths supplied in brand PDF. */
+.xr-wordmark { display: inline-flex; align-items: center; color: currentColor; }
+.xr-official-wordmark { display: block; width: clamp(6.6rem, 9vw, 8.25rem); height: auto; overflow: visible; }
+@media (max-width: 760px) {
+  .xr-official-wordmark { width: 6.35rem; }
+}
