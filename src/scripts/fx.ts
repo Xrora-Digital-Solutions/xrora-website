@@ -119,7 +119,7 @@ function magnetic() {
   if (!finePointer || reduce) return;
   document
     .querySelectorAll<HTMLElement>(
-      ".oz-hero .oz-btn, .oz-hz-btn, .oz-header-cta",
+      ".oz-hero .oz-btn, .oz-hz-btn, .oz-header-cta, [data-magnetic]",
     )
     .forEach((btn) => {
       btn.addEventListener("pointermove", (e) => {
