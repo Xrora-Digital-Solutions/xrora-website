@@ -893,7 +893,7 @@
   right: 22%;
   top: 28%;
   height: 22%;
-  border: 2px solid color-mix(in srgb, #a98bff 70%, transparent);
+  border: 2px solid color-mix(in srgb, #9a86f0 70%, transparent);
   border-bottom: 0;
   border-radius: 1.2rem 1.2rem 0 0;
 }
@@ -1133,7 +1133,7 @@
   inset: -3px;
   z-index: -1;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, #64ffbf, #4de1ff, #a98bff, #64ffbf);
+  background: conic-gradient(from 0deg, #5fdcb9, #6cc6d4, #9a86f0, #5fdcb9);
   animation: oz-spin 6s linear infinite;
 }
 .oz-bot-fab-ring::after {

@@ -6,20 +6,21 @@
 type Palette = [number, number, number][];
 
 const PALETTES: Record<string, Palette> = {
+  // Colori del logo: verde acqua e viola notte, resi luminosi per il cielo.
   mint: [
-    [0.3, 1, 0.7],
-    [0.25, 0.85, 1],
-    [0.62, 0.48, 1],
+    [0.3, 0.92, 0.72],
+    [0.48, 0.38, 0.95],
+    [0.25, 0.7, 0.8],
   ],
   cyan: [
-    [0.25, 0.85, 1],
-    [0.3, 1, 0.75],
-    [0.45, 0.55, 1],
+    [0.25, 0.75, 0.85],
+    [0.3, 0.92, 0.72],
+    [0.48, 0.38, 0.95],
   ],
   violet: [
-    [0.62, 0.48, 1],
-    [0.3, 1, 0.75],
-    [0.9, 0.5, 1],
+    [0.52, 0.4, 1],
+    [0.3, 0.92, 0.72],
+    [0.75, 0.45, 0.95],
   ],
 };
 
@@ -48,7 +49,7 @@ vec3 curtain(vec2 uv,float off,float sp,vec3 col,float hgt){
 }
 void main(){
  vec2 uv=gl_FragCoord.xy/r; vec2 q=vec2(uv.x*r.x/r.y,uv.y);
- vec3 sky=mix(mix(vec3(.02,.06,.08),vec3(.012,.02,.045),smoothstep(.2,1.,uv.y)),
+ vec3 sky=mix(mix(vec3(.03,.05,.08),vec3(.03,.02,.07),smoothstep(.2,1.,uv.y)),
               mix(vec3(.98,.62,.42),vec3(.07,.12,.28),smoothstep(.25,.95,uv.y)),dawn);
  vec2 cell=floor(q*420.);
  float st=step(.9965,h(cell))*smoothstep(.35,.9,uv.y)*(.6+.4*sin(t*2.+h(cell)*40.));
@@ -56,7 +57,7 @@ void main(){
  vec3 a=curtain(q,0.,.05,c1,.52)+curtain(q,3.7,.035,c2,.60)*.7+curtain(q,8.1,.028,c3,.70)*.6;
  a*=k*(1.-dawn*.85)*smoothstep(.32,.5,uv.y)*smoothstep(1.05,.78,uv.y);
  vec3 col=sky+a*.7;
- col+=vec3(.1,.35,.3)*exp(-pow((uv.y-.34)*7.,2.))*(.35+dawn*.6);
+ col+=vec3(.12,.3,.3)*exp(-pow((uv.y-.34)*7.,2.))*(.35+dawn*.6);
  gl_FragColor=vec4(1.-exp(-col*1.35),1.);
 }`;
 

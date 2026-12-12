@@ -10,10 +10,13 @@
   color-scheme: dark;
   --ink: #eef3f1;
   --muted: #a9b5b3;
-  --mint: #64ffbf;
-  --cyan: #4de1ff;
-  --violet: #a98bff;
-  --night: #04060b;
+  /* Colori del logo: viola notte #322653 → verde acqua #3a8f7d, più luminosi per il testo. */
+  --mint: #5fdcb9;
+  --cyan: #6cc6d4;
+  --violet: #9a86f0;
+  --brand-a: #322653;
+  --brand-b: #3a8f7d;
+  --night: #07060f;
   --glass: rgb(255 255 255 / 4%);
   --line: rgb(238 243 241 / 14%);
   --p: 0;
@@ -29,7 +32,7 @@
   --xrora-border-strong: #4b5a63;
   --xrora-text: var(--ink);
   --xrora-text-muted: var(--muted);
-  --xrora-accent: #78d7a2;
+  --xrora-accent: #5fdcb9;
   --xrora-accent-contrast: #04120c;
   --xrora-ease-out: var(--ease);
   --font-heading: "Manrope Variable", system-ui, sans-serif;
@@ -173,12 +176,17 @@ section[id] {
   opacity: calc(var(--dawn) * 1.4);
   transform: translate(-50%, calc(30% - var(--dawn) * 100%))
     scale(calc(0.8 + var(--dawn) * 0.2));
-  filter: drop-shadow(0 0 40px rgb(100 255 191 / 35%))
-    drop-shadow(0 0 120px rgb(77 225 255 / 25%));
+  filter: drop-shadow(0 0 40px rgb(95 220 185 / 35%))
+    drop-shadow(0 0 120px rgb(108 198 212 / 25%));
 }
 .pt-sun svg {
   width: 100%;
   height: 100%;
+  overflow: visible;
+}
+.pt-sun {
+  filter: drop-shadow(0 0 30px rgb(95 220 185 / 55%))
+    drop-shadow(0 0 90px rgb(154 134 240 / 45%)) !important;
 }
 /* Velo che tiene leggibile il testo lungo nelle pagine interne. */
 main::before {
@@ -215,29 +223,20 @@ main::before {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
-  font: 800 1.15rem/1 var(--font-heading);
-  letter-spacing: 0.14em;
-  text-decoration: none;
+  color: var(--ink);
 }
-.pt-brand-o {
-  position: relative;
-  display: inline-block;
-  width: 0.95em;
-  height: 0.95em;
-  margin: 0 0.06em;
-  border: 0.2em solid currentColor;
-  border-radius: 50%;
-  border-color: var(--mint) var(--cyan) var(--violet) var(--mint);
+.pt-brand .pt-word {
+  height: 1.35rem;
+  width: auto;
+  transition: transform 0.4s var(--ease);
 }
-.pt-brand-o::after {
-  content: "";
-  position: absolute;
-  left: -0.45em;
-  right: -0.45em;
-  top: 55%;
-  height: 0.13em;
-  border-radius: 2px;
-  background: var(--ink);
+.pt-brand:hover .pt-word-x {
+  transform: rotate(90deg);
+}
+.pt-word-x {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.6s var(--ease);
 }
 .pt-nav {
   display: flex;
@@ -380,7 +379,7 @@ main::before {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 10px 40px -12px rgb(100 255 191 / 50%);
+  box-shadow: 0 10px 40px -12px rgb(95 220 185 / 45%);
   transition:
     transform 0.25s var(--ease),
     box-shadow 0.25s;
@@ -462,64 +461,81 @@ main::before {
   text-align: center;
 }
 .pt-mega {
-  display: flex;
-  align-items: center;
-  font: 800 clamp(5rem, 23vw, 22rem) / 0.8 var(--font-heading);
-  letter-spacing: -0.06em;
+  width: min(86vw, 1100px);
+  color: #fff;
   transform: translateY(calc(var(--p) * -60vh)) scale(calc(1 - var(--p) * 0.6));
   opacity: calc(1 - var(--p) * 3.2);
 }
-.pt-mega > span {
-  display: inline-block;
-  background: linear-gradient(180deg, #fff 30%, rgb(255 255 255 / 55%));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: pt-rise 1.4s var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 70ms + 200ms);
+.pt-mega-word {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 10px 50px rgb(95 220 185 / 25%));
 }
-.pt-mega-o {
-  position: relative;
-  width: 0.78em;
-  height: 0.78em;
-  margin: 0 0.03em;
+/* I quattro bracci della X arrivano dagli angoli e si toccano al centro. */
+.pt-mega .pt-xa {
+  animation: pt-arm 1.5s var(--ease) both;
 }
-.pt-mega-o::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 0.15em;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 200deg,
-    var(--mint),
-    var(--cyan),
-    var(--violet),
-    var(--mint)
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: pt-spin 12s linear infinite;
+.pt-mega .pt-xa1 {
+  --dx: -60px;
+  --dy: 60px;
 }
-.pt-mega-o i {
-  position: absolute;
-  left: -0.28em;
-  right: -0.28em;
-  top: 56%;
-  height: 0.07em;
-  border-radius: 1em;
-  background: #fff;
-  transform-origin: left;
-  animation: pt-line 1.2s 1s var(--ease) both;
+.pt-mega .pt-xa2 {
+  --dx: 60px;
+  --dy: 60px;
+}
+.pt-mega .pt-xa3 {
+  --dx: 60px;
+  --dy: -60px;
+}
+.pt-mega .pt-xa4 {
+  --dx: -60px;
+  --dy: -60px;
+}
+@keyframes pt-arm {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+.pt-mega .pt-word-x {
+  animation: pt-meet 1.8s 1.2s ease-out both;
+}
+@keyframes pt-meet {
+  0% {
+    filter: none;
+  }
+  25% {
+    filter: drop-shadow(0 0 18px #5fdcb9) drop-shadow(0 0 40px #9a86f0);
+  }
+  100% {
+    filter: none;
+  }
+}
+.pt-mega .pt-word-rest path {
+  animation: pt-rise 1.3s var(--ease) both;
+}
+.pt-mega .pt-word-rest path:nth-child(1),
+.pt-mega .pt-word-rest path:nth-child(2) {
+  animation-delay: 0.55s;
+}
+.pt-mega .pt-word-rest path:nth-child(3) {
+  animation-delay: 0.65s;
+}
+.pt-mega .pt-word-rest path:nth-child(4),
+.pt-mega .pt-word-rest path:nth-child(5) {
+  animation-delay: 0.75s;
+}
+.pt-mega .pt-word-rest path:nth-child(6),
+.pt-mega .pt-word-rest path:nth-child(7) {
+  animation-delay: 0.85s;
 }
 @keyframes pt-rise {
   from {
-    transform: translateY(0.5em) rotate(4deg);
+    transform: translateY(28px);
     opacity: 0;
-    filter: blur(12px);
+    filter: blur(10px);
   }
 }
 @keyframes pt-line {
@@ -822,7 +838,7 @@ main::before {
   vector-effect: non-scaling-stroke;
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--t, 0));
-  filter: drop-shadow(0 0 10px rgb(77 225 255 / 60%));
+  filter: drop-shadow(0 0 10px rgb(95 220 185 / 55%));
 }
 .pt-stops li {
   position: absolute;
@@ -839,14 +855,23 @@ main::before {
 .pt-stops li::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0.55rem;
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
-  background: var(--night);
-  border: 2px solid var(--cyan);
-  box-shadow: 0 0 0 6px rgb(77 225 255 / 12%);
+  left: -0.15rem;
+  top: 0.4rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  background: linear-gradient(135deg, var(--violet), var(--mint));
+  /* La stella a quattro punte: il punto in cui si toccano i bracci della X. */
+  clip-path: polygon(
+    50% 0,
+    60% 40%,
+    100% 50%,
+    60% 60%,
+    50% 100%,
+    40% 60%,
+    0 50%,
+    40% 40%
+  );
+  filter: drop-shadow(0 0 6px rgb(95 220 185 / 70%));
 }
 .pt-stops li.is-on {
   opacity: 1;
@@ -1366,8 +1391,12 @@ main::before {
 .pt-foot-brand {
   display: flex;
   align-items: center;
-  font: 800 1.05rem/1 var(--font-heading) !important;
-  letter-spacing: 0.08em;
+  gap: 0.6rem;
+  font: 600 1rem/1 var(--font-heading) !important;
+}
+.pt-foot-brand .pt-word {
+  height: 1.1rem;
+  width: auto;
 }
 .pt-foot-muted {
   color: var(--muted);
@@ -1437,7 +1466,7 @@ main::before {
     display: grid;
     gap: 2rem;
     margin-left: 0.4rem;
-    border-left: 2px solid rgb(77 225 255 / 40%);
+    border-left: 2px solid rgb(108 198 212 / 40%);
   }
   .pt-stops li {
     position: static;
@@ -1503,9 +1532,16 @@ main::before {
   color: var(--night);
   font: 700 1rem/1 var(--font-heading);
   cursor: pointer;
-  box-shadow: 0 10px 40px -12px rgb(100 255 191 / 50%);
+  box-shadow: 0 10px 40px -12px rgb(95 220 185 / 45%);
 }
 .oz-form {
   display: grid;
   gap: 1rem;
+}
+.oz-bot-mark {
+  width: 1.35rem;
+  height: auto;
+}
+.oz-bot-fab-ring {
+  background: conic-gradient(from 0deg, #322653, #3a8f7d, #9a86f0, #322653);
 }

@@ -1,0 +1,49 @@
+---
+/** La X del logo: quattro bracci che si toccano in un punto. */
+interface Props {
+  class?: string;
+  gradient?: boolean;
+}
+const { class: className, gradient = false } = Astro.props;
+const id = `pt-xg-${Math.random().toString(36).slice(2, 7)}`;
+---
+
+<svg
+  class:list={["pt-xmark", className]}
+  viewBox="78 54 102 91"
+  aria-hidden="true"
+>
+  {gradient && (
+    <defs>
+      <linearGradient
+        id={id}
+        x1="78"
+        y1="100"
+        x2="180"
+        y2="100"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop offset="0" stop-color="#7b62e0"></stop>
+        <stop offset="1" stop-color="#4fd1b0"></stop>
+      </linearGradient>
+    </defs>
+  )}
+  <g fill={gradient ? `url(#${id})` : "currentColor"}>
+    <path
+      class="pt-xa pt-xa1"
+      d="M 129.02 99.72 L 98.85 141.97 L 81.03 141.97 L 101.82 113.98 C 103.67 111.49 107.20 107.44 112.88 104.25 C 119.54 100.50 125.79 99.83 129.02 99.72"
+    ></path>
+    <path
+      class="pt-xa pt-xa2"
+      d="M 129.23 99.72 L 159.40 141.97 L 177.21 141.97 L 156.43 113.98 C 154.57 111.49 151.05 107.44 145.37 104.25 C 138.70 100.50 132.46 99.83 129.23 99.72"
+    ></path>
+    <path
+      class="pt-xa pt-xa3"
+      d="M 129.23 99.51 L 159.40 57.26 L 177.21 57.26 L 156.43 85.25 C 154.57 87.74 151.05 91.79 145.37 94.98 C 138.70 98.73 132.46 99.39 129.23 99.51"
+    ></path>
+    <path
+      class="pt-xa pt-xa4"
+      d="M 129.02 99.51 L 98.85 57.26 L 81.03 57.26 L 101.82 85.25 C 103.67 87.74 107.20 91.79 112.88 94.98 C 119.54 98.73 125.79 99.39 129.02 99.51"
+    ></path>
+  </g>
+</svg>
