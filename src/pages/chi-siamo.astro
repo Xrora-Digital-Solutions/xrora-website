@@ -1,9 +1,9 @@
 ---
-import BigList from "@/components/blocks/BigList.astro";
+import Horizon from "@/components/blocks/Horizon.astro";
 import SiteFooter from "@/components/layout/SiteFooter.astro";
 import SiteHeader from "@/components/layout/SiteHeader.astro";
-import PageHeader from "@/components/pages/PageHeader.astro";
 import ApproachTabs from "@/components/sections/ApproachTabs";
+import Icon from "@/components/ui/Icon.astro";
 import { APPROACH_CONTENT } from "@/data/homepage";
 import { ABOUT_PAGE } from "@/data/pages";
 import { SITE } from "@/data/site";
@@ -20,15 +20,80 @@ const [lead, ...rest] = company.paragraphs;
 >
   <SiteHeader slot="header" />
 
-  <PageHeader title={ABOUT_PAGE.title} intro={ABOUT_PAGE.intro}>
-    <nav class="oz-chips" aria-label="Sezioni della pagina">
-      <a href="#azienda">Azienda</a>
-      <a href="#mission-vision">Mission & Vision</a>
-      <a href="#approccio">Approccio</a>
-      <a href="#competenze">Competenze</a>
-      <a href="#team">Team</a>
-    </nav>
-  </PageHeader>
+  <section class="oz-about-hero px-5 sm:px-8" aria-labelledby="page-title">
+    <div class="oz-page-glow" aria-hidden="true"></div>
+    <div class="oz-about-split relative mx-auto max-w-6xl">
+      <div>
+        <h1 id="page-title" class="oz-about-title">
+          {ABOUT_PAGE.title}
+        </h1>
+        <p class="sr-only">Costruiamo {ABOUT_PAGE.words.join(", ")}.</p>
+        <p class="oz-about-say" aria-hidden="true">
+          Costruiamo{" "}
+          <span class="oz-scramble" data-scramble={ABOUT_PAGE.words.join("|")}>
+            {ABOUT_PAGE.words[0]}
+          </span>
+        </p>
+        <p class="oz-page-intro">{ABOUT_PAGE.intro}</p>
+        <nav class="oz-chips" aria-label="Sezioni della pagina">
+          <a href="#azienda">Azienda</a>
+          <a href="#mission-vision">Mission & Vision</a>
+          <a href="#approccio">Approccio</a>
+          <a href="#competenze">Competenze</a>
+          <a href="#team">Team</a>
+        </nav>
+      </div>
+      <div class="oz-dawn" aria-hidden="true" data-tilt>
+        <span class="oz-dawn-aura"></span>
+        <span class="oz-dawn-stars">
+          {Array.from({ length: 14 }, (_, i) => (
+            <i
+              style={`--x:${(i * 37) % 100}%;--y:${(i * 23) % 55}%;--t:${(i % 5) * 0.7}s`}
+            />
+          ))}
+        </span>
+        <svg viewBox="0 0 200 200" class="oz-dawn-ring">
+          <defs>
+            <linearGradient
+              id="oz-dawn-g"
+              x1="30"
+              y1="170"
+              x2="170"
+              y2="30"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0" stop-color="#64ffbf" />
+              <stop offset=".55" stop-color="#4de1ff" />
+              <stop offset="1" stop-color="#a98bff" />
+            </linearGradient>
+          </defs>
+          <circle
+            cx="100"
+            cy="104"
+            r="66"
+            stroke="url(#oz-dawn-g)"
+            stroke-width="22"
+            fill="none"
+            pathLength="100"
+          />
+        </svg>
+        <svg
+          class="oz-dawn-mtn"
+          viewBox="0 0 200 60"
+          preserveAspectRatio="none"
+        >
+          <path
+            class="m1"
+            d="M0 60V30l25-18 17 14 20-20 22 18 16-10 18 14 22-20 20 14 18-10 22 14v34z"
+          />
+          <path
+            class="m2"
+            d="M0 60V40l30-14 25 12 25-16 30 18 25-12 30 14 35-12v30z"
+          />
+        </svg>
+      </div>
+    </div>
+  </section>
 
   <section
     id="azienda"
@@ -50,6 +115,15 @@ const [lead, ...rest] = company.paragraphs;
           <p>{p}</p>
         ))}
       </div>
+      <ul class="oz-facts">
+        {ABOUT_PAGE.facts.map((f) => (
+          <li data-reveal data-glow>
+            <Icon name={f.icon} size={20} />
+            <span class="oz-facts-k">{f.label}</span>
+            <span class="oz-facts-v">{f.value}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -87,12 +161,75 @@ const [lead, ...rest] = company.paragraphs;
     </div>
   </section>
 
-  <BigList
+  <section
     id="competenze"
-    heading={skills.heading}
-    intro={skills.intro}
-    items={skills.items}
-  />
+    class="oz-block px-5 sm:px-8"
+    aria-labelledby="competenze-h"
+  >
+    <div class="mx-auto max-w-6xl">
+      <h2 id="competenze-h" class="oz-h2">
+        {skills.heading}
+      </h2>
+      <p class="oz-intro">{skills.intro}</p>
+      <ul class="oz-live">
+        <li class="oz-live-card" data-reveal data-glow>
+          <div class="oz-live-demo oz-demo-grid" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
+          <h3>{skills.items[0].title}</h3>
+          <p>{skills.items[0].description}</p>
+        </li>
+        <li class="oz-live-card" data-reveal data-glow>
+          <div class="oz-live-demo oz-demo-speed" aria-hidden="true">
+            <svg viewBox="0 0 120 70">
+              <path
+                d="M10 62a50 50 0 0 1 100 0"
+                pathLength="100"
+                class="oz-speed-bg"
+              />
+              <path
+                d="M10 62a50 50 0 0 1 100 0"
+                pathLength="100"
+                class="oz-speed-fg"
+              />
+            </svg>
+            <span class="oz-speed-icon">
+              <Icon name="speed" size={26} />
+            </span>
+          </div>
+          <h3>{skills.items[1].title}</h3>
+          <p>{skills.items[1].description}</p>
+        </li>
+        <li class="oz-live-card" data-reveal data-glow>
+          <div class="oz-live-demo oz-demo-a11y" aria-hidden="true">
+            <span>Home</span>
+            <span>Servizi</span>
+            <span>Contatti</span>
+            <b class="oz-a11y-ring"></b>
+          </div>
+          <h3>{skills.items[2].title}</h3>
+          <p>{skills.items[2].description}</p>
+        </li>
+        <li class="oz-live-card" data-reveal data-glow>
+          <div class="oz-live-demo oz-demo-git" aria-hidden="true">
+            <span class="oz-git-line"></span>
+            <i />
+            <i />
+            <i />
+            <i />
+            <span class="oz-git-branch"></span>
+          </div>
+          <h3>{skills.items[3].title}</h3>
+          <p>{skills.items[3].description}</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
   <section id="team" class="oz-block px-5 sm:px-8" aria-labelledby="team-h">
     <div class="mx-auto max-w-6xl">
@@ -122,5 +259,18 @@ const [lead, ...rest] = company.paragraphs;
     </div>
   </section>
 
+  <Horizon
+    heading="Costruiamo il prossimo orizzonte insieme"
+    text="Un sito, un'applicazione o solo un'idea: raccontacela e partiamo da lì."
+    button={{ label: "Contattaci", href: "/contatti/" }}
+  />
+
   <SiteFooter slot="footer" />
 </BaseLayout>
+
+<script>
+  import { initAreaFx } from "@/scripts/area";
+  import { initScramble } from "@/scripts/scramble";
+  initAreaFx();
+  initScramble();
+</script>
