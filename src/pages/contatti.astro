@@ -3,9 +3,19 @@ import SiteFooter from "@/components/layout/SiteFooter.astro";
 import SiteHeader from "@/components/layout/SiteHeader.astro";
 import ContactForm from "@/components/pages/ContactForm.astro";
 import PageHeader from "@/components/pages/PageHeader.astro";
+import Icon from "@/components/ui/Icon.astro";
 import { CONTACT_PAGE } from "@/data/pages";
 import { CONTACT_CONFIG, SITE } from "@/data/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const c = CONTACT_PAGE.channels;
+const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
+  s.href.includes("wa.me"),
+);
+const instagram = CONTACT_CONFIG.socialLinks.find((s) =>
+  s.href.includes("instagram"),
+);
+const handle = (label: string) => label.split("·").pop()?.trim() ?? label;
 ---
 
 <BaseLayout
@@ -16,6 +26,89 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 
   <PageHeader title={CONTACT_PAGE.title} intro={CONTACT_PAGE.intro} />
 
+  {(CONTACT_CONFIG.email || whatsapp || instagram) && (
+    <section
+      class="oz-block oz-block-tight px-5 sm:px-8"
+      aria-labelledby="ch-h"
+    >
+      <div class="mx-auto max-w-6xl">
+        <h2 id="ch-h" class="sr-only">
+          {c.heading}
+        </h2>
+        <ul class="oz-channels">
+          {CONTACT_CONFIG.email && (
+            <li class="oz-channel" data-reveal>
+              <a
+                href={`mailto:${CONTACT_CONFIG.email}`}
+                class="oz-channel-link"
+              >
+                <span class="oz-dd-icon">
+                  <Icon name="mail" size={20} />
+                </span>
+                <span class="oz-channel-copy">
+                  <span class="oz-channel-title">{c.email.title}</span>
+                  <span class="oz-channel-value">{CONTACT_CONFIG.email}</span>
+                </span>
+              </a>
+              <button
+                type="button"
+                class="oz-copy"
+                data-copy={CONTACT_CONFIG.email}
+                data-done={c.email.copied}
+              >
+                {c.email.copy}
+              </button>
+            </li>
+          )}
+          {whatsapp && (
+            <li class="oz-channel" data-reveal>
+              <a
+                href={whatsapp.href}
+                class="oz-channel-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="oz-dd-icon">
+                  <Icon name="chat" size={20} />
+                </span>
+                <span class="oz-channel-copy">
+                  <span class="oz-channel-title">{c.whatsapp.title}</span>
+                  <span class="oz-channel-value">{handle(whatsapp.label)}</span>
+                </span>
+                <span class="oz-channel-go">
+                  {c.whatsapp.action} <span aria-hidden="true">↗</span>
+                </span>
+              </a>
+            </li>
+          )}
+          {instagram && (
+            <li class="oz-channel" data-reveal>
+              <a
+                href={instagram.href}
+                class="oz-channel-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="oz-dd-icon">
+                  <Icon name="star" size={20} />
+                </span>
+                <span class="oz-channel-copy">
+                  <span class="oz-channel-title">{c.instagram.title}</span>
+                  <span class="oz-channel-value">
+                    {handle(instagram.label)}
+                  </span>
+                </span>
+                <span class="oz-channel-go">
+                  {c.instagram.action} <span aria-hidden="true">↗</span>
+                </span>
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+    </section>
+  )}
+
   <section class="oz-block px-5 sm:px-8" aria-labelledby="form-h">
     <div class="oz-contact-grid mx-auto max-w-6xl">
       <div class="oz-form-panel">
@@ -25,6 +118,10 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
         <ContactForm />
       </div>
       <aside class="oz-contact-side" aria-labelledby="steps-h">
+        <figure class="oz-globe" aria-hidden="true">
+          <canvas data-globe></canvas>
+          <figcaption>{CONTACT_PAGE.globe}</figcaption>
+        </figure>
         <h2 id="steps-h" class="oz-label">
           {CONTACT_PAGE.nextSteps.heading}
         </h2>
@@ -39,35 +136,130 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             </li>
           ))}
         </ol>
-        <dl class="oz-contact-list">
-          <div>
-            <dt>{CONTACT_PAGE.email.heading}</dt>
-            <dd>
-              {CONTACT_CONFIG.email ? (
-                <a href={`mailto:${CONTACT_CONFIG.email}`}>
-                  {CONTACT_CONFIG.email}
-                </a>
-              ) : (
-                CONTACT_PAGE.email.pending
-              )}
-            </dd>
-          </div>
-          <div>
-            <dt>{CONTACT_PAGE.social.heading}</dt>
-            <dd>
-              {CONTACT_CONFIG.socialLinks.length > 0
-                ? CONTACT_CONFIG.socialLinks.map((s) => (
-                    <a href={s.href} target="_blank" rel="noopener noreferrer">
-                      {s.label}
-                    </a>
-                  ))
-                : CONTACT_PAGE.social.pending}
-            </dd>
-          </div>
-        </dl>
       </aside>
     </div>
   </section>
 
   <SiteFooter slot="footer" />
 </BaseLayout>
+
+<script>
+  // Copia l'indirizzo email negli appunti.
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => {
+    const label = b.textContent;
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? "");
+        b.textContent = b.dataset.done ?? label;
+        b.classList.add("is-done");
+        window.setTimeout(() => {
+          b.textContent = label;
+          b.classList.remove("is-done");
+        }, 1800);
+      } catch {
+        /* appunti non disponibili: resta il link email */
+      }
+    });
+  });
+
+  // Globo a puntini che gira piano, con l'Italia evidenziata.
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-globe]");
+  const ctx = canvas?.getContext("2d");
+  if (canvas && ctx) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const N = 900;
+    const pts: [number, number, number][] = [];
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (i / (N - 1)) * 2;
+      const r = Math.sqrt(1 - y * y);
+      const t = golden * i;
+      pts.push([Math.cos(t) * r, y, Math.sin(t) * r]);
+    }
+    const lat = (42 * Math.PI) / 180;
+    const lon = (12.5 * Math.PI) / 180;
+    const home: [number, number, number] = [
+      Math.cos(lat) * Math.sin(lon),
+      Math.sin(lat),
+      Math.cos(lat) * Math.cos(lon),
+    ];
+    let size = 0;
+    let visible = false;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      size = canvas.clientWidth;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const project = (
+      p: [number, number, number],
+      rot: number,
+      tilt: number,
+    ) => {
+      const [x, y, z] = p;
+      const cx = x * Math.cos(rot) - z * Math.sin(rot);
+      const cz = x * Math.sin(rot) + z * Math.cos(rot);
+      const cy = y * Math.cos(tilt) - cz * Math.sin(tilt);
+      const cz2 = y * Math.sin(tilt) + cz * Math.cos(tilt);
+      return [cx, cy, cz2] as const;
+    };
+    const draw = (time: number) => {
+      const R = size * 0.42;
+      const c = size / 2;
+      ctx.clearRect(0, 0, size, size);
+      const rot = reduce.matches ? 0.22 : Math.sin(time / 6000) * 0.6 + 0.22;
+      const tilt = 0.55;
+      const night = document.documentElement.classList.contains("dark");
+      const halo = ctx.createRadialGradient(c, c, R * 0.6, c, c, R * 1.18);
+      halo.addColorStop(0, "rgba(77,225,255,0)");
+      halo.addColorStop(
+        0.7,
+        night ? "rgba(52,227,162,0.12)" : "rgba(26,143,201,0.10)",
+      );
+      halo.addColorStop(1, "rgba(138,108,240,0)");
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, size, size);
+      for (const p of pts) {
+        const [x, y, z] = project(p, rot, tilt);
+        if (z < -0.1) continue;
+        const a = 0.15 + 0.75 * Math.max(0, z);
+        ctx.fillStyle = night
+          ? `rgba(160, 235, 215, ${a})`
+          : `rgba(20, 90, 110, ${a})`;
+        ctx.beginPath();
+        ctx.arc(c + x * R, c - y * R, 1.1 + z * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      const [hx, hy, hz] = project(home, rot, tilt);
+      if (hz > 0) {
+        const px = c + hx * R;
+        const py = c - hy * R;
+        const pulse = reduce.matches ? 0.5 : (time % 2200) / 2200;
+        ctx.strokeStyle = `rgba(52, 227, 162, ${1 - pulse})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(px, py, 4 + pulse * 16, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "#34e3a2";
+        ctx.shadowColor = "#34e3a2";
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      if (visible && !reduce.matches) requestAnimationFrame(draw);
+    };
+    resize();
+    window.addEventListener("resize", () => {
+      resize();
+      draw(performance.now());
+    });
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) requestAnimationFrame(draw);
+    }).observe(canvas);
+    draw(performance.now());
+  }
+</script>

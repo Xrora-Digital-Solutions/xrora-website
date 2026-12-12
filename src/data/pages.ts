@@ -7,35 +7,129 @@ import {
 
 export type ProductCategory = "B2B" | "B2C" | "Altri";
 
+export interface MarketOffer {
+  readonly title: string;
+  readonly description: string;
+  readonly icon: IconName;
+}
+
 export interface MarketArea {
   readonly category: ProductCategory;
   readonly slug: string;
   readonly title: string;
+  /** Testo breve: carte in Home, indice Prodotti e menu. */
   readonly description: string;
+  /** Testo d'apertura della pagina dell'area. */
+  readonly intro: string;
+  readonly icon: IconName;
+  readonly offersHeading: string;
+  readonly offers: readonly MarketOffer[];
 }
 
-/** Product areas, in display order. `slug` is used in URLs and anchors. */
+/**
+ * Aree dei prodotti, nell'ordine in cui compaiono. `slug` è l'indirizzo della
+ * pagina (/prodotti/<slug>/). `category` resta il valore usato nelle schede
+ * prodotto (B2C = Privati, B2B = Aziende, Altri = Progetti speciali).
+ */
 export const MARKET_AREAS: readonly MarketArea[] = [
   {
-    category: "B2B",
-    slug: "b2b",
-    title: "B2B",
+    category: "B2C",
+    slug: "privati",
+    title: "Privati",
     description:
-      "Strumenti e siti pensati per aziende e professionisti, da usare nel lavoro di ogni giorno.",
+      "Strumenti digitali per le persone: semplici da capire, piacevoli da usare.",
+    intro:
+      "Siti e piccole applicazioni per chi vuole presentarsi online, organizzare un evento o semplificarsi le cose di ogni giorno, anche senza essere esperto.",
+    icon: "users",
+    offersHeading: "Cosa possiamo fare per te",
+    offers: [
+      {
+        title: "Siti personali e portfolio",
+        description:
+          "Uno spazio online tuo, per presentarti o mostrare quello che fai.",
+        icon: "star",
+      },
+      {
+        title: "Pagine per eventi",
+        description:
+          "Matrimoni, feste, associazioni: tutte le informazioni in una pagina da condividere.",
+        icon: "spark",
+      },
+      {
+        title: "App e strumenti semplici",
+        description:
+          "Piccole applicazioni web per organizzare, prenotare o tenere traccia delle cose.",
+        icon: "layers",
+      },
+    ],
   },
   {
-    category: "B2C",
-    slug: "b2c",
-    title: "B2C",
+    category: "B2B",
+    slug: "aziende",
+    title: "Aziende",
     description:
-      "Prodotti digitali pensati per le persone: semplici da capire, piacevoli da usare.",
+      "Siti e strumenti per aziende e professionisti, da usare nel lavoro di ogni giorno.",
+    intro:
+      "Dal sito della tua attività agli strumenti interni per clienti, ordini e appuntamenti: costruiamo quello che serve al tuo lavoro e lo seguiamo nel tempo.",
+    icon: "briefcase",
+    offersHeading: "Cosa facciamo per le aziende",
+    offers: [
+      {
+        title: "Siti aziendali",
+        description:
+          "Il sito della tua attività, chiaro, veloce e facile da aggiornare.",
+        icon: "building",
+      },
+      {
+        title: "Gestionali e aree riservate",
+        description:
+          "Strumenti per clienti, ordini, appuntamenti o documenti, usabili anche dal telefono.",
+        icon: "layers",
+      },
+      {
+        title: "Integrazioni",
+        description:
+          "Colleghiamo il sito agli strumenti che usi già, per evitare lavoro ripetuto.",
+        icon: "compass",
+      },
+      {
+        title: "Assistenza nel tempo",
+        description:
+          "Aggiornamenti, modifiche e nuove funzioni anche dopo il lancio.",
+        icon: "chat",
+      },
+    ],
   },
   {
     category: "Altri",
-    slug: "altri",
-    title: "Altri",
+    slug: "progetti-speciali",
+    title: "Progetti speciali",
     description:
-      "Progetti speciali, sperimentazioni e collaborazioni che non rientrano nelle altre aree.",
+      "Sperimentazioni, collaborazioni e idee che non rientrano nelle altre aree.",
+    intro:
+      "A volte un progetto non sta in nessuna categoria: un'idea da provare, una collaborazione, un'esperienza da far ricordare. Qui c'è spazio per quelle cose.",
+    icon: "spark",
+    offersHeading: "Che tipo di progetti",
+    offers: [
+      {
+        title: "Prototipi",
+        description:
+          "Trasformiamo un'idea in una prima versione da provare e mostrare.",
+        icon: "plan",
+      },
+      {
+        title: "Collaborazioni",
+        description:
+          "Lavoriamo con studi, agenzie e professionisti su progetti condivisi.",
+        icon: "users",
+      },
+      {
+        title: "Esperienze interattive",
+        description:
+          "Pagine web che si fanno ricordare, per eventi, lanci o campagne.",
+        icon: "star",
+      },
+    ],
   },
 ];
 
@@ -136,6 +230,12 @@ export const PRODUCTS_PAGE = {
   intro:
     "I prodotti XRORA, divisi per area. Ogni scheda porta alla pagina del prodotto.",
   emptyCategory: "Nessun prodotto pubblicato in quest'area per il momento.",
+  productsHeading: "Prodotti",
+  comingSoon: {
+    title: "I primi prodotti sono in arrivo",
+    text: "Stiamo preparando i primi prodotti di quest'area. Se hai un'idea o un'esigenza, raccontacela: è il modo migliore per partire.",
+  },
+  otherAreas: "Le altre aree",
   emptyCta: {
     label: "Hai un'idea per quest'area? Scrivici",
     href: "/contatti/",
@@ -246,8 +346,22 @@ export const CONTACT_PAGE = {
   },
   intro:
     "Scrivici per un progetto, una domanda o una collaborazione. Ti rispondiamo il prima possibile.",
+  channels: {
+    heading: "Scrivici dove preferisci",
+    email: { title: "Email", copy: "Copia", copied: "Copiato" },
+    whatsapp: { title: "WhatsApp", action: "Apri la chat" },
+    instagram: { title: "Instagram", action: "Seguici" },
+  },
+  globe: "XRORA · Italia",
   form: {
     heading: "Modulo di contatto",
+    topicLabel: "Di cosa hai bisogno?",
+    topics: [
+      { value: "Sito web", icon: "building" },
+      { value: "Applicazione", icon: "layers" },
+      { value: "Progetto speciale", icon: "spark" },
+      { value: "Altro", icon: "chat" },
+    ] satisfies readonly { value: string; icon: IconName }[],
     nameLabel: "Nome",
     emailLabel: "Email",
     messageLabel: "Messaggio",

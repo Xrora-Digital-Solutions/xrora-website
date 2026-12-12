@@ -52,6 +52,9 @@ test.describe("XRORA Homepage", () => {
 test.describe("XRORA pagine interne", () => {
   for (const [path, heading] of [
     ["prodotti/", "Prodotti"],
+    ["prodotti/privati/", "Privati"],
+    ["prodotti/aziende/", "Aziende"],
+    ["prodotti/progetti-speciali/", "Progetti speciali"],
     ["chi-siamo/", "Chi siamo"],
     ["contatti/", "Contatti"],
     ["privacy-policy/", "Privacy Policy"],

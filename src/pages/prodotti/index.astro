@@ -34,24 +34,20 @@ const areas = MARKET_AREAS.map((area) => ({
       <ul class="oz-index">
         {areas.map((area) => (
           <li id={area.slug} data-reveal>
-            <span class="oz-index-name">{area.title}</span>
+            <a href={withBase(`/prodotti/${area.slug}/`)} class="oz-index-name">
+              {area.title}
+            </a>
             <span class="oz-index-text">{area.description}</span>
             <span class="oz-index-meta">
               {area.items.length > 0 ? (
-                <a href={`#${area.slug}-prodotti`} class="oz-link">
-                  {area.items.length} prodotti <span aria-hidden="true">↓</span>
-                </a>
+                <span class="oz-index-count">{area.items.length} prodotti</span>
               ) : (
-                <>
-                  <span class="oz-status">In arrivo</span>
-                  <a
-                    href={withBase(PRODUCTS_PAGE.emptyCta.href)}
-                    class="oz-link"
-                  >
-                    Proponi un’idea <span aria-hidden="true">→</span>
-                  </a>
-                </>
+                <span class="oz-status">In arrivo</span>
               )}
+              <a href={withBase(`/prodotti/${area.slug}/`)} class="oz-link">
+                Scopri <span class="sr-only">{area.title}</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </span>
           </li>
         ))}

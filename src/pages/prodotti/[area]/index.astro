@@ -1,0 +1,134 @@
+---
+import Horizon from "@/components/blocks/Horizon.astro";
+import SiteFooter from "@/components/layout/SiteFooter.astro";
+import SiteHeader from "@/components/layout/SiteHeader.astro";
+import ProductCard from "@/components/pages/ProductCard.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { MARKET_AREAS, PRODUCTS_PAGE, type MarketArea } from "@/data/pages";
+import { SITE } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getProducts } from "@/lib/products";
+import { withBase } from "@/lib/url";
+
+export function getStaticPaths() {
+  return MARKET_AREAS.map((area) => ({
+    params: { area: area.slug },
+    props: { area },
+  }));
+}
+
+interface Props {
+  area: MarketArea;
+}
+
+const { area } = Astro.props;
+const products = (await getProducts()).filter(
+  (p) => p.data.category === area.category,
+);
+const others = MARKET_AREAS.filter((a) => a.slug !== area.slug);
+---
+
+<BaseLayout
+  title={`${area.title} — ${SITE.name}`}
+  description={area.description}
+>
+  <SiteHeader slot="header" />
+
+  <section class="oz-area-hero px-5 sm:px-8" aria-labelledby="area-title">
+    <div class="oz-area-glow" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-6xl">
+      <a href={withBase("/prodotti/")} class="oz-area-back">
+        <span aria-hidden="true">←</span> Prodotti
+      </a>
+      <div class="oz-area-head">
+        <span class="oz-area-icon" aria-hidden="true">
+          <Icon name={area.icon} size={30} />
+        </span>
+        <h1 id="area-title" class="oz-area-title">
+          {area.title}
+        </h1>
+      </div>
+      <p class="oz-area-intro">{area.intro}</p>
+    </div>
+  </section>
+
+  <section class="oz-block px-5 sm:px-8" aria-labelledby="offers-h">
+    <div class="mx-auto max-w-6xl">
+      <h2 id="offers-h" class="oz-h2">
+        {area.offersHeading}
+      </h2>
+      <ul
+        class:list={["oz-offers", { "oz-offers-4": area.offers.length === 4 }]}
+      >
+        {area.offers.map((offer) => (
+          <li class="oz-offer" data-reveal>
+            <span class="oz-dd-icon">
+              <Icon name={offer.icon} size={20} />
+            </span>
+            <h3>{offer.title}</h3>
+            <p>{offer.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="oz-block px-5 sm:px-8" aria-labelledby="products-h">
+    <div class="mx-auto max-w-6xl">
+      <h2 id="products-h" class="oz-h2">
+        {PRODUCTS_PAGE.productsHeading}
+      </h2>
+      {products.length > 0 ? (
+        <div class="oz-grid-3 mt-8">
+          {products.map((product) => (
+            <ProductCard product={product} />
+          ))}
+        </div>
+      ) : (
+        <div class="oz-soon" data-reveal>
+          <span class="oz-status">In arrivo</span>
+          <h3>{PRODUCTS_PAGE.comingSoon.title}</h3>
+          <p>{PRODUCTS_PAGE.comingSoon.text}</p>
+          <a
+            href={withBase(PRODUCTS_PAGE.emptyCta.href)}
+            class="oz-btn oz-btn-white"
+          >
+            Raccontaci la tua idea <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="oz-block px-5 sm:px-8" aria-labelledby="others-h">
+    <div class="mx-auto max-w-6xl">
+      <h2 id="others-h" class="oz-h2">
+        {PRODUCTS_PAGE.otherAreas}
+      </h2>
+      <div class="oz-others">
+        {others.map((o) => (
+          <a href={withBase(`/prodotti/${o.slug}/`)} class="oz-other">
+            <span class="oz-dd-icon">
+              <Icon name={o.icon} size={20} />
+            </span>
+            <span class="oz-other-copy">
+              <span class="oz-other-title">{o.title}</span>
+              <span class="oz-other-text">{o.description}</span>
+            </span>
+            <span class="oz-other-go" aria-hidden="true">
+              →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Horizon
+    heading="Hai un progetto in mente?"
+    text="Raccontacelo: ti rispondiamo con una prima idea di percorso, tempi e costi."
+    button={{ label: "Contattaci", href: "/contatti/" }}
+  />
+
+  <SiteFooter slot="footer" />
+</BaseLayout>
