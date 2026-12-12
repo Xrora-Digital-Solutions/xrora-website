@@ -1,95 +1,61 @@
 ---
-import { HERO_CONTENT } from "@/data/homepage";
 import { withBase } from "@/lib/url";
-import { MOUNTAINS_FAR, MOUNTAINS_MID, MOUNTAINS_NEAR } from "@/data/mountains";
 ---
 
-<section
-  id="top"
-  aria-labelledby="hero-heading"
-  class="oz-hero relative isolate overflow-hidden"
->
-  <div class="oz-sky" aria-hidden="true">
-    <div class="oz-day">
-      <span class="oz-sun"></span>
-      <span class="oz-cloud oz-c1"></span>
-      <span class="oz-cloud oz-c2"></span>
-      <span class="oz-cloud oz-c3"></span>
-    </div>
-    <div class="oz-stars"></div>
-    <canvas class="oz-aurora-gl" aria-hidden="true"></canvas>
-    <div class="oz-aurora">
-      <div class="oz-glow">
-        <span class="oz-g1"></span>
-        <span class="oz-g2"></span>
-        <span class="oz-g3"></span>
-      </div>
-      <div class="oz-rays"></div>
-    </div>
-
-    <div class="oz-word">XRORA</div>
-
-    <svg class="oz-defs" width="0" height="0">
+<section class="xr-hero" id="top" aria-labelledby="xr-hero-title">
+  <div class="xr-hero-atmosphere" aria-hidden="true">
+    <svg class="xr-aurora" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="oz-edge" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#64ffbf"></stop>
-          <stop offset=".6" stop-color="#4de1ff"></stop>
-          <stop offset="1" stop-color="#a98bff"></stop>
+        <linearGradient id="xr-aurora-gradient" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#6ce8a9" stop-opacity="0" />
+          <stop offset=".28" stop-color="#6ce8a9" />
+          <stop offset=".68" stop-color="#b4f4ce" />
+          <stop offset="1" stop-color="#6ce8a9" stop-opacity="0" />
         </linearGradient>
+        <filter id="xr-aurora-blur" x="-30%" y="-100%" width="160%" height="300%">
+          <feGaussianBlur stdDeviation="30" />
+        </filter>
       </defs>
+      <path class="xr-aurora-halo" d="M-120 490 C180 180 360 720 680 390 S1160 130 1740 360" />
+      <path class="xr-aurora-line" d="M-120 490 C180 180 360 720 680 390 S1160 130 1740 360" />
     </svg>
-    <svg
-      class="oz-mountains oz-m1"
-      viewBox="0 0 1600 400"
-      preserveAspectRatio="none"
-      set:html={MOUNTAINS_FAR}
-    />
-    <div class="oz-mountains oz-mist"></div>
-    <svg
-      class="oz-mountains oz-m2"
-      viewBox="0 0 1600 400"
-      preserveAspectRatio="none"
-      set:html={MOUNTAINS_MID}
-    />
-    <svg
-      class="oz-mountains oz-m3"
-      viewBox="0 0 1600 400"
-      preserveAspectRatio="none"
-      set:html={MOUNTAINS_NEAR}
-    />
-    <div class="oz-ground"></div>
-    <div class="oz-horizon"></div>
+    <div class="xr-hero-grain"></div>
   </div>
 
-  <div class="oz-text">
-    <div class="oz-text-in mx-auto max-w-6xl px-5 sm:px-8">
-      <h1 id="hero-heading" class="oz-title">
-        {HERO_CONTENT.titleLine}
-        <br />
-        {HERO_CONTENT.titlePrefix} <span>{HERO_CONTENT.titleHighlight}</span>
-      </h1>
-      <div class="oz-buttons">
-        <a
-          href={withBase(HERO_CONTENT.primaryCta.href)}
-          class="oz-btn oz-btn-white"
-        >
-          {HERO_CONTENT.primaryCta.label} <span aria-hidden="true">→</span>
-        </a>
-        <a
-          href={withBase(HERO_CONTENT.secondaryCta.href)}
-          class="oz-btn oz-btn-line"
-        >
-          {HERO_CONTENT.secondaryCta.label}
-        </a>
+  <div class="xr-hero-content">
+    <p class="xr-hero-eyebrow"><span></span> Studio digitale indipendente <i>—</i> Sicilia, Italia</p>
+    <h1 id="xr-hero-title">Il digitale<br /><em>prende forma.</em></h1>
+    <div class="xr-hero-foot">
+      <p>Progettiamo e sviluppiamo esperienze web con una direzione precisa: utili, riconoscibili, costruite per durare.</p>
+      <div class="xr-hero-actions">
+        <a class="xr-hero-primary" href={withBase("/contatti/")}>Parliamo del tuo progetto <span aria-hidden="true">↗</span></a>
+        <a class="xr-hero-secondary" href={withBase("/chi-siamo/")}>Scopri XRORA <span aria-hidden="true">↓</span></a>
       </div>
     </div>
+  </div>
+
+  <div class="xr-hero-index" aria-hidden="true">
+    <span>XRORA®</span>
+    <span>Web design / Development</span>
+    <span>01 — 05</span>
   </div>
 </section>
 
 <script>
-  import { startAurora } from "@/scripts/aurora";
-
-  const hero = document.getElementById("top");
-  const canvas = hero?.querySelector<HTMLCanvasElement>(".oz-aurora-gl");
-  if (hero && canvas) startAurora(canvas, hero);
+  const hero = document.querySelector<HTMLElement>(".xr-hero");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (hero && pointer.matches && !motion.matches) {
+    hero.addEventListener("pointermove", (event) => {
+      const bounds = hero.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      hero.style.setProperty("--pointer-x", x.toFixed(3));
+      hero.style.setProperty("--pointer-y", y.toFixed(3));
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => {
+      hero.style.setProperty("--pointer-x", ".5");
+      hero.style.setProperty("--pointer-y", ".5");
+    }, { passive: true });
+  }
 </script>
