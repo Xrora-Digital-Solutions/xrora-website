@@ -1,12 +1,9 @@
 ---
-import SiteFooter from "@/components/layout/SiteFooter.astro";
-import SiteHeader from "@/components/layout/SiteHeader.astro";
 import ContactForm from "@/components/pages/ContactForm.astro";
-import PageHeader from "@/components/pages/PageHeader.astro";
-import Icon from "@/components/ui/Icon.astro";
 import { CONTACT_PAGE } from "@/data/pages";
 import { CONTACT_CONFIG, SITE } from "@/data/site";
-import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/proto/PageHero.astro";
+import ProtoLayout from "@/proto/ProtoLayout.astro";
 
 const c = CONTACT_PAGE.channels;
 const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
@@ -15,159 +12,125 @@ const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
 const instagram = CONTACT_CONFIG.socialLinks.find((s) =>
   s.href.includes("instagram"),
 );
-const handle = (label: string) => label.split("·").pop()?.trim() ?? label;
+const after = (label: string) => label.split("·").pop()?.trim() ?? label;
+const a = CONTACT_CONFIG.address;
+const mapSrc = a
+  ? `https://www.openstreetmap.org/export/embed.html?bbox=${(a.lon - 0.0085).toFixed(4)},${(a.lat - 0.0045).toFixed(4)},${(a.lon + 0.0085).toFixed(4)},${(a.lat + 0.0045).toFixed(4)}&layer=mapnik&marker=${a.lat},${a.lon}`
+  : "";
 ---
 
-<BaseLayout
+<ProtoLayout
   title={`${CONTACT_PAGE.title} — ${SITE.name}`}
   description={CONTACT_PAGE.intro}
+  skyK={0.8}
 >
-  <SiteHeader slot="header" />
+  <PageHero
+    title="Contatti"
+    accent="scrivici dove vuoi."
+    intro={CONTACT_PAGE.intro}
+  />
 
-  <PageHeader title={CONTACT_PAGE.title} intro={CONTACT_PAGE.intro} />
-
-  {(CONTACT_CONFIG.email || whatsapp || instagram) && (
-    <section
-      class="oz-block oz-block-tight px-5 sm:px-8"
-      aria-labelledby="ch-h"
-    >
-      <div class="mx-auto max-w-6xl">
-        <h2 id="ch-h" class="sr-only">
-          {c.heading}
-        </h2>
-        <ul class="oz-channels">
-          {CONTACT_CONFIG.email && (
-            <li class="oz-channel" data-reveal>
-              <a
-                href={`mailto:${CONTACT_CONFIG.email}`}
-                class="oz-channel-link"
-              >
-                <span class="oz-dd-icon">
-                  <Icon name="mail" size={20} />
-                </span>
-                <span class="oz-channel-copy">
-                  <span class="oz-channel-title">{c.email.title}</span>
-                  <span class="oz-channel-value">{CONTACT_CONFIG.email}</span>
-                </span>
-              </a>
-              <button
-                type="button"
-                class="oz-copy"
-                data-copy={CONTACT_CONFIG.email}
-                data-done={c.email.copied}
-              >
-                {c.email.copy}
-              </button>
-            </li>
-          )}
-          {whatsapp && (
-            <li class="oz-channel" data-reveal>
-              <a
-                href={whatsapp.href}
-                class="oz-channel-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="oz-dd-icon">
-                  <Icon name="chat" size={20} />
-                </span>
-                <span class="oz-channel-copy">
-                  <span class="oz-channel-title">{c.whatsapp.title}</span>
-                  <span class="oz-channel-value">{handle(whatsapp.label)}</span>
-                </span>
-                <span class="oz-channel-go">
-                  {c.whatsapp.action} <span aria-hidden="true">↗</span>
-                </span>
-              </a>
-            </li>
-          )}
-          {instagram && (
-            <li class="oz-channel" data-reveal>
-              <a
-                href={instagram.href}
-                class="oz-channel-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="oz-dd-icon">
-                  <Icon name="star" size={20} />
-                </span>
-                <span class="oz-channel-copy">
-                  <span class="oz-channel-title">{c.instagram.title}</span>
-                  <span class="oz-channel-value">
-                    {handle(instagram.label)}
-                  </span>
-                </span>
-                <span class="oz-channel-go">
-                  {c.instagram.action} <span aria-hidden="true">↗</span>
-                </span>
-              </a>
-            </li>
-          )}
-        </ul>
+  <section class="pt-sec" aria-labelledby="pt-ch-t" style="padding-top:0">
+    <div class="pt-wrap">
+      <h2 id="pt-ch-t" class="sr-only">
+        {c.heading}
+      </h2>
+      <div class="pt-channels">
+        {CONTACT_CONFIG.email && (
+          <div class="pt-channel pt-glass">
+            <span>{c.email.title}</span>
+            <a href={`mailto:${CONTACT_CONFIG.email}`}>
+              <strong>{CONTACT_CONFIG.email}</strong>
+            </a>
+            <button
+              type="button"
+              class="pt-link"
+              style="justify-self:start;margin-top:.6rem;cursor:pointer"
+              data-copy={CONTACT_CONFIG.email}
+              data-done={c.email.copied}
+            >
+              {c.email.copy}
+            </button>
+          </div>
+        )}
+        {whatsapp && (
+          <a
+            class="pt-channel pt-glass"
+            href={whatsapp.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{c.whatsapp.title}</span>
+            <strong>{after(whatsapp.label)}</strong>
+            <em>{c.whatsapp.action} ↗</em>
+          </a>
+        )}
+        {instagram && (
+          <a
+            class="pt-channel pt-glass"
+            href={instagram.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{c.instagram.title}</span>
+            <strong>{after(instagram.label)}</strong>
+            <em>{c.instagram.action} ↗</em>
+          </a>
+        )}
       </div>
-    </section>
-  )}
 
-  <section class="oz-block px-5 sm:px-8" aria-labelledby="form-h">
-    <div class="oz-contact-grid mx-auto max-w-6xl">
-      <div class="oz-form-panel">
-        <h2 id="form-h" class="oz-h3">
-          {CONTACT_PAGE.form.heading}
-        </h2>
-        <ContactForm />
-      </div>
-      <aside class="oz-contact-side" aria-labelledby="steps-h">
-        <figure class="oz-globe" aria-hidden="true">
-          <canvas data-globe></canvas>
-          <figcaption>{CONTACT_PAGE.globe}</figcaption>
-        </figure>
-        <h2 id="steps-h" class="oz-label">
-          {CONTACT_PAGE.nextSteps.heading}
-        </h2>
-        <ol class="oz-vsteps">
-          {CONTACT_PAGE.nextSteps.items.map((step) => (
-            <li data-reveal>
-              <span class="oz-vsteps-dot" aria-hidden="true" />
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </div>
-            </li>
+      <div class="pt-contact-grid">
+        <div class="pt-form-box pt-glass">
+          <h2>{CONTACT_PAGE.form.heading}</h2>
+          <ContactForm />
+        </div>
+        <aside class="pt-steps pt-glass" aria-labelledby="pt-steps-t">
+          <h2
+            id="pt-steps-t"
+            class="pt-h2"
+            style="font-size:clamp(1.8rem,3vw,2.4rem)"
+          >
+            {CONTACT_PAGE.nextSteps.heading}
+          </h2>
+          {CONTACT_PAGE.nextSteps.items.map((s) => (
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
           ))}
-        </ol>
-      </aside>
+        </aside>
+      </div>
     </div>
   </section>
 
-  {CONTACT_CONFIG.address && (
-    <section id="sede" class="oz-block px-5 sm:px-8" aria-labelledby="sede-h">
-      <div class="oz-office mx-auto max-w-6xl">
+  {a && (
+    <section id="sede" class="pt-sec" aria-labelledby="sede-h">
+      <div class="pt-wrap oz-office">
         <div class="oz-office-info">
-          <h2 id="sede-h" class="oz-h2">
+          <h2 id="sede-h" class="pt-h2">
             {CONTACT_PAGE.office.heading}
           </h2>
           <address class="oz-office-addr">
             <span class="oz-office-pin" aria-hidden="true" />
             <span>
               <strong>XRORA Digital Solutions</strong>
-              <span>{CONTACT_CONFIG.address.street}</span>
-              <span>{CONTACT_CONFIG.address.city}</span>
+              <span>{a.street}</span>
+              <span>{a.city}</span>
             </span>
           </address>
           <p class="oz-office-text">{CONTACT_PAGE.office.text}</p>
-          <div class="oz-area-ctas">
+          <div class="pt-cta" style="justify-content:flex-start">
             <a
-              class="oz-btn oz-btn-white"
-              href={`https://www.google.com/maps/dir/?api=1&destination=${CONTACT_CONFIG.address.lat},${CONTACT_CONFIG.address.lon}`}
+              class="pt-btn"
+              href={`https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}`}
               target="_blank"
               rel="noopener noreferrer"
             >
               {CONTACT_PAGE.office.directions} <span aria-hidden="true">↗</span>
             </a>
             <a
-              class="oz-btn oz-btn-ghost"
-              href={`https://www.openstreetmap.org/?mlat=${CONTACT_CONFIG.address.lat}&mlon=${CONTACT_CONFIG.address.lon}#map=17/${CONTACT_CONFIG.address.lat}/${CONTACT_CONFIG.address.lon}`}
+              class="pt-btn pt-btn-ghost"
+              href={`https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lon}#map=17/${a.lat}/${a.lon}`}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -175,10 +138,7 @@ const handle = (label: string) => label.split("·").pop()?.trim() ?? label;
             </a>
           </div>
         </div>
-        <div
-          class="oz-map"
-          data-map={`https://www.openstreetmap.org/export/embed.html?bbox=${(CONTACT_CONFIG.address.lon - 0.0085).toFixed(4)},${(CONTACT_CONFIG.address.lat - 0.0045).toFixed(4)},${(CONTACT_CONFIG.address.lon + 0.0085).toFixed(4)},${(CONTACT_CONFIG.address.lat + 0.0045).toFixed(4)}&layer=mapnik&marker=${CONTACT_CONFIG.address.lat},${CONTACT_CONFIG.address.lon}`}
-        >
+        <div class="oz-map pt-glass" data-map={mapSrc}>
           <svg
             class="oz-map-art"
             viewBox="0 0 600 400"
@@ -206,10 +166,10 @@ const handle = (label: string) => label.split("·").pop()?.trim() ?? label;
             <i />
           </span>
           <span class="oz-map-label" aria-hidden="true">
-            Via Alexander Fleming
+            {a.street}
           </span>
           <div class="oz-map-cta">
-            <button type="button" class="oz-btn oz-btn-white" data-map-load>
+            <button type="button" class="pt-btn" data-map-load>
               {CONTACT_PAGE.office.load}
             </button>
             <small>{CONTACT_PAGE.office.note}</small>
@@ -218,12 +178,9 @@ const handle = (label: string) => label.split("·").pop()?.trim() ?? label;
       </div>
     </section>
   )}
-
-  <SiteFooter slot="footer" />
-</BaseLayout>
+</ProtoLayout>
 
 <script>
-  // Mappa interattiva caricata solo su richiesta.
   document.querySelectorAll<HTMLElement>("[data-map]").forEach((box) => {
     box.querySelector("[data-map-load]")?.addEventListener("click", () => {
       const frame = document.createElement("iframe");
@@ -235,123 +192,16 @@ const handle = (label: string) => label.split("·").pop()?.trim() ?? label;
       box.append(frame);
     });
   });
-
-  // Copia l'indirizzo email negli appunti.
   document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => {
     const label = b.textContent;
     b.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(b.dataset.copy ?? "");
         b.textContent = b.dataset.done ?? label;
-        b.classList.add("is-done");
-        window.setTimeout(() => {
-          b.textContent = label;
-          b.classList.remove("is-done");
-        }, 1800);
+        window.setTimeout(() => (b.textContent = label), 1800);
       } catch {
         /* appunti non disponibili: resta il link email */
       }
     });
   });
-
-  // Globo a puntini che gira piano, con l'Italia evidenziata.
-  const canvas = document.querySelector<HTMLCanvasElement>("[data-globe]");
-  const ctx = canvas?.getContext("2d");
-  if (canvas && ctx) {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const N = 900;
-    const pts: [number, number, number][] = [];
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < N; i++) {
-      const y = 1 - (i / (N - 1)) * 2;
-      const r = Math.sqrt(1 - y * y);
-      const t = golden * i;
-      pts.push([Math.cos(t) * r, y, Math.sin(t) * r]);
-    }
-    const lat = (37.6 * Math.PI) / 180;
-    const lon = (15.1 * Math.PI) / 180;
-    const home: [number, number, number] = [
-      Math.cos(lat) * Math.sin(lon),
-      Math.sin(lat),
-      Math.cos(lat) * Math.cos(lon),
-    ];
-    let size = 0;
-    let visible = false;
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      size = canvas.clientWidth;
-      canvas.width = size * dpr;
-      canvas.height = size * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    const project = (
-      p: [number, number, number],
-      rot: number,
-      tilt: number,
-    ) => {
-      const [x, y, z] = p;
-      const cx = x * Math.cos(rot) - z * Math.sin(rot);
-      const cz = x * Math.sin(rot) + z * Math.cos(rot);
-      const cy = y * Math.cos(tilt) - cz * Math.sin(tilt);
-      const cz2 = y * Math.sin(tilt) + cz * Math.cos(tilt);
-      return [cx, cy, cz2] as const;
-    };
-    const draw = (time: number) => {
-      const R = size * 0.42;
-      const c = size / 2;
-      ctx.clearRect(0, 0, size, size);
-      const rot = reduce.matches ? 0.22 : Math.sin(time / 6000) * 0.6 + 0.22;
-      const tilt = 0.55;
-      const night = document.documentElement.classList.contains("dark");
-      const halo = ctx.createRadialGradient(c, c, R * 0.6, c, c, R * 1.18);
-      halo.addColorStop(0, "rgba(77,225,255,0)");
-      halo.addColorStop(
-        0.7,
-        night ? "rgba(52,227,162,0.12)" : "rgba(26,143,201,0.10)",
-      );
-      halo.addColorStop(1, "rgba(138,108,240,0)");
-      ctx.fillStyle = halo;
-      ctx.fillRect(0, 0, size, size);
-      for (const p of pts) {
-        const [x, y, z] = project(p, rot, tilt);
-        if (z < -0.1) continue;
-        const a = 0.15 + 0.75 * Math.max(0, z);
-        ctx.fillStyle = night
-          ? `rgba(160, 235, 215, ${a})`
-          : `rgba(20, 90, 110, ${a})`;
-        ctx.beginPath();
-        ctx.arc(c + x * R, c - y * R, 1.1 + z * 0.6, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      const [hx, hy, hz] = project(home, rot, tilt);
-      if (hz > 0) {
-        const px = c + hx * R;
-        const py = c - hy * R;
-        const pulse = reduce.matches ? 0.5 : (time % 2200) / 2200;
-        ctx.strokeStyle = `rgba(52, 227, 162, ${1 - pulse})`;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.arc(px, py, 4 + pulse * 16, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = "#34e3a2";
-        ctx.shadowColor = "#34e3a2";
-        ctx.shadowBlur = 14;
-        ctx.beginPath();
-        ctx.arc(px, py, 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      }
-      if (visible && !reduce.matches) requestAnimationFrame(draw);
-    };
-    resize();
-    window.addEventListener("resize", () => {
-      resize();
-      draw(performance.now());
-    });
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible) requestAnimationFrame(draw);
-    }).observe(canvas);
-    draw(performance.now());
-  }
 </script>

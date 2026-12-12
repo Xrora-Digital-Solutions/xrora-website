@@ -1,29 +1,27 @@
 ---
-import SiteFooter from "@/components/layout/SiteFooter.astro";
-import SiteHeader from "@/components/layout/SiteHeader.astro";
-import PageHeader from "@/components/pages/PageHeader.astro";
 import { SITE } from "@/data/site";
-import BaseLayout from "@/layouts/BaseLayout.astro";
 import { withBase } from "@/lib/url";
+import PageHero from "@/proto/PageHero.astro";
+import ProtoLayout from "@/proto/ProtoLayout.astro";
 ---
 
-<BaseLayout
+<ProtoLayout
   title={`Pagina non trovata — ${SITE.name}`}
   description="La pagina cercata non esiste."
+  sky="violet"
 >
-  <SiteHeader slot="header" />
-
-  <PageHeader
-    label="Errore 404"
-    title="Pagina non trovata"
-    intro="L'indirizzo potrebbe essere sbagliato o la pagina potrebbe essere stata spostata."
+  <PageHero
+    title="Ti sei perso"
+    accent="tra le montagne."
+    intro="Questa pagina non esiste o è stata spostata. Torna su un sentiero conosciuto."
   >
-    <div class="oz-chips">
-      <a href={withBase("/")}>Torna alla home</a>
-      <a href={withBase("/prodotti/")}>Prodotti</a>
-      <a href={withBase("/contatti/")}>Contatti</a>
+    <div class="pt-cta" style="justify-content:flex-start">
+      <a class="pt-btn" href={withBase("/")}>
+        Torna alla home
+      </a>
+      <a class="pt-btn pt-btn-ghost" href={withBase("/contatti/")}>
+        Contatti
+      </a>
     </div>
-  </PageHeader>
-
-  <SiteFooter slot="footer" />
-</BaseLayout>
+  </PageHero>
+</ProtoLayout>
