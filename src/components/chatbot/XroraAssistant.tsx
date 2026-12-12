@@ -18,7 +18,7 @@ function normalize(text: string) {
 function classifyProject(text: string) {
   const value = normalize(text);
   if (/e-?commerce|negozio|shop|vendita online|catalogo/.test(value)) return "Sito con catalogo o vendita online";
-  if (/applicaz|gestional|dashboard|area riservata|portale|strumento interno/.test(value)) return "Applicazione web o strumento interno";
+  if (/applicaz|web app|\\bapp\\b|gestional|dashboard|area riservata|portale|strumento interno/.test(value)) return "Applicazione web o strumento interno";
   if (/sito|website|pagina|vetrina|aziendal|professionista|landing/.test(value)) return "Sito web";
   if (/manutenz|aggiorn|modific|assistenza|supporto|evoluzion/.test(value)) return "Aggiornamento o evoluzione di un sito";
   if (/consulenz|collaboraz/.test(value)) return "Consulenza o collaborazione";
@@ -36,7 +36,7 @@ function answerFor(text: string) {
   if (hasAny(value, ["tempo", "tempi", "durata", "quando", "scadenza", "urgente", "consegna"])) return "Le tempistiche dipendono dall’ambito e dai materiali disponibili. Posso raccogliere la scadenza che hai in mente così da includerla nella richiesta.";
   if (hasAny(value, ["come lavor", "metodo", "processo", "approccio", "fasi"])) return "Si parte dalle esigenze e dalla struttura, poi si definiscono interfaccia e sviluppo. Il lavoro considera anche prestazioni, accessibilità e manutenzione.";
   if (hasAny(value, ["contatt", "email", "scrivere", "parlare", "modulo", "richiesta"])) return "Puoi lasciare la richiesta nella pagina Contatti. Il chatbot non invia dati: il riepilogo finale è copiabile e potrai incollarlo nel modulo.";
-  if (hasAny(value, ["sito", "website", "web", "applicaz", "gestional", "ecommerce", "e-commerce", "negozio online", "landing", "manutenz"])) return "XRORA si occupa attualmente di sviluppo web: siti aziendali e applicazioni web. Raccontami cosa vuoi realizzare e preparo un riepilogo da portare nel modulo contatti.";
+  if (hasAny(value, ["che cosa fa xrora", "cosa fa xrora", "parla dei servizi", "servizi", "offerta", "cosa fate", "sviluppo web", "sito", "website", "web", "applicaz", "gestional", "ecommerce", "e-commerce", "negozio online", "landing", "manutenz"])) return "XRORA si occupa attualmente di sviluppo web: siti aziendali e applicazioni web. Raccontami cosa vuoi realizzare e preparo un riepilogo da portare nel modulo contatti.";
   if (hasAny(value, ["ciao", "buongiorno", "buonasera", "salve", "hey"])) return "Ciao! Posso spiegarti l’offerta attuale o aiutarti a preparare una richiesta per il tuo progetto.";
   return "Non ho colto bene la richiesta. Posso aiutarti con i servizi, il metodo di lavoro, costi e tempistiche indicative, oppure raccogliere i dettagli del progetto.";
 }
@@ -94,7 +94,7 @@ export function XroraAssistant({ contactHref }: { contactHref: string }) {
     }
     if (stage === "timeline") {
       setLead({ ...lead, timeline: trimmed });
-      setStage("budget"); setChoices(["Ho un budget indicativo", "Preferisco definirlo dopo", "Salta"]);
+      setStage("budget"); setChoices(["Preferisco definirlo dopo", "Salta"]);
       addMessage("assistant", "Vuoi aggiungere un budget indicativo? È facoltativo.");
       return;
     }
