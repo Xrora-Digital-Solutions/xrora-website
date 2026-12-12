@@ -3794,3 +3794,11 @@ body:has(.oz-horizon-cta) .oz-footer {
     transition: none !important;
   }
 }
+
+.oz-contact-list dd a {
+  display: block;
+  width: fit-content;
+}
+.oz-contact-list dd a + a {
+  margin-top: 0.35rem;
+}
