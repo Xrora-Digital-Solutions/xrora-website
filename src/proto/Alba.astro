@@ -1,0 +1,40 @@
+---
+/** Chiusura all'alba: in fondo a ogni pagina il cielo schiarisce. */
+import { CONTACT_CONFIG } from "@/data/site";
+import { withBase } from "@/lib/url";
+
+interface Props {
+  line1: string;
+  line2: string;
+  text: string;
+}
+const { line1, line2, text } = Astro.props;
+const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
+  s.href.includes("wa.me"),
+)?.href;
+---
+
+<section class="pt-alba" aria-labelledby="pt-alba-t">
+  <h2 id="pt-alba-t" data-rise>
+    {line1}
+    <br />
+    <em>{line2}</em>
+  </h2>
+  <p data-rise>{text}</p>
+  <div class="pt-cta" data-rise>
+    <a class="pt-btn" href={withBase("/contatti/")} data-magnet>
+      Raccontaci la tua idea <span aria-hidden="true">→</span>
+    </a>
+    {whatsapp && (
+      <a
+        class="pt-btn pt-btn-ghost"
+        href={whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-magnet
+      >
+        WhatsApp
+      </a>
+    )}
+  </div>
+</section>

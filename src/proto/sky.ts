@@ -1,0 +1,295 @@
+/**
+ * Cielo del prototipo: aurora in WebGL che segue mouse e inclinazione del
+ * telefono, montagne su più piani e alba che arriva in fondo a ogni pagina.
+ * Il colore dell'aurora cambia con l'attributo data-sky del body.
+ */
+type Palette = [number, number, number][];
+
+const PALETTES: Record<string, Palette> = {
+  mint: [
+    [0.3, 1, 0.7],
+    [0.25, 0.85, 1],
+    [0.62, 0.48, 1],
+  ],
+  cyan: [
+    [0.25, 0.85, 1],
+    [0.3, 1, 0.75],
+    [0.45, 0.55, 1],
+  ],
+  violet: [
+    [0.62, 0.48, 1],
+    [0.3, 1, 0.75],
+    [0.9, 0.5, 1],
+  ],
+};
+
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (a: number, b: number, v: number) => {
+  const t = clamp((v - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
+
+const FS = `precision mediump float;
+uniform vec2 r;uniform float t;uniform float dawn;uniform vec2 m;uniform float k;
+uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+vec3 curtain(vec2 uv,float off,float sp,vec3 col,float hgt){
+ float x=uv.x*1.3+off+t*sp*.6;
+ float wave=(fbm(vec2(x*1.1,t*sp))-.5)*.5+(m.x-.5)*.16*(1.-uv.y);
+ float d=uv.y-(hgt+wave);
+ float edge=exp(-d*d*140.);
+ float rays=pow(fbm(vec2(x*14.,t*sp*2.2)),3.)*2.6;
+ float tall=smoothstep(-.01,.04,d)*exp(-max(d,0.)*5.5);
+ float fold=.55+.45*sin(x*6.+fbm(vec2(x*2.,t*.05))*6.);
+ return col*(edge*.55+tall*rays)*fold;
+}
+void main(){
+ vec2 uv=gl_FragCoord.xy/r; vec2 q=vec2(uv.x*r.x/r.y,uv.y);
+ vec3 sky=mix(mix(vec3(.02,.06,.08),vec3(.012,.02,.045),smoothstep(.2,1.,uv.y)),
+              mix(vec3(.98,.62,.42),vec3(.07,.12,.28),smoothstep(.25,.95,uv.y)),dawn);
+ vec2 cell=floor(q*420.);
+ float st=step(.9965,h(cell))*smoothstep(.35,.9,uv.y)*(.6+.4*sin(t*2.+h(cell)*40.));
+ sky+=st*(1.-dawn)*.9;
+ vec3 a=curtain(q,0.,.05,c1,.52)+curtain(q,3.7,.035,c2,.60)*.7+curtain(q,8.1,.028,c3,.70)*.6;
+ a*=k*(1.-dawn*.85)*smoothstep(.32,.5,uv.y)*smoothstep(1.05,.78,uv.y);
+ vec3 col=sky+a*.7;
+ col+=vec3(.1,.35,.3)*exp(-pow((uv.y-.34)*7.,2.))*(.35+dawn*.6);
+ gl_FragColor=vec4(1.-exp(-col*1.35),1.);
+}`;
+
+export function initSky() {
+  const root = document.documentElement;
+  const body = document.body;
+  const canvas = document.getElementById("sky") as HTMLCanvasElement | null;
+  const ridges = document.querySelector<HTMLElement>(".pt-ridges");
+  if (!canvas || !ridges) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const palette = PALETTES[body.dataset.sky ?? "mint"] ?? PALETTES.mint!;
+  const intensity = Number(body.dataset.skyK ?? "1");
+
+  const gl = canvas.getContext("webgl", {
+    antialias: false,
+    alpha: false,
+    powerPreference: "low-power",
+  });
+  let draw: ((t: number, dawn: number, mx: number, my: number) => void) | null =
+    null;
+
+  if (gl) {
+    const sh = (type: number, src: string) => {
+      const s = gl.createShader(type)!;
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    };
+    const prog = gl.createProgram()!;
+    gl.attachShader(
+      prog,
+      sh(
+        gl.VERTEX_SHADER,
+        "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}",
+      ),
+    );
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 3, -1, -1, 3]),
+        gl.STATIC_DRAW,
+      );
+      const loc = gl.getAttribLocation(prog, "p");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const u = (n: string) => gl.getUniformLocation(prog, n);
+      const [uR, uT, uD, uM, uK] = ["r", "t", "dawn", "m", "k"].map(u);
+      ["c1", "c2", "c3"].forEach((n, i) => gl.uniform3fv(u(n), palette[i]!));
+      gl.uniform1f(uK, intensity);
+      const resize = () => {
+        const s =
+          Math.min(devicePixelRatio || 1, 1.5) * (innerWidth < 760 ? 0.5 : 0.6);
+        canvas.width = Math.round(innerWidth * s);
+        canvas.height = Math.round(innerHeight * s);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(uR, canvas.width, canvas.height);
+      };
+      resize();
+      addEventListener("resize", resize);
+      draw = (t, dawn, mx, my) => {
+        gl.uniform1f(uT, t);
+        gl.uniform1f(uD, dawn);
+        gl.uniform2f(uM, mx, my);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+    }
+  }
+  if (!draw) canvas.classList.add("pt-sky-fallback");
+
+  // Montagne generate con un seme fisso: sempre uguali su ogni pagina.
+  const layers = [
+    {
+      amp: 0.5,
+      base: 0.42,
+      fill: "#0a1a22",
+      stroke: "rgba(100,255,191,.35)",
+      depth: 0.15,
+      seed: 3,
+    },
+    {
+      amp: 0.45,
+      base: 0.55,
+      fill: "#07121a",
+      stroke: "rgba(77,225,255,.25)",
+      depth: 0.3,
+      seed: 7,
+    },
+    {
+      amp: 0.4,
+      base: 0.68,
+      fill: "#050c12",
+      stroke: "rgba(169,139,255,.22)",
+      depth: 0.55,
+      seed: 11,
+    },
+    {
+      amp: 0.3,
+      base: 0.82,
+      fill: "#03070b",
+      stroke: "rgba(238,243,241,.12)",
+      depth: 0.9,
+      seed: 19,
+    },
+  ];
+  const rand = (seed: number) => () =>
+    (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const ridgeEls = layers.map((L) => {
+    const r = rand(L.seed * 977);
+    let y = L.base * 100;
+    let d = `M0 100 L0 ${y.toFixed(1)}`;
+    for (let x = 0; x <= 100; x += 2.5 + r() * 4) {
+      y = clamp(
+        y + (r() - 0.5) * 34 * L.amp,
+        (L.base - L.amp * 0.6) * 100,
+        (L.base + 0.1) * 100,
+      );
+      d += ` L${x.toFixed(1)} ${y.toFixed(1)}`;
+    }
+    d += ` L100 ${y.toFixed(1)} L100 100 Z`;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.innerHTML = `<path d="${d}" fill="${L.fill}" stroke="${L.stroke}" stroke-width=".25" vector-effect="non-scaling-stroke"/>`;
+    ridges.append(svg);
+    return { svg, depth: L.depth };
+  });
+
+  const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+  addEventListener(
+    "pointermove",
+    (e) => {
+      pointer.tx = e.clientX / innerWidth;
+      pointer.ty = e.clientY / innerHeight;
+    },
+    { passive: true },
+  );
+  addEventListener(
+    "deviceorientation",
+    (e) => {
+      if (e.gamma == null || e.beta == null) return;
+      pointer.tx = clamp(0.5 + e.gamma / 60);
+      pointer.ty = clamp(0.5 + (e.beta - 45) / 90);
+    },
+    { passive: true },
+  );
+
+  let p = 0;
+  let dawn = 0;
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    p = max > 0 ? clamp(scrollY / max) : 0;
+    dawn = smooth(0.8, 0.99, p);
+    root.style.setProperty("--p", p.toFixed(4));
+    root.style.setProperty("--dawn", dawn.toFixed(4));
+    root.classList.toggle("is-scrolled", scrollY > 24);
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+
+  let visible = true;
+  const t0 = performance.now();
+  const frame = (now: number) => {
+    if (!visible) return;
+    pointer.x += (pointer.tx - pointer.x) * 0.05;
+    pointer.y += (pointer.ty - pointer.y) * 0.05;
+    draw?.(reduce ? 20 : (now - t0) / 1000, dawn, pointer.x, pointer.y);
+    for (const { svg, depth } of ridgeEls) {
+      const mx = (pointer.x - 0.5) * -40 * depth;
+      const sy = p * 120 * depth - dawn * 40 * depth;
+      svg.style.transform = `translate3d(${mx}px,${sy}px,0)`;
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  };
+  document.addEventListener("visibilitychange", () => {
+    visible = !document.hidden;
+    if (visible) requestAnimationFrame(frame);
+  });
+  if (reduce) {
+    addEventListener("scroll", () => requestAnimationFrame(frame), {
+      passive: true,
+    });
+  }
+  requestAnimationFrame(frame);
+}
+
+/**
+ * Elementi che entrano una volta sola quando arrivano sullo schermo.
+ * Si osserva il genitore, perché il clip-path dell'elemento ne nasconde il riquadro.
+ */
+export function initRise() {
+  const items = [...document.querySelectorAll<HTMLElement>("[data-rise]")];
+  if (
+    matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !("IntersectionObserver" in window)
+  ) {
+    items.forEach((el) => el.classList.add("is-in"));
+    return;
+  }
+  const groups = new Map<Element, HTMLElement[]>();
+  items.forEach((el) => {
+    const k = el.parentElement ?? el;
+    groups.set(k, [...(groups.get(k) ?? []), el]);
+  });
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        groups.get(e.target)?.forEach((el) => el.classList.add("is-in"));
+        io.unobserve(e.target);
+      }
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -5% 0px" },
+  );
+  groups.forEach((_, k) => io.observe(k));
+}
+
+/** Pulsanti che si avvicinano un poco al mouse. */
+export function initMagnet() {
+  if (
+    !matchMedia("(pointer: fine)").matches ||
+    matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+    return;
+  document.querySelectorAll<HTMLElement>("[data-magnet]").forEach((b) => {
+    b.addEventListener("pointermove", (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px,${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+    });
+    b.addEventListener("pointerleave", () => (b.style.transform = ""));
+  });
+}

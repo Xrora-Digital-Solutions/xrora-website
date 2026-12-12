@@ -1,0 +1,24 @@
+---
+/** Apertura delle pagine interne: titolo grande appoggiato sull'orizzonte. */
+interface Props {
+  title: string;
+  accent?: string;
+  intro?: string;
+  back?: { label: string; href: string };
+}
+const { title, accent, intro, back } = Astro.props;
+---
+
+<section class="pt-hero" aria-labelledby="pt-hero-t">
+  {back && (
+    <a class="pt-back" href={back.href}>
+      <span aria-hidden="true">←</span> {back.label}
+    </a>
+  )}
+  <h1 id="pt-hero-t" class="pt-hero-t">
+    <span class="pt-hero-l">{title}</span>
+    {accent && <em class="pt-hero-l">{accent}</em>}
+  </h1>
+  {intro && <p class="pt-hero-intro">{intro}</p>}
+  <slot />
+</section>

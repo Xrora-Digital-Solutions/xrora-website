@@ -1,0 +1,81 @@
+---
+/** Il metodo come un sentiero di luce che si disegna mentre scorri. */
+
+const steps = [
+  {
+    title: "Ascolto",
+    text: "Capiamo chi userà il progetto e cosa deve ottenere.",
+  },
+  { title: "Struttura", text: "Prima l'ordine dei contenuti, poi l'aspetto." },
+  { title: "Sviluppo", text: "Codice leggibile, veloce e accessibile." },
+  { title: "Cura", text: "Restiamo dopo il lancio, perché un sito vive." },
+];
+const pos = [
+  ["4%", "76%"],
+  ["29%", "50%"],
+  ["54%", "28%"],
+  ["77%", "4%"],
+];
+---
+
+<section class="pt-trail" aria-labelledby="pt-trail-t" data-trail>
+  <h2 id="pt-trail-t" class="pt-h2" data-rise>
+    La strada,
+    <br />
+    <em>passo dopo passo.</em>
+  </h2>
+  <div class="pt-trail-box">
+    <svg
+      class="pt-trail-line"
+      viewBox="0 0 1000 600"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="pt-trail-g" x1="0" x2="1">
+          <stop offset="0" stop-color="#64ffbf"></stop>
+          <stop offset=".6" stop-color="#4de1ff"></stop>
+          <stop offset="1" stop-color="#a98bff"></stop>
+        </linearGradient>
+      </defs>
+      <path
+        d="M20 560 C 200 520, 180 380, 330 360 S 520 300, 560 230 S 760 160, 820 110 S 940 60, 985 30"
+        pathLength="1"
+      ></path>
+    </svg>
+    <ol class="pt-stops">
+      {steps.map((s, i) => (
+        <li style={`--x:${pos[i]![0]};--y:${pos[i]![1]}`}>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-trail]");
+  const path = box?.querySelector<SVGPathElement>(".pt-trail-line path");
+  const stops = [...(box?.querySelectorAll<HTMLElement>(".pt-stops li") ?? [])];
+  if (box && path) {
+    const update = () => {
+      const r = box.getBoundingClientRect();
+      const t = Math.min(
+        1,
+        Math.max(0, (innerHeight * 0.8 - r.top) / (r.height * 0.8)),
+      );
+      path.style.setProperty("--t", t.toFixed(3));
+      stops.forEach((s, i) => {
+        const on =
+          innerWidth < 760
+            ? s.getBoundingClientRect().top < innerHeight * 0.88
+            : t > i / stops.length + 0.06;
+        s.classList.toggle("is-on", on);
+      });
+    };
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  }
+</script>

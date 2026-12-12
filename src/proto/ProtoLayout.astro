@@ -1,0 +1,331 @@
+---
+/**
+ * Layout del prototipo 2: cielo con aurora, montagne e alba su ogni pagina.
+ */
+import "./proto.css";
+import ChatBot from "@/components/layout/ChatBot.astro";
+import { MARKET_AREAS } from "@/data/pages";
+import { CONTACT_CONFIG, SITE } from "@/data/site";
+import { isCurrent, withBase } from "@/lib/url";
+
+interface Props {
+  title?: string;
+  description?: string;
+  sky?: "mint" | "cyan" | "violet";
+  /** Forza dell'aurora: 1 in home, più bassa nelle pagine con molto testo. */
+  skyK?: number;
+}
+
+const {
+  title = SITE.name,
+  description = SITE.description,
+  sky = "mint",
+  skyK = 1,
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const canonicalUrl = new URL(path, Astro.site);
+const ogImage = new URL(
+  `${import.meta.env.BASE_URL.replace(/\/$/, "")}/og-image.jpg`,
+  Astro.site,
+).href;
+const nav = [
+  { label: "Chi siamo", href: "/chi-siamo/" },
+  { label: "Blog", href: "/blog/" },
+  { label: "Contatti", href: "/contatti/" },
+];
+const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
+  s.href.includes("wa.me"),
+)?.href;
+const instagram = CONTACT_CONFIG.socialLinks.find((s) =>
+  s.href.includes("instagram"),
+)?.href;
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#04060b" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link
+      rel="preload"
+      href={withBase("/fonts/fraunces-latin-wght-italic.woff2")}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style
+      is:inline
+      define:vars={{
+        f: `url("${withBase("/fonts/fraunces-latin-wght-italic.woff2")}")`,
+      }}
+    >
+      @font-face {
+        font-family: "Fraunces";
+        src: var(--f) format("woff2");
+        font-style: italic;
+        font-weight: 100 900;
+        font-display: swap;
+      }
+    </style>
+  </head>
+  <body data-sky={sky} data-sky-k={skyK}>
+    <a class="pt-skip" href="#main-content">
+      Vai al contenuto
+    </a>
+
+    <canvas id="sky" class="pt-sky" aria-hidden="true"></canvas>
+    <div class="pt-sun" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <defs>
+          <linearGradient
+            id="pt-sun-g"
+            x1="30"
+            y1="170"
+            x2="170"
+            y2="30"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0" stop-color="#64ffbf"></stop>
+            <stop offset=".55" stop-color="#4de1ff"></stop>
+            <stop offset="1" stop-color="#a98bff"></stop>
+          </linearGradient>
+        </defs>
+        <circle
+          cx="100"
+          cy="100"
+          r="70"
+          fill="none"
+          stroke="url(#pt-sun-g)"
+          stroke-width="22"
+        ></circle>
+      </svg>
+    </div>
+    <div class="pt-ridges" aria-hidden="true"></div>
+    <div class="pt-horizon" aria-hidden="true"></div>
+
+    <header class="pt-top">
+      <a href={withBase("/")} class="pt-brand">
+        XR<span class="pt-brand-o" aria-hidden="true"></span>
+        <span class="sr-only">O</span>RA
+      </a>
+      <nav class="pt-nav" aria-label="Navigazione principale">
+        <div class="pt-dd" data-dd>
+          <button
+            type="button"
+            class="pt-dd-btn"
+            aria-expanded="false"
+            aria-controls="pt-dd-prodotti"
+            data-current={path.includes("/prodotti/") ? "" : undefined}
+          >
+            Prodotti
+            <svg
+              width="10"
+              height="10"
+              viewBox="0 0 12 12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M3 4.5 6 7.5l3-3"></path>
+            </svg>
+          </button>
+          <div class="pt-dd-panel" id="pt-dd-prodotti">
+            <a href={withBase("/prodotti/")}>Tutti i prodotti</a>
+            {MARKET_AREAS.map((a) => (
+              <a href={withBase(`/prodotti/${a.slug}/`)}>
+                <strong>{a.title}</strong>
+                <span>{a.description}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+        {nav.map((n) => (
+          <a
+            href={withBase(n.href)}
+            aria-current={isCurrent(n.href, path) ? "page" : undefined}
+          >
+            {n.label}
+          </a>
+        ))}
+      </nav>
+      <a
+        class="pt-btn pt-btn-sm pt-top-cta"
+        href={withBase("/contatti/")}
+        data-magnet
+      >
+        Raccontaci la tua idea
+      </a>
+      <button
+        type="button"
+        class="pt-burger"
+        aria-expanded="false"
+        aria-controls="pt-menu"
+        aria-label="Apri il menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <nav id="pt-menu" class="pt-menu" aria-label="Menu" hidden>
+      <a href={withBase("/")}>Home</a>
+      <a href={withBase("/prodotti/")}>Prodotti</a>
+      {MARKET_AREAS.map((a) => (
+        <a class="pt-menu-sub" href={withBase(`/prodotti/${a.slug}/`)}>
+          {a.title}
+        </a>
+      ))}
+      {nav.map((n) => (
+        <a href={withBase(n.href)}>{n.label}</a>
+      ))}
+    </nav>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="pt-foot">
+      <div class="pt-foot-grid">
+        <div>
+          <p class="pt-foot-brand">
+            XR<span class="pt-brand-o" aria-hidden="true"></span>
+            <span class="sr-only">O</span>RA Digital Solutions
+          </p>
+          <p class="pt-foot-muted">Un nuovo orizzonte per il tuo software.</p>
+        </div>
+        <div>
+          <h2>Dove</h2>
+          {CONTACT_CONFIG.address && (
+            <p>
+              <a href={withBase("/contatti/#sede")}>
+                {CONTACT_CONFIG.address.street}
+                <br />
+                {CONTACT_CONFIG.address.city}
+              </a>
+            </p>
+          )}
+        </div>
+        <div>
+          <h2>Contatti</h2>
+          <p>
+            {CONTACT_CONFIG.email && (
+              <a href={`mailto:${CONTACT_CONFIG.email}`}>
+                {CONTACT_CONFIG.email}
+              </a>
+            )}
+            <br />
+            {whatsapp && (
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+            )}
+            {instagram && (
+              <>
+                {" "}
+                ·{" "}
+                <a href={instagram} target="_blank" rel="noopener noreferrer">
+                  Instagram
+                </a>
+              </>
+            )}
+          </p>
+        </div>
+        <div>
+          <h2>Note legali</h2>
+          <p>
+            <a href={withBase("/privacy-policy/")}>Privacy Policy</a>
+            <br />
+            <a href={withBase("/cookie-policy/")}>Cookie Policy</a>
+          </p>
+        </div>
+      </div>
+      <p class="pt-foot-muted pt-foot-copy">
+        © {new Date().getFullYear()} {SITE.name}
+      </p>
+    </footer>
+
+    <ChatBot />
+
+    <script>
+      import { initMagnet, initRise, initSky } from "./sky";
+      initSky();
+      initRise();
+      initMagnet();
+
+      // Menu Prodotti: passaggio del mouse o click/tocco.
+      document.querySelectorAll<HTMLElement>("[data-dd]").forEach((dd) => {
+        const btn = dd.querySelector<HTMLButtonElement>(".pt-dd-btn")!;
+        const set = (open: boolean) => {
+          dd.toggleAttribute("data-open", open);
+          btn.setAttribute("aria-expanded", String(open));
+        };
+        const hover = matchMedia("(hover: hover)");
+        let timer = 0;
+        dd.addEventListener("pointerenter", () => {
+          if (!hover.matches) return;
+          clearTimeout(timer);
+          set(true);
+        });
+        dd.addEventListener("pointerleave", () => {
+          if (!hover.matches) return;
+          timer = window.setTimeout(() => set(false), 160);
+        });
+        btn.addEventListener("click", (e) => {
+          const mouse =
+            hover.matches && (e as PointerEvent).pointerType === "mouse";
+          set(mouse ? true : !dd.hasAttribute("data-open"));
+        });
+        dd.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            set(false);
+            btn.focus();
+          }
+        });
+        dd.addEventListener("focusout", (e) => {
+          if (!dd.contains(e.relatedTarget as Node)) set(false);
+        });
+      });
+
+      // Menu del telefono a tutto schermo.
+      const burger = document.querySelector<HTMLButtonElement>(".pt-burger");
+      const menu = document.getElementById("pt-menu");
+      if (burger && menu) {
+        const set = (open: boolean) => {
+          menu.hidden = !open;
+          burger.setAttribute("aria-expanded", String(open));
+          burger.setAttribute(
+            "aria-label",
+            open ? "Chiudi il menu" : "Apri il menu",
+          );
+          document.documentElement.classList.toggle("menu-open", open);
+          if (open) menu.querySelector("a")?.focus();
+        };
+        burger.addEventListener("click", () => set(Boolean(menu.hidden)));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !menu.hidden) {
+            set(false);
+            burger.focus();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
