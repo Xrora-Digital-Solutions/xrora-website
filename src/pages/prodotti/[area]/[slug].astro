@@ -35,7 +35,11 @@ const area = MARKET_AREAS.find((a) => a.category === category);
 >
   <SiteHeader slot="header" />
 
-  <PageHeader title={title} intro={summary} label={`Prodotti · ${category}`}>
+  <PageHeader
+    title={title}
+    intro={summary}
+    label={`Prodotti · ${area?.title ?? category}`}
+  >
     <p class="oz-status">{PRODUCTS_PAGE.statusLabels[status]}</p>
   </PageHeader>
 
@@ -53,10 +57,10 @@ const area = MARKET_AREAS.find((a) => a.category === category);
       <Content />
       <p>
         <a
-          href={withBase(`/prodotti/#${area?.slug ?? "altri"}`)}
+          href={withBase(`/prodotti/${area?.slug ?? "progetti-speciali"}/`)}
           class="oz-link"
         >
-          <span aria-hidden="true">←</span> Torna ai prodotti {category}
+          <span aria-hidden="true">←</span> Torna a {area?.title ?? "Prodotti"}
         </a>
       </p>
     </div>
