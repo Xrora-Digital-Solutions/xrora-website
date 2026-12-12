@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css";
+import ChatBot from "@/components/layout/ChatBot.astro";
 import { SITE } from "@/data/site";
 
 interface Props {
@@ -79,5 +80,6 @@ const ogImage = new URL(
       <slot />
     </main>
     <slot name="footer" />
+    <ChatBot />
   </body>
 </html>
