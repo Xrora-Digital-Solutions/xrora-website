@@ -254,6 +254,13 @@ export const PRODUCTS_PAGE = {
 export const ABOUT_PAGE = {
   title: "Chi siamo",
   intro: ABOUT_CONTENT.revealText,
+  words: ["siti web", "interfacce", "applicazioni", "nuovi orizzonti"],
+  facts: [
+    { icon: "compass", label: "Dove", value: "Italia" },
+    { icon: "build", label: "Cosa facciamo", value: "Sviluppo web" },
+    { icon: "spark", label: "Domani", value: "Software" },
+    { icon: "layers", label: "Come", value: "Codice su GitHub" },
+  ] as readonly { icon: IconName; label: string; value: string }[],
   company: {
     heading: "L'azienda",
     paragraphs: [
@@ -352,7 +359,15 @@ export const CONTACT_PAGE = {
     whatsapp: { title: "WhatsApp", action: "Apri la chat" },
     instagram: { title: "Instagram", action: "Seguici" },
   },
-  globe: "XRORA · Italia",
+  globe: "XRORA · Aci Sant'Antonio",
+  office: {
+    heading: "Dove siamo",
+    text: "Passa a trovarci su appuntamento: scrivici prima, così ci facciamo trovare.",
+    directions: "Indicazioni",
+    osm: "Apri in OpenStreetMap",
+    load: "Mostra la mappa interattiva",
+    note: "La mappa viene caricata da OpenStreetMap solo quando la apri.",
+  },
   form: {
     heading: "Modulo di contatto",
     topicLabel: "Di cosa hai bisogno?",
@@ -390,3 +405,205 @@ export const LEGAL_PAGE = {
   pending:
     "Il testo di questa informativa è in preparazione e sarà pubblicato a breve.",
 } as const;
+
+/** Contenuti in più delle pagine delle aree: scena in alto, esempi e domande. */
+export interface AreaExample {
+  readonly label: string;
+  readonly title: string;
+  readonly text: string;
+  readonly mock: {
+    readonly url: string;
+    readonly heading: string;
+    readonly rows: readonly string[];
+    readonly cta: string;
+  };
+}
+
+export interface AreaExtra {
+  readonly scene: "cards" | "dashboard" | "orbit";
+  readonly lead: string;
+  readonly examplesHeading: string;
+  readonly examples: readonly AreaExample[];
+  readonly faqs: readonly { readonly q: string; readonly a: string }[];
+}
+
+export const AREA_EXTRAS: Record<string, AreaExtra> = {
+  privati: {
+    scene: "cards",
+    lead: "Per te, la tua famiglia o la tua passione.",
+    examplesHeading: "Qualche idea da cui partire",
+    examples: [
+      {
+        label: "Portfolio",
+        title: "Mostra quello che sai fare",
+        text: "Fotografi, artigiani, creativi: una pagina pulita con i tuoi lavori, chi sei e come contattarti.",
+        mock: {
+          url: "iltuonome.it",
+          heading: "Ciao, sono Giulia",
+          rows: ["Lavori recenti", "Chi sono", "Scrivimi"],
+          cta: "Guarda i lavori",
+        },
+      },
+      {
+        label: "Evento",
+        title: "Tutto il tuo evento in un link",
+        text: "Programma, luogo, conferma della presenza e foto dopo la festa, da mandare su WhatsApp a tutti gli invitati.",
+        mock: {
+          url: "giuliaemarco.it",
+          heading: "Giulia & Marco · 14 giugno",
+          rows: [
+            "Programma della giornata",
+            "Come arrivare",
+            "Conferma la presenza",
+          ],
+          cta: "Ci sarò",
+        },
+      },
+      {
+        label: "Piccola app",
+        title: "Un aiuto per le cose di ogni giorno",
+        text: "Turni del calcetto, prenotazioni dell'associazione, la lista della spesa condivisa: semplice, dal telefono.",
+        mock: {
+          url: "calcetto.app",
+          heading: "Partita di giovedì",
+          rows: [
+            "Marco ha confermato",
+            "Luca ha confermato",
+            "Manca un giocatore",
+          ],
+          cta: "Partecipo",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "Devo saper usare il computer?",
+        a: "No. Ci racconti cosa ti serve a parole, al resto pensiamo noi. Se vuoi aggiornare il sito da solo, ti mostriamo come fare in pochi passi.",
+      },
+      {
+        q: "Posso avere un dominio con il mio nome?",
+        a: "Sì, ti aiutiamo a sceglierlo e a collegarlo, così il sito avrà un indirizzo tutto tuo.",
+      },
+      {
+        q: "Si vede bene anche dal telefono?",
+        a: "Sempre. Ogni pagina nasce pensando prima al telefono, poi a tablet e computer.",
+      },
+    ],
+  },
+  aziende: {
+    scene: "dashboard",
+    lead: "Per attività, studi e professionisti.",
+    examplesHeading: "Come può lavorare per te",
+    examples: [
+      {
+        label: "Sito aziendale",
+        title: "Il biglietto da visita che lavora",
+        text: "Servizi, chi siete, dove trovarvi e un modo semplice per chiedere un preventivo.",
+        mock: {
+          url: "latuaazienda.it",
+          heading: "Impianti e assistenza dal 1998",
+          rows: ["Servizi", "Lavori realizzati", "Richiedi un preventivo"],
+          cta: "Contattaci",
+        },
+      },
+      {
+        label: "Area clienti",
+        title: "I tuoi clienti trovano tutto da soli",
+        text: "Documenti, ordini e stato delle pratiche in un'area riservata, meno telefonate e meno email.",
+        mock: {
+          url: "clienti.latuaazienda.it",
+          heading: "Buongiorno, Rossi Srl",
+          rows: [
+            "Ordine in consegna",
+            "Fattura di novembre",
+            "Contratto da firmare",
+          ],
+          cta: "Apri i documenti",
+        },
+      },
+      {
+        label: "Prenotazioni",
+        title: "Appuntamenti senza rincorrersi",
+        text: "Il cliente sceglie l'orario libero, riceve la conferma e un promemoria il giorno prima.",
+        mock: {
+          url: "prenota.latuaazienda.it",
+          heading: "Scegli un orario",
+          rows: ["Martedì 10:30", "Martedì 15:00", "Mercoledì 9:00"],
+          cta: "Conferma",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "Lavorate con gli strumenti che usiamo già?",
+        a: "Sì, dove possibile colleghiamo il sito a gestionali, calendari e fogli che usate oggi, invece di farvi cambiare tutto.",
+      },
+      {
+        q: "Cosa succede dopo il lancio?",
+        a: "Restiamo a disposizione per aggiornamenti, modifiche e nuove funzioni, con un accordo chiaro su tempi e costi.",
+      },
+      {
+        q: "Possiamo partire da una parte sola?",
+        a: "Certo. Spesso conviene iniziare da ciò che fa risparmiare più tempo e aggiungere il resto un passo alla volta.",
+      },
+    ],
+  },
+  "progetti-speciali": {
+    scene: "orbit",
+    lead: "Per le idee che non stanno in una casella.",
+    examplesHeading: "Il tipo di cose che ci piacciono",
+    examples: [
+      {
+        label: "Prototipo",
+        title: "Dall'idea a qualcosa da provare",
+        text: "Una prima versione funzionante da mostrare a soci, investitori o ai primi utenti, prima di investire di più.",
+        mock: {
+          url: "demo.lanuovaidea.it",
+          heading: "Versione di prova",
+          rows: [
+            "Registrati",
+            "Prova la funzione principale",
+            "Lascia un parere",
+          ],
+          cta: "Prova ora",
+        },
+      },
+      {
+        label: "Lancio",
+        title: "Una pagina che si fa ricordare",
+        text: "Per un prodotto nuovo, una campagna o un evento: animazioni, interazione e un messaggio chiaro.",
+        mock: {
+          url: "illancio.it",
+          heading: "Qualcosa sta arrivando",
+          rows: ["Guarda il video", "Scopri le novità", "Avvisami al lancio"],
+          cta: "Avvisami",
+        },
+      },
+      {
+        label: "Insieme",
+        title: "Collaborazioni con altri studi",
+        text: "Agenzie, designer e professionisti: ci occupiamo della parte tecnica, voi del resto.",
+        mock: {
+          url: "progetto-condiviso.it",
+          heading: "Progetto condiviso",
+          rows: ["Design dall'agenzia", "Sviluppo da XRORA", "Online insieme"],
+          cta: "Parliamone",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "La mia idea è ancora confusa, ha senso scrivervi?",
+        a: "Sì, anzi. Il primo passo è proprio metterla in ordine insieme e capire cosa provare per primo.",
+      },
+      {
+        q: "Firmate un accordo di riservatezza?",
+        a: "Se il progetto lo richiede, sì: ne parliamo prima di entrare nei dettagli.",
+      },
+      {
+        q: "Lavorate anche con altre agenzie?",
+        a: "Volentieri. Possiamo affiancarvi solo sulla parte tecnica o seguire il progetto dall'inizio alla fine.",
+      },
+    ],
+  },
+};

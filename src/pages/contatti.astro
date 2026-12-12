@@ -140,10 +140,102 @@ const handle = (label: string) => label.split("·").pop()?.trim() ?? label;
     </div>
   </section>
 
+  {CONTACT_CONFIG.address && (
+    <section id="sede" class="oz-block px-5 sm:px-8" aria-labelledby="sede-h">
+      <div class="oz-office mx-auto max-w-6xl">
+        <div class="oz-office-info">
+          <h2 id="sede-h" class="oz-h2">
+            {CONTACT_PAGE.office.heading}
+          </h2>
+          <address class="oz-office-addr">
+            <span class="oz-office-pin" aria-hidden="true" />
+            <span>
+              <strong>XRORA Digital Solutions</strong>
+              <span>{CONTACT_CONFIG.address.street}</span>
+              <span>{CONTACT_CONFIG.address.city}</span>
+            </span>
+          </address>
+          <p class="oz-office-text">{CONTACT_PAGE.office.text}</p>
+          <div class="oz-area-ctas">
+            <a
+              class="oz-btn oz-btn-white"
+              href={`https://www.google.com/maps/dir/?api=1&destination=${CONTACT_CONFIG.address.lat},${CONTACT_CONFIG.address.lon}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {CONTACT_PAGE.office.directions} <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="oz-btn oz-btn-ghost"
+              href={`https://www.openstreetmap.org/?mlat=${CONTACT_CONFIG.address.lat}&mlon=${CONTACT_CONFIG.address.lon}#map=17/${CONTACT_CONFIG.address.lat}/${CONTACT_CONFIG.address.lon}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {CONTACT_PAGE.office.osm}
+            </a>
+          </div>
+        </div>
+        <div
+          class="oz-map"
+          data-map={`https://www.openstreetmap.org/export/embed.html?bbox=${(CONTACT_CONFIG.address.lon - 0.0085).toFixed(4)},${(CONTACT_CONFIG.address.lat - 0.0045).toFixed(4)},${(CONTACT_CONFIG.address.lon + 0.0085).toFixed(4)},${(CONTACT_CONFIG.address.lat + 0.0045).toFixed(4)}&layer=mapnik&marker=${CONTACT_CONFIG.address.lat},${CONTACT_CONFIG.address.lon}`}
+        >
+          <svg
+            class="oz-map-art"
+            viewBox="0 0 600 400"
+            aria-hidden="true"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            <path
+              class="r2"
+              d="M-20 300 C120 260 200 330 330 280 S520 200 640 230"
+            />
+            <path class="r2" d="M80 -20 C120 120 90 220 160 420" />
+            <path class="r2" d="M430 -20 C400 120 470 260 420 420" />
+            <path
+              class="r3"
+              d="M-20 120 C140 150 260 90 380 140 S560 110 640 90"
+            />
+            <path class="r3" d="M240 -20 L280 420" />
+            <path class="r3" d="M-20 360 L640 330" />
+            <path
+              class="r1"
+              d="M-20 210 C150 180 230 230 300 200 S470 170 640 190"
+            />
+          </svg>
+          <span class="oz-map-pin" aria-hidden="true">
+            <i />
+          </span>
+          <span class="oz-map-label" aria-hidden="true">
+            Via Alexander Fleming
+          </span>
+          <div class="oz-map-cta">
+            <button type="button" class="oz-btn oz-btn-white" data-map-load>
+              {CONTACT_PAGE.office.load}
+            </button>
+            <small>{CONTACT_PAGE.office.note}</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
   <SiteFooter slot="footer" />
 </BaseLayout>
 
 <script>
+  // Mappa interattiva caricata solo su richiesta.
+  document.querySelectorAll<HTMLElement>("[data-map]").forEach((box) => {
+    box.querySelector("[data-map-load]")?.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      frame.src = box.dataset.map ?? "";
+      frame.title = "Mappa della sede XRORA";
+      frame.loading = "lazy";
+      frame.referrerPolicy = "no-referrer";
+      box.classList.add("is-live");
+      box.append(frame);
+    });
+  });
+
   // Copia l'indirizzo email negli appunti.
   document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => {
     const label = b.textContent;
@@ -176,8 +268,8 @@ const handle = (label: string) => label.split("·").pop()?.trim() ?? label;
       const t = golden * i;
       pts.push([Math.cos(t) * r, y, Math.sin(t) * r]);
     }
-    const lat = (42 * Math.PI) / 180;
-    const lon = (12.5 * Math.PI) / 180;
+    const lat = (37.6 * Math.PI) / 180;
+    const lon = (15.1 * Math.PI) / 180;
     const home: [number, number, number] = [
       Math.cos(lat) * Math.sin(lon),
       Math.sin(lat),
