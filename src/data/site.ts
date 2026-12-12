@@ -129,8 +129,17 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
  * Do not populate with unverified addresses or handles.
  */
 export const CONTACT_CONFIG: ContactConfig = {
-  email: null,
-  socialLinks: [],
+  email: "info@xrora.com",
+  socialLinks: [
+    {
+      label: "Instagram · @xroradigital",
+      href: "https://www.instagram.com/xroradigital",
+    },
+    {
+      label: "WhatsApp · +39 348 742 9068",
+      href: "https://wa.me/393487429068",
+    },
+  ],
   formEndpoint: null,
 };
 
