@@ -7,7 +7,7 @@ Questa informativa spiega quali dati personali vengono trattati quando visiti qu
 
 ## Titolare del trattamento
 
-Il titolare del trattamento è **XRORA Digital Solutions**. Puoi contattarci attraverso la pagina [Contatti](../contatti/). I dati identificativi completi del titolare (sede e partita IVA) saranno indicati in questa pagina.
+Il titolare del trattamento è **XRORA Digital Solutions**. Puoi contattarci all'indirizzo [info@xrora.com](mailto:info@xrora.com) o attraverso la pagina [Contatti](../contatti/). I dati identificativi completi del titolare (sede e partita IVA) saranno indicati in questa pagina.
 
 ## Quali dati trattiamo
 
@@ -17,7 +17,9 @@ Il sito è ospitato su **GitHub Pages**, servizio di GitHub, Inc. Per motivi tec
 
 ### Dati inviati volontariamente
 
-Se ci scrivi tramite il modulo di contatto o via email, trattiamo i dati che ci fornisci (nome, indirizzo email e contenuto del messaggio) **solo per risponderti** e per gestire la richiesta.
+Se ci scrivi tramite il modulo di contatto, via email o su WhatsApp, trattiamo i dati che ci fornisci (nome, indirizzo email o numero di telefono e contenuto del messaggio) **solo per risponderti** e per gestire la richiesta.
+
+I link a **Instagram** e **WhatsApp** portano a servizi di Meta Platforms: se li usi, i dati che condividi su quelle piattaforme sono trattati anche da Meta secondo la propria [informativa sulla privacy](https://www.facebook.com/privacy/policy/).
 
 ### Cosa non facciamo
 
