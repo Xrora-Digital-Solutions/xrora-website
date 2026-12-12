@@ -1,5 +1,6 @@
 ---
 import { BOT } from "@/data/chatbot";
+import XMark from "@/proto/XMark.astro";
 
 const payload = JSON.stringify({
   base: import.meta.env.BASE_URL,
@@ -22,35 +23,7 @@ const payload = JSON.stringify({
   >
     <header class="oz-bot-head">
       <span class="oz-bot-avatar" aria-hidden="true">
-        <svg viewBox="3 4 42 42" width="26" height="26" fill="none">
-          <circle
-            cx="24"
-            cy="25"
-            r="16"
-            stroke="url(#oz-bot-g)"
-            stroke-width="6"
-          ></circle>
-          <path
-            d="M4.5 30H43.5"
-            stroke="currentColor"
-            stroke-width="3.2"
-            stroke-linecap="round"
-          ></path>
-          <defs>
-            <linearGradient
-              id="oz-bot-g"
-              x1="8"
-              y1="40"
-              x2="40"
-              y2="8"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0" stop-color="#64ffbf"></stop>
-              <stop offset=".55" stop-color="#4de1ff"></stop>
-              <stop offset="1" stop-color="#a98bff"></stop>
-            </linearGradient>
-          </defs>
-        </svg>
+        <XMark gradient class="oz-bot-mark" />
       </span>
       <span class="oz-bot-who">
         <strong>{BOT.name}</strong>
