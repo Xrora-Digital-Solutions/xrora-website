@@ -56,6 +56,15 @@ export function XroraAssistant({ contactHref }: { contactHref: string }) {
   useEffect(() => { listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" }); }, [messages, choices]);
   useEffect(() => { if (open) inputRef.current?.focus(); }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
   const addMessage = (role: Role, text: string) => {
     setMessages((current) => [...current, { id: nextId.current++, role, text }]);
   };
