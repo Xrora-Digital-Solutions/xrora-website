@@ -65,21 +65,21 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
     overview: "Tutti i prodotti",
     children: [
       {
-        label: "B2B",
-        href: "/prodotti/#b2b",
-        description: "Strumenti per aziende e professionisti",
-        icon: "briefcase",
-      },
-      {
-        label: "B2C",
-        href: "/prodotti/#b2c",
-        description: "Prodotti digitali per le persone",
+        label: "Privati",
+        href: "/prodotti/privati/",
+        description: "Siti e strumenti per le persone",
         icon: "users",
       },
       {
-        label: "Altri",
-        href: "/prodotti/#altri",
-        description: "Progetti speciali e collaborazioni",
+        label: "Aziende",
+        href: "/prodotti/aziende/",
+        description: "Siti e gestionali per il lavoro",
+        icon: "briefcase",
+      },
+      {
+        label: "Progetti speciali",
+        href: "/prodotti/progetti-speciali/",
+        description: "Prototipi e collaborazioni",
         icon: "spark",
       },
     ],
