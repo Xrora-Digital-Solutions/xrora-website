@@ -11,7 +11,7 @@ export function productSlug(product: Product): string {
 export function areaSlug(product: Product): string {
   return (
     MARKET_AREAS.find((area) => area.category === product.data.category)
-      ?.slug ?? "altri"
+      ?.slug ?? "progetti-speciali"
   );
 }
 
