@@ -288,6 +288,9 @@ export const AnimatedThemeToggler = ({
     const transition = document.startViewTransition(() => {
       flushSync(applyTheme);
     });
+    // Se si cambia pagina durante l'animazione la transizione viene annullata:
+    // non è un errore.
+    transition?.updateCallbackDone?.catch(() => {});
     if (typeof transition?.finished?.finally === "function") {
       transition.finished.finally(cleanup).catch(() => {});
     } else {

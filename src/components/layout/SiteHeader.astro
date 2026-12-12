@@ -245,8 +245,11 @@ const external = (item: { external?: boolean }) =>
       if (!canHover.matches) return;
       timer = window.setTimeout(() => setOpen(dd, false), 160);
     });
-    trigger?.addEventListener("click", () => {
-      const open = !dd.hasAttribute("data-open");
+    trigger?.addEventListener("click", (event) => {
+      // Col mouse il pannello è già aperto dal passaggio: il click non lo chiude.
+      const mouse =
+        canHover.matches && (event as PointerEvent).pointerType === "mouse";
+      const open = mouse ? true : !dd.hasAttribute("data-open");
       closeAll(dd);
       setOpen(dd, open);
     });
