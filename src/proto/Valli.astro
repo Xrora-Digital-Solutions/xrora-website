@@ -1,0 +1,107 @@
+---
+/**
+ * Le tre aree come tre valli. In "track" scorrono in orizzontale mentre la
+ * pagina resta ferma (da computer); in "stack" sono una sotto l'altra.
+ */
+import { MARKET_AREAS } from "@/data/pages";
+import { withBase } from "@/lib/url";
+
+interface Props {
+  mode?: "track" | "stack";
+  title?: string;
+  accent?: string;
+}
+const { mode = "track", title, accent } = Astro.props;
+
+const LOOK: Record<string, { hue: number; peak: string }> = {
+  privati: {
+    hue: 160,
+    peak: "M0 300 L120 170 L190 220 L300 60 L410 200 L470 150 L600 300Z",
+  },
+  aziende: {
+    hue: 192,
+    peak: "M0 300 L90 210 L170 120 L240 180 L330 40 L420 160 L520 110 L600 300Z",
+  },
+  "progetti-speciali": {
+    hue: 265,
+    peak: "M0 300 L140 150 L210 190 L280 90 L350 130 L430 30 L520 170 L600 300Z",
+  },
+};
+---
+
+<section
+  class:list={["pt-valli", `pt-valli-${mode}`]}
+  aria-labelledby="pt-valli-t"
+  data-valli={mode}
+>
+  <div class="pt-valli-pin">
+    {!title && (
+      <h2 id="pt-valli-t" class="sr-only">
+        Le tre aree
+      </h2>
+    )}
+    {title && (
+      <h2 id="pt-valli-t" class="pt-h2" data-rise>
+        {title}
+        <br />
+        <em>{accent}</em>
+      </h2>
+    )}
+    <div class="pt-valli-track" data-track>
+      {MARKET_AREAS.map((a) => {
+        const look = LOOK[a.slug] ?? LOOK.privati!;
+        return (
+          <article class="pt-valle" style={`--hue:${look.hue}`}>
+            <svg
+              class="pt-valle-peak"
+              viewBox="0 0 600 300"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d={look.peak} />
+            </svg>
+            <div class="pt-valle-copy">
+              <h3>{a.title}</h3>
+              <p>{a.intro}</p>
+              <ul>
+                {a.offers.map((o) => (
+                  <li>{o.title}</li>
+                ))}
+              </ul>
+              <a class="pt-link" href={withBase(`/prodotti/${a.slug}/`)}>
+                Entra in {a.title} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-valli="track"]');
+  const track = root?.querySelector<HTMLElement>("[data-track]");
+  if (root && track) {
+    const cards = [...track.querySelectorAll<HTMLElement>(".pt-valle")];
+    const wide = matchMedia("(min-width: 900px)");
+    const update = () => {
+      if (!wide.matches) {
+        track.style.transform = "";
+        cards.forEach((c) => c.style.setProperty("--v", "1"));
+        return;
+      }
+      const r = root.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      track.style.transform = `translate3d(${-k * (track.scrollWidth - innerWidth)}px,0,0)`;
+      cards.forEach((c) => {
+        const b = c.getBoundingClientRect();
+        const v = 1 - Math.abs((b.left + b.width / 2) / innerWidth - 0.5) * 1.6;
+        c.style.setProperty("--v", Math.min(1, Math.max(0, v)).toFixed(3));
+      });
+    };
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  }
+</script>

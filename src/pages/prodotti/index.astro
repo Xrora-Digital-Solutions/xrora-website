@@ -1,95 +1,54 @@
 ---
-import Horizon from "@/components/blocks/Horizon.astro";
-import Services from "@/components/blocks/Services.astro";
-import SiteFooter from "@/components/layout/SiteFooter.astro";
-import SiteHeader from "@/components/layout/SiteHeader.astro";
-import PageHeader from "@/components/pages/PageHeader.astro";
 import ProductCard from "@/components/pages/ProductCard.astro";
-import { MARKET_AREAS, PRODUCTS_PAGE, SERVICE_CONTENT } from "@/data/pages";
+import { PRODUCTS_PAGE } from "@/data/pages";
 import { SITE } from "@/data/site";
-import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getProducts } from "@/lib/products";
-import { withBase } from "@/lib/url";
+import Alba from "@/proto/Alba.astro";
+import PageHero from "@/proto/PageHero.astro";
+import ProtoLayout from "@/proto/ProtoLayout.astro";
+import Valli from "@/proto/Valli.astro";
 
 const products = await getProducts();
-const areas = MARKET_AREAS.map((area) => ({
-  ...area,
-  items: products.filter((p) => p.data.category === area.category),
-}));
 ---
 
-<BaseLayout
-  title={`${PRODUCTS_PAGE.title} — ${SITE.name}`}
-  description={PRODUCTS_PAGE.intro}
+<ProtoLayout
+  title={`Prodotti — ${SITE.name}`}
+  description="Le tre aree di XRORA: Privati, Aziende e Progetti speciali."
+  skyK={0.85}
 >
-  <SiteHeader slot="header" />
+  <PageHero
+    title="Prodotti"
+    accent="tre valli, un cielo."
+    intro="Lavoriamo su tre aree. Ognuna ha il suo paesaggio, ma lo stesso modo di fare: chiaro, veloce e seguito nel tempo."
+  />
 
-  <PageHeader title={PRODUCTS_PAGE.title} intro={PRODUCTS_PAGE.intro} />
+  <Valli mode="stack" />
 
-  <section class="oz-block px-5 sm:px-8" aria-labelledby="index-h">
-    <div class="mx-auto max-w-6xl">
-      <h2 id="index-h" class="oz-label">
-        Aree
+  <section class="pt-sec" aria-labelledby="pt-prod-t">
+    <div class="pt-wrap">
+      <h2 id="pt-prod-t" class="pt-h2" data-rise>
+        I prodotti
+        <br />
+        <em>stanno arrivando.</em>
       </h2>
-      <ul class="oz-index">
-        {areas.map((area) => (
-          <li id={area.slug} data-reveal>
-            <a href={withBase(`/prodotti/${area.slug}/`)} class="oz-index-name">
-              {area.title}
-            </a>
-            <span class="oz-index-text">{area.description}</span>
-            <span class="oz-index-meta">
-              {area.items.length > 0 ? (
-                <span class="oz-index-count">{area.items.length} prodotti</span>
-              ) : (
-                <span class="oz-status">In arrivo</span>
-              )}
-              <a href={withBase(`/prodotti/${area.slug}/`)} class="oz-link">
-                Scopri <span class="sr-only">{area.title}</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </span>
-          </li>
-        ))}
-      </ul>
+      {products.length > 0 ? (
+        <div class="pt-posts">
+          {products.map((product) => (
+            <ProductCard product={product} />
+          ))}
+        </div>
+      ) : (
+        <div class="pt-soon pt-glass" data-rise>
+          <strong>{PRODUCTS_PAGE.comingSoon.title}</strong>
+          <p>{PRODUCTS_PAGE.comingSoon.text}</p>
+        </div>
+      )}
     </div>
   </section>
 
-  {areas
-    .filter((area) => area.items.length > 0)
-    .map((area) => (
-      <section
-        id={`${area.slug}-prodotti`}
-        class="oz-block px-5 sm:px-8"
-        aria-labelledby={`${area.slug}-heading`}
-      >
-        <div class="mx-auto max-w-6xl">
-          <h2 id={`${area.slug}-heading`} class="oz-h2">
-            {area.title}
-          </h2>
-          <div class="oz-grid-3">
-            {area.items.map((product) => (
-              <ProductCard product={product} />
-            ))}
-          </div>
-        </div>
-      </section>
-    ))}
-
-  <Services
-    id="servizi"
-    label={SERVICE_CONTENT.label}
-    heading={SERVICE_CONTENT.heading}
-    intro={SERVICE_CONTENT.text}
-    link={SERVICE_CONTENT.link}
-    items={SERVICE_CONTENT.pillars}
+  <Alba
+    line1="Hai già un'idea?"
+    line2="Partiamo da lì."
+    text="Anche un prodotto che non c'è ancora può diventare il primo della lista. Raccontacelo."
   />
-
-  <Horizon
-    heading={PRODUCTS_PAGE.future.title}
-    text={PRODUCTS_PAGE.future.text}
-    button={{ label: "Scrivici", href: "/contatti/" }}
-  />
-
-  <SiteFooter slot="footer" />
-</BaseLayout>
+</ProtoLayout>

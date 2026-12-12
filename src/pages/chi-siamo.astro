@@ -1,178 +1,82 @@
 ---
-import Horizon from "@/components/blocks/Horizon.astro";
-import SiteFooter from "@/components/layout/SiteFooter.astro";
-import SiteHeader from "@/components/layout/SiteHeader.astro";
-import ApproachTabs from "@/components/sections/ApproachTabs";
-import Icon from "@/components/ui/Icon.astro";
-import { APPROACH_CONTENT } from "@/data/homepage";
 import { ABOUT_PAGE } from "@/data/pages";
 import { SITE } from "@/data/site";
-import BaseLayout from "@/layouts/BaseLayout.astro";
 import { withBase } from "@/lib/url";
+import Alba from "@/proto/Alba.astro";
+import PageHero from "@/proto/PageHero.astro";
+import ProtoLayout from "@/proto/ProtoLayout.astro";
 
-const { company, missionVision, approach, team, skills } = ABOUT_PAGE;
+const { company, missionVision, skills, team } = ABOUT_PAGE;
 const [lead, ...rest] = company.paragraphs;
 ---
 
-<BaseLayout
+<ProtoLayout
   title={`${ABOUT_PAGE.title} — ${SITE.name}`}
   description={ABOUT_PAGE.intro}
+  skyK={0.85}
 >
-  <SiteHeader slot="header" />
+  <PageHero title="Chi siamo" accent="e dove andiamo." intro={ABOUT_PAGE.intro}>
+    <nav class="pt-hero-tags" aria-label="Sezioni della pagina">
+      <a href="#azienda">Azienda</a>
+      <a href="#mission-vision">Mission e Vision</a>
+      <a href="#competenze">Competenze</a>
+      <a href="#team">Team</a>
+    </nav>
+  </PageHero>
 
-  <section class="oz-about-hero px-5 sm:px-8" aria-labelledby="page-title">
-    <div class="oz-page-glow" aria-hidden="true"></div>
-    <div class="oz-about-split relative mx-auto max-w-6xl">
-      <div>
-        <h1 id="page-title" class="oz-about-title">
-          {ABOUT_PAGE.title}
-        </h1>
-        <p class="sr-only">Costruiamo {ABOUT_PAGE.words.join(", ")}.</p>
-        <p class="oz-about-say" aria-hidden="true">
-          Costruiamo{" "}
-          <span class="oz-scramble" data-scramble={ABOUT_PAGE.words.join("|")}>
-            {ABOUT_PAGE.words[0]}
-          </span>
-        </p>
-        <p class="oz-page-intro">{ABOUT_PAGE.intro}</p>
-        <nav class="oz-chips" aria-label="Sezioni della pagina">
-          <a href="#azienda">Azienda</a>
-          <a href="#mission-vision">Mission & Vision</a>
-          <a href="#approccio">Approccio</a>
-          <a href="#competenze">Competenze</a>
-          <a href="#team">Team</a>
-        </nav>
-      </div>
-      <div class="oz-dawn" aria-hidden="true" data-tilt>
-        <span class="oz-dawn-aura"></span>
-        <span class="oz-dawn-stars">
-          {Array.from({ length: 14 }, (_, i) => (
-            <i
-              style={`--x:${(i * 37) % 100}%;--y:${(i * 23) % 55}%;--t:${(i % 5) * 0.7}s`}
-            />
-          ))}
-        </span>
-        <svg viewBox="0 0 200 200" class="oz-dawn-ring">
-          <defs>
-            <linearGradient
-              id="oz-dawn-g"
-              x1="30"
-              y1="170"
-              x2="170"
-              y2="30"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0" stop-color="#64ffbf" />
-              <stop offset=".55" stop-color="#4de1ff" />
-              <stop offset="1" stop-color="#a98bff" />
-            </linearGradient>
-          </defs>
-          <circle
-            cx="100"
-            cy="104"
-            r="66"
-            stroke="url(#oz-dawn-g)"
-            stroke-width="22"
-            fill="none"
-            pathLength="100"
-          />
-        </svg>
-        <svg
-          class="oz-dawn-mtn"
-          viewBox="0 0 200 60"
-          preserveAspectRatio="none"
-        >
-          <path
-            class="m1"
-            d="M0 60V30l25-18 17 14 20-20 22 18 16-10 18 14 22-20 20 14 18-10 22 14v34z"
-          />
-          <path
-            class="m2"
-            d="M0 60V40l30-14 25 12 25-16 30 18 25-12 30 14 35-12v30z"
-          />
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <section
-    id="azienda"
-    class="oz-block px-5 sm:px-8"
-    aria-labelledby="azienda-h"
-  >
-    <div class="oz-quote mx-auto max-w-6xl">
-      <h2 id="azienda-h" class="oz-label">
+  <section id="azienda" class="pt-sec" aria-labelledby="pt-az-t">
+    <div class="pt-wrap">
+      <h2 id="pt-az-t" class="sr-only">
         {company.heading}
       </h2>
-      <blockquote class="oz-quote-text" data-reveal>
-        <span class="oz-quote-mark" aria-hidden="true">
-          “
-        </span>
+      <p class="pt-statement" data-rise>
         {lead}
-      </blockquote>
-      <div class="oz-quote-foot" data-reveal>
+      </p>
+      <div class="pt-lead" data-rise>
         {rest.map((p) => (
-          <p>{p}</p>
+          <p style="margin-top:.8rem">{p}</p>
         ))}
       </div>
-      <ul class="oz-facts">
+      <ul class="pt-facts">
         {ABOUT_PAGE.facts.map((f) => (
-          <li data-reveal data-glow>
-            <Icon name={f.icon} size={20} />
-            <span class="oz-facts-k">{f.label}</span>
-            <span class="oz-facts-v">{f.value}</span>
+          <li class="pt-fact pt-glass" data-rise>
+            <span>{f.label}</span>
+            <strong>{f.value}</strong>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section id="mission-vision" class="oz-mv" aria-labelledby="mv-h">
-    <h2 id="mv-h" class="sr-only">
-      {missionVision.heading}
-    </h2>
-    <div class="oz-mv-panel">
-      <div class="oz-mv-in" data-reveal>
-        <p class="oz-label">{missionVision.mission.title}</p>
-        <p class="oz-mv-text">{missionVision.mission.text}</p>
-      </div>
-    </div>
-    <div class="oz-mv-panel oz-mv-vision">
-      <div class="oz-mv-in" data-reveal>
-        <p class="oz-label">{missionVision.vision.title}</p>
-        <p class="oz-mv-text">{missionVision.vision.text}</p>
-      </div>
-    </div>
-  </section>
-
-  <section
-    id="approccio"
-    class="oz-block px-5 sm:px-8"
-    aria-labelledby="approach-h"
-  >
-    <div class="mx-auto max-w-6xl">
-      <h2 id="approach-h" class="oz-h2">
-        {approach.heading}
+  <section id="mission-vision" class="pt-sec" aria-labelledby="pt-mv-t">
+    <div class="pt-wrap">
+      <h2 id="pt-mv-t" class="pt-h2" data-rise>
+        Dalla notte
+        <br />
+        <em>al giorno.</em>
       </h2>
-      <p class="oz-intro">{approach.intro}</p>
-      <div class="oz-tabs-wrap">
-        <ApproachTabs client:visible items={APPROACH_CONTENT.tabs} />
+      <div class="pt-mv" style="margin-top:2.5rem">
+        <article class="pt-glass" data-rise>
+          <h3>{missionVision.mission.title}</h3>
+          <p>{missionVision.mission.text}</p>
+        </article>
+        <article class="pt-glass pt-mv-day" data-rise>
+          <h3>{missionVision.vision.title}</h3>
+          <p>{missionVision.vision.text}</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section
-    id="competenze"
-    class="oz-block px-5 sm:px-8"
-    aria-labelledby="competenze-h"
-  >
-    <div class="mx-auto max-w-6xl">
-      <h2 id="competenze-h" class="oz-h2">
+  <section id="competenze" class="pt-sec" aria-labelledby="pt-sk-t">
+    <div class="pt-wrap">
+      <h2 id="pt-sk-t" class="pt-h2" data-rise>
         {skills.heading}
+        <br />
+        <em>da vedere, non da leggere.</em>
       </h2>
-      <p class="oz-intro">{skills.intro}</p>
-      <ul class="oz-live">
-        <li class="oz-live-card" data-reveal data-glow>
+      <ul class="pt-live">
+        <li class="oz-live-card" data-glow>
           <div class="oz-live-demo oz-demo-grid" aria-hidden="true">
             <i />
             <i />
@@ -184,7 +88,7 @@ const [lead, ...rest] = company.paragraphs;
           <h3>{skills.items[0].title}</h3>
           <p>{skills.items[0].description}</p>
         </li>
-        <li class="oz-live-card" data-reveal data-glow>
+        <li class="oz-live-card is-in" data-glow>
           <div class="oz-live-demo oz-demo-speed" aria-hidden="true">
             <svg viewBox="0 0 120 70">
               <path
@@ -198,14 +102,11 @@ const [lead, ...rest] = company.paragraphs;
                 class="oz-speed-fg"
               />
             </svg>
-            <span class="oz-speed-icon">
-              <Icon name="speed" size={26} />
-            </span>
           </div>
           <h3>{skills.items[1].title}</h3>
           <p>{skills.items[1].description}</p>
         </li>
-        <li class="oz-live-card" data-reveal data-glow>
+        <li class="oz-live-card" data-glow>
           <div class="oz-live-demo oz-demo-a11y" aria-hidden="true">
             <span>Home</span>
             <span>Servizi</span>
@@ -214,7 +115,7 @@ const [lead, ...rest] = company.paragraphs;
           <h3>{skills.items[2].title}</h3>
           <p>{skills.items[2].description}</p>
         </li>
-        <li class="oz-live-card" data-reveal data-glow>
+        <li class="oz-live-card" data-glow>
           <div class="oz-live-demo oz-demo-git" aria-hidden="true">
             <span class="oz-git-line"></span>
             <i />
@@ -230,46 +131,31 @@ const [lead, ...rest] = company.paragraphs;
     </div>
   </section>
 
-  <section id="team" class="oz-block px-5 sm:px-8" aria-labelledby="team-h">
-    <div class="mx-auto max-w-6xl">
-      <h2 id="team-h" class="oz-h2">
+  <section id="team" class="pt-sec" aria-labelledby="pt-team-t">
+    <div class="pt-wrap">
+      <h2 id="pt-team-t" class="pt-h2" data-rise>
         {team.heading}
       </h2>
-      {team.members.length > 0 ? (
-        <ul class="oz-grid-3">
-          {team.members.map((m) => (
-            <li class="oz-card">
-              <h3>{m.name}</h3>
-              <p>{m.role}</p>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <a href={withBase(team.join.link.href)} class="oz-strip" data-reveal>
-          <span>
-            <span class="oz-strip-small">{team.empty}</span>
-            <span class="oz-strip-big">{team.join.text}</span>
-          </span>
-          <span class="oz-strip-go">
-            {team.join.link.label} <span aria-hidden="true">→</span>
-          </span>
+      <div class="pt-join pt-glass" data-rise>
+        <p>
+          {team.empty}
+          <strong>{team.join.text}</strong>
+        </p>
+        <a class="pt-btn" href={withBase(team.join.link.href)} data-magnet>
+          {team.join.link.label} <span aria-hidden="true">→</span>
         </a>
-      )}
+      </div>
     </div>
   </section>
 
-  <Horizon
-    heading="Costruiamo il prossimo orizzonte insieme"
+  <Alba
+    line1="Costruiamo il prossimo"
+    line2="orizzonte insieme."
     text="Un sito, un'applicazione o solo un'idea: raccontacela e partiamo da lì."
-    button={{ label: "Contattaci", href: "/contatti/" }}
   />
-
-  <SiteFooter slot="footer" />
-</BaseLayout>
+</ProtoLayout>
 
 <script>
   import { initAreaFx } from "@/scripts/area";
-  import { initScramble } from "@/scripts/scramble";
   initAreaFx();
-  initScramble();
 </script>

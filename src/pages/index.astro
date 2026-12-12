@@ -1,17 +1,49 @@
 ---
-import SiteFooter from "@/components/layout/SiteFooter.astro";
-import SiteHeader from "@/components/layout/SiteHeader.astro";
-import HomeSections from "@/components/pages/HomeSections.astro";
-import HeroSection from "@/components/sections/HeroSection.astro";
 import { SITE } from "@/data/site";
-import BaseLayout from "@/layouts/BaseLayout.astro";
+import Alba from "@/proto/Alba.astro";
+import ProtoLayout from "@/proto/ProtoLayout.astro";
+import Trail from "@/proto/Trail.astro";
+import Valli from "@/proto/Valli.astro";
+import XCore from "@/proto/XCore.astro";
+import XroraWord from "@/proto/XroraWord.astro";
 ---
 
-<BaseLayout title={SITE.name} description={SITE.description}>
-  <SiteHeader slot="header" overlay />
+<ProtoLayout
+  title={`${SITE.name} — Un nuovo orizzonte per il tuo software`}
+  description={SITE.description}
+>
+  <section class="pt-intro" aria-labelledby="pt-intro-t">
+    <h1 id="pt-intro-t" class="pt-mega">
+      <XroraWord class="pt-mega-word" />
+    </h1>
+    <p class="pt-intro-line">
+      Un nuovo orizzonte <em>per il tuo software.</em>
+    </p>
+    <p class="pt-hint" aria-hidden="true">
+      <span></span>Scorri verso l'alba
+    </p>
+  </section>
 
-  <HeroSection />
-  <HomeSections />
+  <section class="pt-manifesto" aria-label="Chi siamo in breve">
+    <p class="pt-say" data-rise>
+      Costruiamo siti e applicazioni che restano <em>chiari</em>,{" "}
+      <em>veloci</em> e <em>vostri</em>, anche quando il progetto cresce.
+    </p>
+    <p class="pt-say-small" data-rise>
+      XRORA Digital Solutions · sviluppo web da Aci Sant'Antonio, in Sicilia,
+      per chi vuole guardare un po' più lontano.
+    </p>
+  </section>
 
-  <SiteFooter slot="footer" />
-</BaseLayout>
+  <XCore />
+
+  <Valli title="Tre valli," accent="un solo cielo." />
+
+  <Trail />
+
+  <Alba
+    line1="Il prossimo orizzonte"
+    line2="lo costruiamo insieme."
+    text="Raccontaci la tua idea, anche se è ancora confusa. Ti rispondiamo con una prima proposta di percorso, tempi e costi."
+  />
+</ProtoLayout>
