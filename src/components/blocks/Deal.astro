@@ -27,7 +27,7 @@ const symbols = ["◇", "○", "△"];
       <div class="oz-deal-grid">
         {areas.map((area, i) => (
           <a
-            href={withBase(`/prodotti/#${area.slug}`)}
+            href={withBase(`/prodotti/${area.slug}/`)}
             class="oz-deal-card"
             style={`--i:${i}`}
             data-deal-card
