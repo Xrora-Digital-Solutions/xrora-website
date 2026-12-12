@@ -346,8 +346,22 @@ export const CONTACT_PAGE = {
   },
   intro:
     "Scrivici per un progetto, una domanda o una collaborazione. Ti rispondiamo il prima possibile.",
+  channels: {
+    heading: "Scrivici dove preferisci",
+    email: { title: "Email", copy: "Copia", copied: "Copiato" },
+    whatsapp: { title: "WhatsApp", action: "Apri la chat" },
+    instagram: { title: "Instagram", action: "Seguici" },
+  },
+  globe: "XRORA · Italia",
   form: {
     heading: "Modulo di contatto",
+    topicLabel: "Di cosa hai bisogno?",
+    topics: [
+      { value: "Sito web", icon: "building" },
+      { value: "Applicazione", icon: "layers" },
+      { value: "Progetto speciale", icon: "spark" },
+      { value: "Altro", icon: "chat" },
+    ] satisfies readonly { value: string; icon: IconName }[],
     nameLabel: "Nome",
     emailLabel: "Email",
     messageLabel: "Messaggio",
