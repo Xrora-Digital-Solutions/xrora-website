@@ -58,6 +58,13 @@ const externalLinks = NAVIGATION_ITEMS.filter((item) => item.external);
             <a href={withBase("/contatti/")}>Scrivici dal modulo</a>
           </li>
         )}
+        {CONTACT_CONFIG.address && (
+          <li>
+            <a href={withBase("/contatti/#sede")}>
+              {CONTACT_CONFIG.address.street}, {CONTACT_CONFIG.address.city}
+            </a>
+          </li>
+        )}
         {CONTACT_CONFIG.socialLinks.map((social) => (
           <li>
             <a href={social.href} target="_blank" rel="noopener noreferrer">
