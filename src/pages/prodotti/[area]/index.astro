@@ -1,10 +1,5 @@
 ---
-import Horizon from "@/components/blocks/Horizon.astro";
-import SiteFooter from "@/components/layout/SiteFooter.astro";
-import SiteHeader from "@/components/layout/SiteHeader.astro";
-import AreaScene from "@/components/pages/AreaScene.astro";
 import ProductCard from "@/components/pages/ProductCard.astro";
-import Icon from "@/components/ui/Icon.astro";
 import {
   AREA_EXTRAS,
   MARKET_AREAS,
@@ -12,9 +7,11 @@ import {
   type MarketArea,
 } from "@/data/pages";
 import { SITE } from "@/data/site";
-import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getProducts } from "@/lib/products";
 import { withBase } from "@/lib/url";
+import Alba from "@/proto/Alba.astro";
+import PageHero from "@/proto/PageHero.astro";
+import ProtoLayout from "@/proto/ProtoLayout.astro";
 
 export function getStaticPaths() {
   return MARKET_AREAS.map((area) => ({
@@ -28,160 +25,121 @@ interface Props {
 }
 
 const { area } = Astro.props;
+const extra = AREA_EXTRAS[area.slug]!;
 const products = (await getProducts()).filter(
   (p) => p.data.category === area.category,
 );
 const others = MARKET_AREAS.filter((a) => a.slug !== area.slug);
-const extra = AREA_EXTRAS[area.slug]!;
+const sky =
+  (
+    { privati: "mint", aziende: "cyan", "progetti-speciali": "violet" } as const
+  )[area.slug as "privati"] ?? "mint";
 ---
 
-<BaseLayout
+<ProtoLayout
   title={`${area.title} — ${SITE.name}`}
   description={area.description}
+  sky={sky}
+  skyK={0.9}
 >
-  <SiteHeader slot="header" />
+  <PageHero
+    title={area.title}
+    accent={extra.lead}
+    intro={area.intro}
+    back={{ label: "Prodotti", href: withBase("/prodotti/") }}
+  />
 
-  <section
-    class:list={["oz-area-hero px-5 sm:px-8", `oz-area-${extra.scene}`]}
-    aria-labelledby="area-title"
-  >
-    <div class="oz-area-glow" aria-hidden="true"></div>
-    <div class="oz-area-split relative mx-auto max-w-6xl">
-      <div>
-        <a href={withBase("/prodotti/")} class="oz-area-back">
-          <span aria-hidden="true">←</span> Prodotti
-        </a>
-        <p class="oz-area-lead">
-          <Icon name={area.icon} size={18} />
-          {extra.lead}
-        </p>
-        <h1 id="area-title" class="oz-area-title">
-          {area.title}
-        </h1>
-        <p class="oz-area-intro">{area.intro}</p>
-        <div class="oz-area-ctas">
-          <a
-            href={withBase("/contatti/")}
-            class="oz-btn oz-btn-white"
-            data-magnetic
-          >
-            Raccontaci la tua idea <span aria-hidden="true">→</span>
-          </a>
-          <a href="#offerte" class="oz-btn oz-btn-ghost">
-            Cosa facciamo
-          </a>
-        </div>
-      </div>
-      <AreaScene scene={extra.scene} />
-    </div>
-  </section>
-
-  <section
-    id="offerte"
-    class="oz-block px-5 sm:px-8"
-    aria-labelledby="offers-h"
-  >
-    <div class="mx-auto max-w-6xl">
-      <h2 id="offers-h" class="oz-h2">
+  <section class="pt-sec" aria-labelledby="pt-off-t">
+    <div class="pt-wrap">
+      <h2 id="pt-off-t" class="pt-h2" data-rise>
         {area.offersHeading}
       </h2>
-      <ul class="oz-bento" data-glow-group>
-        {area.offers.map((offer, i) => (
-          <li
-            class:list={["oz-bento-card", { "oz-bento-big": i === 0 }]}
-            data-reveal
-            data-glow
-          >
-            <span class="oz-bento-icon">
-              <Icon name={offer.icon} size={i === 0 ? 28 : 20} />
-            </span>
-            <h3>{offer.title}</h3>
-            <p>{offer.description}</p>
-            {i === 0 && (
-              <span class="oz-bento-art" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
-            )}
+      <ul class="pt-offer-list">
+        {area.offers.map((o) => (
+          <li class="pt-offer" data-rise>
+            <h3>{o.title}</h3>
+            <p>{o.description}</p>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="oz-block px-5 sm:px-8" aria-labelledby="ex-h">
-    <div class="mx-auto max-w-6xl">
-      <h2 id="ex-h" class="oz-h2">
+  <section class="pt-sec" aria-labelledby="ex-h">
+    <div class="pt-wrap">
+      <h2 id="ex-h" class="pt-h2" data-rise>
         {extra.examplesHeading}
       </h2>
-      <div class="oz-ex" data-ex>
-        <div
-          class="oz-ex-tabs"
-          role="tablist"
-          aria-label={extra.examplesHeading}
-        >
-          {extra.examples.map((ex, i) => (
-            <button
-              type="button"
-              role="tab"
-              id={`ex-tab-${i}`}
-              aria-controls={`ex-panel-${i}`}
-              aria-selected={i === 0 ? "true" : "false"}
-              tabindex={i === 0 ? 0 : -1}
-              class="oz-ex-tab"
-            >
-              <span class="oz-ex-label">{ex.label}</span>
-              <span class="oz-ex-title">{ex.title}</span>
-              <span class="oz-ex-text">{ex.text}</span>
-            </button>
-          ))}
-        </div>
-        <div class="oz-ex-stage">
-          {extra.examples.map((ex, i) => (
-            <div
-              class="oz-ex-panel"
-              role="tabpanel"
-              id={`ex-panel-${i}`}
-              aria-labelledby={`ex-tab-${i}`}
-              hidden={i !== 0}
-            >
-              <div class="oz-browser">
-                <div class="oz-browser-bar">
-                  <i />
-                  <i />
-                  <i />
-                  <span>{ex.mock.url}</span>
-                </div>
-                <div class="oz-browser-body">
-                  <span class="oz-browser-hero" aria-hidden="true" />
-                  <p class="oz-browser-h">{ex.mock.heading}</p>
-                  <ul>
-                    {ex.mock.rows.map((row) => (
-                      <li>
-                        <i aria-hidden="true" />
-                        {row}
-                      </li>
-                    ))}
-                  </ul>
-                  <span class="oz-browser-cta">{ex.mock.cta}</span>
+      <div class="pt-ex-wrap pt-glass">
+        <div class="oz-ex" data-ex>
+          <div
+            class="oz-ex-tabs"
+            role="tablist"
+            aria-label={extra.examplesHeading}
+          >
+            {extra.examples.map((ex, i) => (
+              <button
+                type="button"
+                role="tab"
+                id={`ex-tab-${i}`}
+                aria-controls={`ex-panel-${i}`}
+                aria-selected={i === 0 ? "true" : "false"}
+                tabindex={i === 0 ? 0 : -1}
+                class="oz-ex-tab"
+              >
+                <span class="oz-ex-label">{ex.label}</span>
+                <span class="oz-ex-title">{ex.title}</span>
+                <span class="oz-ex-text">{ex.text}</span>
+              </button>
+            ))}
+          </div>
+          <div class="oz-ex-stage">
+            {extra.examples.map((ex, i) => (
+              <div
+                class="oz-ex-panel"
+                role="tabpanel"
+                id={`ex-panel-${i}`}
+                aria-labelledby={`ex-tab-${i}`}
+                hidden={i !== 0}
+              >
+                <div class="oz-browser">
+                  <div class="oz-browser-bar">
+                    <i />
+                    <i />
+                    <i />
+                    <span>{ex.mock.url}</span>
+                  </div>
+                  <div class="oz-browser-body">
+                    <span class="oz-browser-hero" aria-hidden="true" />
+                    <p class="oz-browser-h">{ex.mock.heading}</p>
+                    <ul>
+                      {ex.mock.rows.map((row) => (
+                        <li>
+                          <i aria-hidden="true" />
+                          {row}
+                        </li>
+                      ))}
+                    </ul>
+                    <span class="oz-browser-cta">{ex.mock.cta}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="oz-block px-5 sm:px-8" aria-labelledby="faq-h">
-    <div class="oz-faq mx-auto max-w-6xl">
+  <section class="pt-sec" aria-labelledby="faq-h">
+    <div class="pt-wrap pt-faq-wrap">
       <div>
-        <h2 id="faq-h" class="oz-h2">
-          Domande frequenti
+        <h2 id="faq-h" class="pt-h2" data-rise>
+          Domande
+          <br />
+          <em>frequenti.</em>
         </h2>
-        <p class="oz-faq-note">
+        <p class="pt-lead">
           Non trovi la tua? <a href={withBase("/contatti/")}>Scrivici</a>,
           rispondiamo volentieri.
         </p>
@@ -200,52 +158,48 @@ const extra = AREA_EXTRAS[area.slug]!;
     </div>
   </section>
 
-  <section class="oz-block px-5 sm:px-8" aria-labelledby="products-h">
-    <div class="mx-auto max-w-6xl">
-      <h2 id="products-h" class="oz-h2">
-        {PRODUCTS_PAGE.productsHeading}
-      </h2>
-      {products.length > 0 ? (
-        <div class="oz-grid-3 mt-8">
+  <section class="pt-sec" aria-labelledby="pt-ot-t">
+    <div class="pt-wrap">
+      {products.length > 0 && (
+        <div class="pt-posts">
           {products.map((product) => (
             <ProductCard product={product} />
           ))}
         </div>
-      ) : (
-        <div class="oz-soon" data-reveal>
-          <span class="oz-status">In arrivo</span>
-          <h3>{PRODUCTS_PAGE.comingSoon.title}</h3>
+      )}
+      {products.length === 0 && (
+        <div class="pt-soon pt-glass" data-rise>
+          <strong>{PRODUCTS_PAGE.comingSoon.title}</strong>
           <p>{PRODUCTS_PAGE.comingSoon.text}</p>
         </div>
       )}
-      <h2 class="oz-others-h">{PRODUCTS_PAGE.otherAreas}</h2>
-      <div class="oz-others">
+      <h2
+        id="pt-ot-t"
+        class="pt-h2"
+        style="margin-top:clamp(4rem,9vw,7rem)"
+        data-rise
+      >
+        Le altre
+        <br />
+        <em>valli.</em>
+      </h2>
+      <div class="pt-others">
         {others.map((o) => (
-          <a href={withBase(`/prodotti/${o.slug}/`)} class="oz-other" data-glow>
-            <span class="oz-dd-icon">
-              <Icon name={o.icon} size={20} />
-            </span>
-            <span class="oz-other-copy">
-              <span class="oz-other-title">{o.title}</span>
-              <span class="oz-other-text">{o.description}</span>
-            </span>
-            <span class="oz-other-go" aria-hidden="true">
-              →
-            </span>
+          <a class="pt-other pt-glass" href={withBase(`/prodotti/${o.slug}/`)}>
+            <strong>{o.title}</strong>
+            <span>{o.description}</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <Horizon
-    heading="Hai un progetto in mente?"
-    text="Raccontacelo: ti rispondiamo con una prima idea di percorso, tempi e costi."
-    button={{ label: "Contattaci", href: "/contatti/" }}
+  <Alba
+    line1="Hai un progetto in mente?"
+    line2="Partiamo dal tuo orizzonte."
+    text="Raccontaci cosa ti serve: ti rispondiamo con una prima idea di percorso, tempi e costi."
   />
-
-  <SiteFooter slot="footer" />
-</BaseLayout>
+</ProtoLayout>
 
 <script>
   import { initAreaFx } from "@/scripts/area";
