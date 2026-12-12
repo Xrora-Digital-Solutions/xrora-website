@@ -1,0 +1,137 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import type { AreaExtra } from "@/data/pages";
+
+interface Props {
+  scene: AreaExtra["scene"];
+}
+
+const { scene } = Astro.props;
+---
+
+<div class:list={["oz-ascene", `oz-ascene-${scene}`]} aria-hidden="true">
+  {scene === "cards" && (
+    <div class="oz-stack" data-tilt>
+      <div class="oz-stack-card oz-stack-c3">
+        <span class="oz-stack-chip">
+          <Icon name="layers" size={14} /> Piccola app
+        </span>
+        <strong>Partita di giovedì</strong>
+        <span class="oz-stack-line">8 su 10 hanno confermato</span>
+        <span class="oz-stack-dots">
+          <i />
+          <i />
+          <i />
+          <i />
+          <i class="off" />
+        </span>
+      </div>
+      <div class="oz-stack-card oz-stack-c2">
+        <span class="oz-stack-chip">
+          <Icon name="spark" size={14} /> Evento
+        </span>
+        <strong>Giulia &amp; Marco</strong>
+        <span class="oz-stack-line">14 giugno · Taormina</span>
+        <span class="oz-stack-btn">Conferma la presenza</span>
+      </div>
+      <div class="oz-stack-card oz-stack-c1">
+        <span class="oz-stack-chip">
+          <Icon name="star" size={14} /> Portfolio
+        </span>
+        <strong>Ciao, sono Giulia</strong>
+        <span class="oz-stack-line">Fotografa a Catania</span>
+        <span class="oz-stack-grid">
+          <i />
+          <i />
+          <i />
+        </span>
+      </div>
+    </div>
+  )}
+  {scene === "dashboard" && (
+    <div class="oz-dash" data-tilt>
+      <div class="oz-dash-bar">
+        <i />
+        <i />
+        <i />
+        <span>gestionale.latuaazienda.it</span>
+      </div>
+      <div class="oz-dash-body">
+        <div class="oz-dash-side">
+          <span class="on" />
+          <span />
+          <span />
+          <span />
+        </div>
+        <div class="oz-dash-main">
+          <div class="oz-dash-kpis">
+            <div>
+              <small>Ordini oggi</small>
+              <b>24</b>
+            </div>
+            <div>
+              <small>Appuntamenti</small>
+              <b>7</b>
+            </div>
+            <div>
+              <small>Da evadere</small>
+              <b>3</b>
+            </div>
+          </div>
+          <div class="oz-dash-chart">
+            {[38, 52, 44, 70, 58, 82, 66, 90, 74, 96].map((h, i) => (
+              <span style={`--h:${h}%;--d:${i * 70}ms`} />
+            ))}
+          </div>
+          <ul class="oz-dash-list">
+            <li>
+              <i /> Rossi Srl <em>In consegna</em>
+            </li>
+            <li>
+              <i /> Studio Bianchi <em>Pagato</em>
+            </li>
+            <li>
+              <i /> Ferri &amp; figli <em>Nuovo</em>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="oz-toast oz-toast-1">
+        <Icon name="mail" size={15} /> Nuovo ordine da Rossi Srl
+      </div>
+      <div class="oz-toast oz-toast-2">
+        <Icon name="plan" size={15} /> Appuntamento confermato
+      </div>
+    </div>
+  )}
+  {scene === "orbit" && (
+    <div class="oz-orbit">
+      <div class="oz-orbit-ring oz-orbit-r1">
+        <span class="oz-orbit-node" style="--a:0deg">
+          <Icon name="plan" size={18} />
+        </span>
+        <span class="oz-orbit-node" style="--a:180deg">
+          <Icon name="users" size={18} />
+        </span>
+      </div>
+      <div class="oz-orbit-ring oz-orbit-r2">
+        <span class="oz-orbit-node" style="--a:60deg">
+          <Icon name="star" size={18} />
+        </span>
+        <span class="oz-orbit-node" style="--a:200deg">
+          <Icon name="compass" size={18} />
+        </span>
+        <span class="oz-orbit-node" style="--a:300deg">
+          <Icon name="layers" size={18} />
+        </span>
+      </div>
+      <div class="oz-orbit-core">
+        <span class="oz-orbit-glow" />
+        <Icon name="spark" size={34} />
+      </div>
+      <span class="oz-orbit-tag oz-orbit-t1">Prototipi</span>
+      <span class="oz-orbit-tag oz-orbit-t2">Collaborazioni</span>
+      <span class="oz-orbit-tag oz-orbit-t3">Esperienze</span>
+    </div>
+  )}
+</div>
