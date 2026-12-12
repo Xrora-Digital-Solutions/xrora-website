@@ -231,8 +231,10 @@ export function initSky() {
     draw?.(reduce ? 20 : (now - t0) / 1000, dawn, pointer.x, pointer.y);
     for (const { svg, depth } of ridgeEls) {
       const mx = (pointer.x - 0.5) * -40 * depth;
-      const sy = p * 120 * depth - dawn * 40 * depth;
-      svg.style.transform = `translate3d(${mx}px,${sy}px,0)`;
+      // Si scende nella valle: le creste vicine salgono e si allargano.
+      const sy = p * 160 * depth - dawn * 60 * depth;
+      const sc = 1 + p * 0.25 * depth;
+      svg.style.transform = `translate3d(${mx}px,${sy}px,0) scale(${sc.toFixed(3)})`;
     }
     if (!reduce) requestAnimationFrame(frame);
   };
