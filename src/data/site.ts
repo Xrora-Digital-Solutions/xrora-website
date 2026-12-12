@@ -32,6 +32,13 @@ export interface ContactConfig {
    * Leave null until officially confirmed.
    */
   readonly email: string | null;
+  /** Sede fisica, mostrata in Contatti e nel footer. */
+  readonly address?: {
+    readonly street: string;
+    readonly city: string;
+    readonly lat: number;
+    readonly lon: number;
+  };
   /** Verified official social profiles only. */
   readonly socialLinks: readonly {
     readonly label: string;
@@ -130,6 +137,12 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
  */
 export const CONTACT_CONFIG: ContactConfig = {
   email: "info@xrora.com",
+  address: {
+    street: "Via Alexander Fleming",
+    city: "95025 Aci Sant'Antonio (CT)",
+    lat: 37.62154,
+    lon: 15.13324,
+  },
   socialLinks: [
     {
       label: "Instagram · @xroradigital",
