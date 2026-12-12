@@ -4,6 +4,7 @@ import Alba from "@/proto/Alba.astro";
 import ProtoLayout from "@/proto/ProtoLayout.astro";
 import Trail from "@/proto/Trail.astro";
 import Valli from "@/proto/Valli.astro";
+import XroraWord from "@/proto/XroraWord.astro";
 ---
 
 <ProtoLayout
@@ -11,14 +12,8 @@ import Valli from "@/proto/Valli.astro";
   description={SITE.description}
 >
   <section class="pt-intro" aria-labelledby="pt-intro-t">
-    <h1 id="pt-intro-t" class="pt-mega" aria-label="XRORA">
-      <span style="--i:0">X</span>
-      <span style="--i:1">R</span>
-      <span class="pt-mega-o" style="--i:2">
-        <i></i>
-      </span>
-      <span style="--i:3">R</span>
-      <span style="--i:4">A</span>
+    <h1 id="pt-intro-t" class="pt-mega">
+      <XroraWord class="pt-mega-word" />
     </h1>
     <p class="pt-intro-line">
       Un nuovo orizzonte <em>per il tuo software.</em>
@@ -30,8 +25,8 @@ import Valli from "@/proto/Valli.astro";
 
   <section class="pt-manifesto" aria-label="Chi siamo in breve">
     <p class="pt-say" data-rise>
-      Costruiamo siti e applicazioni che restano <em>chiari</em>,<em>veloci</em>{" "}
-      e <em>vostri</em>, anche quando il progetto cresce.
+      Costruiamo siti e applicazioni che restano <em>chiari</em>,{" "}
+      <em>veloci</em> e <em>vostri</em>, anche quando il progetto cresce.
     </p>
     <p class="pt-say-small" data-rise>
       XRORA Digital Solutions · sviluppo web da Aci Sant'Antonio, in Sicilia,
