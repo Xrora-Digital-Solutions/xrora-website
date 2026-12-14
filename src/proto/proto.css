@@ -208,9 +208,23 @@ main::before {
     background 0.4s,
     backdrop-filter 0.4s;
 }
-.is-scrolled .pt-top {
+.pt-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  /* Sfocatura che si dissolve verso il basso: nessun bordo netto sotto la barra. */
   background: linear-gradient(var(--scrim), transparent);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+  transition: opacity 0.4s;
+}
+.is-scrolled .pt-top::before {
+  opacity: 1;
 }
 .pt-brand {
   display: inline-flex;
@@ -456,7 +470,7 @@ main::before {
   width: min(86vw, 1100px);
   color: var(--ink);
   transform: translateY(calc(var(--p) * -60vh)) scale(calc(1 - var(--p) * 0.6));
-  opacity: calc(1 - var(--p) * 3.2);
+  opacity: calc(1 - var(--p) * 7);
 }
 .pt-mega-word {
   display: block;
@@ -1732,7 +1746,7 @@ html:not(.no-veil) .pt-intro-line {
 .pt-lite .pt-valli-track .pt-valle {
   background: var(--panel-solid);
 }
-.pt-lite.is-scrolled .pt-top {
+.pt-lite .pt-top::before {
   background: linear-gradient(var(--scrim-strong), transparent);
 }
 .pt-lite .pt-x3d-layer:nth-of-type(even) {
@@ -2073,7 +2087,7 @@ body:not([data-still]) .pt-sun {
 }
 /* In fondo è sera: piede della pagina con i colori della notte; l'ultima
    sezione e lo sfondo passano dal giorno alla notte insieme al cielo. */
-[data-theme="light"] .pt-foot {
+[data-theme="light"] body:not([data-still]) .pt-foot {
   --ink: #eef3f1;
   --ink-2: #d6dedc;
   --muted: #a9b5b3;
@@ -2110,4 +2124,48 @@ html[data-theme="light"] {
 }
 [data-theme="light"] .pt-alba h2 em {
   color: var(--mint);
+}
+
+/* Tema chiaro in home: la barra in alto segue il cielo, chiara di giorno e
+   scura di sera, con i testi che cambiano colore insieme. */
+html[data-theme="light"] .pt-top {
+  --scrim: color-mix(
+    in srgb,
+    rgb(238 243 246 / 85%),
+    rgb(4 6 11 / 75%) calc(var(--dawn) * 100%)
+  );
+  --scrim-strong: color-mix(
+    in srgb,
+    rgb(238 243 246 / 95%),
+    rgb(4 6 11 / 92%) calc(var(--dawn) * 100%)
+  );
+  --ink: color-mix(in srgb, #0b1220, #eef3f1 calc(var(--dawn) * 100%));
+  --muted: color-mix(in srgb, #4c5a68, #a9b5b3 calc(var(--dawn) * 100%));
+  --on-ink: color-mix(in srgb, #ffffff, #07060f calc(var(--dawn) * 100%));
+  --line: color-mix(
+    in srgb,
+    rgb(11 18 32 / 14%),
+    rgb(238 243 241 / 14%) calc(var(--dawn) * 100%)
+  );
+  --glass: color-mix(
+    in srgb,
+    rgb(255 255 255 / 60%),
+    rgb(255 255 255 / 6%) calc(var(--dawn) * 100%)
+  );
+  color: var(--ink);
+}
+/* Card della home in chiaro quasi piene: il sole al tramonto non si vede attraverso. */
+[data-theme="light"] .pt-home-list li,
+[data-theme="light"] .pt-home-areas a {
+  background: rgb(255 255 255 / 94%);
+}
+[data-theme="light"] .pt-home-locked {
+  background: rgb(255 255 255 / 80%);
+}
+
+/* Parte in evidenza dei titoli: stesso carattere, peso più leggero. */
+.pt-hero-t em,
+.pt-h2 em,
+.pt-alba h2 em {
+  font-weight: 500;
 }
