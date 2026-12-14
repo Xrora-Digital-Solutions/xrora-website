@@ -1780,54 +1780,68 @@ html:not(.no-veil) .pt-intro-line {
   color: var(--ink-2);
   font-size: 1.15rem;
 }
-.pt-home-list {
+.pt-home-list,
+.pt-home-areas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 2rem 2.5rem;
+  gap: 1rem;
   margin-top: 2.5rem;
   padding: 0;
   list-style: none;
 }
+.pt-home-list {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+.pt-home-areas {
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+/* Card: superficie piatta, bordo sottile, niente sfumature. */
+.pt-home-list li,
+.pt-home-areas a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.6rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--panel);
+}
 .pt-home-list h3 {
   font-size: 1.15rem;
 }
-.pt-home-list p {
-  margin-top: 0.4rem;
+.pt-home-list p,
+.pt-home-areas p {
   color: var(--muted);
-}
-.pt-home-areas {
-  margin-top: 2rem;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--line);
 }
 .pt-home-areas a {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.3rem 1.5rem;
-  padding: 1.6rem 0;
-  border-bottom: 1px solid var(--line);
+  min-height: 13rem;
   text-decoration: none;
+  transition:
+    border-color 0.3s,
+    transform 0.3s var(--ease);
 }
 .pt-home-areas h3 {
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
   letter-spacing: -0.03em;
 }
-.pt-home-areas p {
-  grid-column: 1;
-  color: var(--muted);
-}
 .pt-home-go {
-  grid-row: 1 / span 2;
-  grid-column: 2;
-  align-self: center;
+  margin-top: auto;
   color: var(--mint);
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   transition: transform 0.3s var(--ease);
+}
+.pt-home-areas a:hover,
+.pt-home-areas a:focus-visible {
+  border-color: var(--mint);
+  transform: translateY(-3px);
 }
 .pt-home-areas a:hover .pt-home-go,
 .pt-home-areas a:focus-visible .pt-home-go {
   transform: translateX(0.4rem);
+}
+.pt-lite .pt-home-list li,
+.pt-lite .pt-home-areas a {
+  background: var(--panel-solid);
 }
 
 /* ---------- Pulsante tema ---------- */
