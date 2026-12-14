@@ -31,12 +31,15 @@ const smooth = (a: number, b: number, v: number) => {
 };
 
 const FS = `precision mediump float;
+#ifndef OCT
+#define OCT 5
+#endif
 uniform vec2 r;uniform float t;uniform float dawn;uniform vec2 m;uniform float k;
 uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<OCT;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
 vec3 curtain(vec2 uv,float off,float sp,vec3 col,float hgt){
  float x=uv.x*1.3+off+t*sp*.6;
  float wave=(fbm(vec2(x*1.1,t*sp))-.5)*.5+(m.x-.5)*.16*(1.-uv.y);
@@ -71,6 +74,16 @@ export function initSky() {
   const palette = PALETTES[body.dataset.sky ?? "mint"] ?? PALETTES.mint!;
   const intensity = Number(body.dataset.skyK ?? "1");
 
+  // Telefoni e PC poco potenti: meno dettaglio nell'aurora, niente vetro
+  // sfocato. Se poi la pagina scatta comunque, si scala ancora (vedi sotto).
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  const weak =
+    (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
+  const lite = () => root.classList.add("pt-lite");
+  if (weak) lite();
+  let scale = weak ? 0.38 : 0.6;
+  let resize = () => {};
+
   const gl = canvas.getContext("webgl", {
     antialias: false,
     alpha: false,
@@ -94,7 +107,13 @@ export function initSky() {
         "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}",
       ),
     );
-    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.attachShader(
+      prog,
+      sh(
+        gl.FRAGMENT_SHADER,
+        FS.replace("\n", `\n#define OCT ${weak ? 3 : 5}\n`),
+      ),
+    );
     gl.linkProgram(prog);
     if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
       gl.useProgram(prog);
@@ -111,9 +130,10 @@ export function initSky() {
       const [uR, uT, uD, uM, uK] = ["r", "t", "dawn", "m", "k"].map(u);
       ["c1", "c2", "c3"].forEach((n, i) => gl.uniform3fv(u(n), palette[i]!));
       gl.uniform1f(uK, intensity);
-      const resize = () => {
+      resize = () => {
         const s =
-          Math.min(devicePixelRatio || 1, 1.5) * (innerWidth < 760 ? 0.5 : 0.6);
+          Math.min(devicePixelRatio || 1, 1.5) *
+          (innerWidth < 760 ? Math.min(scale, 0.5) : scale);
         canvas.width = Math.round(innerWidth * s);
         canvas.height = Math.round(innerHeight * s);
         gl.viewport(0, 0, canvas.width, canvas.height);
@@ -210,12 +230,16 @@ export function initSky() {
 
   let p = 0;
   let dawn = 0;
+  let lastP = "";
+  let lastD = "";
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     p = max > 0 ? clamp(scrollY / max) : 0;
     dawn = smooth(0.8, 0.99, p);
-    root.style.setProperty("--p", p.toFixed(4));
-    root.style.setProperty("--dawn", dawn.toFixed(4));
+    const ps = p.toFixed(3);
+    const ds = dawn.toFixed(3);
+    if (ps !== lastP) root.style.setProperty("--p", (lastP = ps));
+    if (ds !== lastD) root.style.setProperty("--dawn", (lastD = ds));
     root.classList.toggle("is-scrolled", scrollY > 24);
   };
   addEventListener("scroll", onScroll, { passive: true });
@@ -224,17 +248,49 @@ export function initSky() {
 
   let visible = true;
   const t0 = performance.now();
+  // L'aurora si muove piano: 30 immagini al secondo bastano e dimezzano il lavoro.
+  let every = 1000 / 30;
+  let lastDraw = -1e9;
+  const last = new Map<Element, string>();
+  // Controllo automatico: se i primi secondi scattano, si alleggerisce.
+  let prev = 0;
+  let slow = 0;
+  let count = 0;
+  let step = 0;
   const frame = (now: number) => {
     if (!visible) return;
+    if (prev && step < 2) {
+      count++;
+      if (now - prev > 26) slow++;
+      if (count >= 90) {
+        if (slow > 30) {
+          step++;
+          lite();
+          scale = step === 1 ? 0.32 : 0.25;
+          every = step === 1 ? 1000 / 24 : 1000 / 12;
+          resize();
+        } else step = 2;
+        count = slow = 0;
+      }
+    }
+    prev = now;
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
-    draw?.(reduce ? 20 : (now - t0) / 1000, dawn, pointer.x, pointer.y);
+    if (reduce || now - lastDraw >= every) {
+      lastDraw = now;
+      draw?.(reduce ? 20 : (now - t0) / 1000, dawn, pointer.x, pointer.y);
+    }
     for (const { svg, depth } of ridgeEls) {
       const mx = (pointer.x - 0.5) * -40 * depth;
       // Si scende nella valle: le creste vicine salgono e si allargano.
       const sy = p * 160 * depth - dawn * 60 * depth;
       const sc = 1 + p * 0.25 * depth;
-      svg.style.transform = `translate3d(${mx}px,${sy}px,0) scale(${sc.toFixed(3)})`;
+      const tr = `translate3d(${mx.toFixed(1)}px,${sy.toFixed(1)}px,0) scale(${sc.toFixed(3)})`;
+      // Si riscrive solo se cambia, così il browser non ridisegna per niente.
+      if (last.get(svg) !== tr) {
+        last.set(svg, tr);
+        svg.style.transform = tr;
+      }
     }
     if (!reduce) requestAnimationFrame(frame);
   };

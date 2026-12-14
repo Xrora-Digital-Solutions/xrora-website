@@ -1763,3 +1763,26 @@ html:not(.no-veil) .pt-intro-line {
 .oz-live-card::before {
   display: none;
 }
+
+/* ---------- Versione leggera per dispositivi poco potenti ---------- */
+/* Il vetro sfocato sopra un cielo che si muove va ricalcolato a ogni
+   immagine: sui telefoni economici è la cosa che pesa di più. */
+.pt-lite *,
+.pt-lite *::before,
+.pt-lite *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.pt-lite .pt-glass {
+  background: rgb(6 9 14 / 82%);
+}
+.pt-lite .pt-valle,
+.pt-lite .pt-valli-track .pt-valle {
+  background: rgb(10 14 22 / 88%);
+}
+.pt-lite.is-scrolled .pt-top {
+  background: linear-gradient(rgb(4 6 11 / 92%), rgb(4 6 11 / 0%));
+}
+.pt-lite .pt-x3d-layer:nth-of-type(even) {
+  display: none;
+}
