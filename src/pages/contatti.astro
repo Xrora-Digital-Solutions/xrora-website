@@ -9,8 +9,9 @@ const c = CONTACT_PAGE.channels;
 const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
   s.href.includes("wa.me"),
 );
-const instagram = CONTACT_CONFIG.socialLinks.find((s) =>
-  s.href.includes("instagram"),
+// Tutti i profili social tranne WhatsApp, che ha la sua card.
+const socials = CONTACT_CONFIG.socialLinks.filter(
+  (s) => !s.href.includes("wa.me"),
 );
 const after = (label: string) => label.split("·").pop()?.trim() ?? label;
 const a = CONTACT_CONFIG.address;
@@ -65,18 +66,18 @@ const mapSrc = a
             <em>{c.whatsapp.action} ↗</em>
           </a>
         )}
-        {instagram && (
+        {socials.map((s) => (
           <a
             class="pt-channel pt-glass"
-            href={instagram.href}
+            href={s.href}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>{c.instagram.title}</span>
-            <strong>{after(instagram.label)}</strong>
+            <span>{s.label.split("·")[0]!.trim()}</span>
+            <strong>{after(s.label)}</strong>
             <em>{c.instagram.action} ↗</em>
           </a>
-        )}
+        ))}
       </div>
 
       <div class="pt-contact-grid">
