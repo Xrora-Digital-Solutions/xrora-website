@@ -757,13 +757,7 @@
   height: 150px;
   border: 1px solid var(--xrora-border);
   border-radius: 1rem;
-  background:
-    radial-gradient(
-      70% 90% at 50% 100%,
-      color-mix(in srgb, var(--xrora-accent) 10%, transparent),
-      transparent 70%
-    ),
-    var(--xrora-bg);
+  background: var(--xrora-bg);
   overflow: hidden;
 }
 .oz-demo-grid {
@@ -992,13 +986,7 @@
   overflow: hidden;
   border: 1px solid var(--xrora-border);
   border-radius: 1.5rem;
-  background:
-    radial-gradient(
-      50% 60% at 50% 48%,
-      color-mix(in srgb, var(--xrora-accent) 16%, transparent),
-      transparent 70%
-    ),
-    var(--xrora-surface-solid);
+  background: var(--xrora-surface-solid);
 }
 .oz-map-art {
   position: absolute;
@@ -1133,8 +1121,7 @@
   inset: -3px;
   z-index: -1;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, #5fdcb9, #6cc6d4, #9a86f0, #5fdcb9);
-  animation: oz-spin 6s linear infinite;
+  background: #5fdcb9;
 }
 .oz-bot-fab-ring::after {
   content: "";
@@ -1174,13 +1161,7 @@
   gap: 0.75rem;
   padding: 0.95rem 1rem;
   border-bottom: 1px solid var(--xrora-border);
-  background:
-    radial-gradient(
-      90% 140% at 0% 0%,
-      color-mix(in srgb, var(--xrora-accent) 14%, transparent),
-      transparent 70%
-    ),
-    var(--xrora-surface-solid);
+  background: var(--xrora-surface-solid);
 }
 .oz-bot-avatar {
   display: grid;
