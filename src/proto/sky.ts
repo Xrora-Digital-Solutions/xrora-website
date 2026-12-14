@@ -71,7 +71,7 @@ void main(){
  float sd=length(q-sp);
  light+=vec3(1.,.86,.62)*(smoothstep(.045,.04,sd)*.55+exp(-sd*sd*60.)*.28);
  light=mix(light,light*vec3(1.,.82,.7),ev*.6);
- gl_FragColor=vec4(mix(night,light,day*(1.-ev*.94)),1.);
+ gl_FragColor=vec4(mix(night,light,day*(1.-ev)),1.);
 }`;
 
 export function initSky() {
