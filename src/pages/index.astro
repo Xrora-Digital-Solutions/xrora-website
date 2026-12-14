@@ -1,49 +1,61 @@
 ---
+import { WEB_DEV_CONTENT } from "@/data/homepage";
+import { MARKET_AREAS } from "@/data/pages";
 import { SITE } from "@/data/site";
-import Alba from "@/proto/Alba.astro";
+import { withBase } from "@/lib/url";
 import ProtoLayout from "@/proto/ProtoLayout.astro";
-import Trail from "@/proto/Trail.astro";
-import Valli from "@/proto/Valli.astro";
-import XCore from "@/proto/XCore.astro";
 import XroraWord from "@/proto/XroraWord.astro";
 ---
 
 <ProtoLayout
   title={`${SITE.name} — Un nuovo orizzonte per il tuo software`}
   description={SITE.description}
+  home
 >
   <section class="pt-intro" aria-labelledby="pt-intro-t">
     <h1 id="pt-intro-t" class="pt-mega">
       <XroraWord class="pt-mega-word" />
     </h1>
-    <p class="pt-intro-line">
-      Un nuovo orizzonte <em>per il tuo software.</em>
-    </p>
-    <p class="pt-hint" aria-hidden="true">
-      <span></span>Scorri verso l'alba
-    </p>
+    <p class="pt-intro-line">Un nuovo orizzonte per il tuo software.</p>
   </section>
 
-  <section class="pt-manifesto" aria-label="Chi siamo in breve">
-    <p class="pt-say" data-rise>
-      Costruiamo siti e applicazioni che restano <em>chiari</em>,{" "}
-      <em>veloci</em> e <em>vostri</em>, anche quando il progetto cresce.
-    </p>
-    <p class="pt-say-small" data-rise>
-      XRORA Digital Solutions · sviluppo web da Aci Sant'Antonio, in Sicilia,
-      per chi vuole guardare un po' più lontano.
-    </p>
+  <section class="pt-sec pt-home" aria-labelledby="pt-cosa-t">
+    <div class="pt-wrap">
+      <h2 id="pt-cosa-t" class="pt-h2" data-rise>
+        Cosa facciamo
+      </h2>
+      <p class="pt-home-lead" data-rise>
+        {WEB_DEV_CONTENT.intro}
+      </p>
+      <ul class="pt-home-list">
+        {WEB_DEV_CONTENT.pillars.map((p) => (
+          <li data-rise>
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
 
-  <XCore />
-
-  <Valli title="Tre valli," accent="un solo cielo." />
-
-  <Trail />
-
-  <Alba
-    line1="Il prossimo orizzonte"
-    line2="lo costruiamo insieme."
-    text="Raccontaci la tua idea, anche se è ancora confusa. Ti rispondiamo con una prima proposta di percorso, tempi e costi."
-  />
+  <section class="pt-sec pt-home" aria-labelledby="pt-chi-t">
+    <div class="pt-wrap">
+      <h2 id="pt-chi-t" class="pt-h2" data-rise>
+        A chi ci rivolgiamo
+      </h2>
+      <ul class="pt-home-areas">
+        {MARKET_AREAS.map((a) => (
+          <li data-rise>
+            <a href={withBase(`/prodotti/${a.slug}/`)}>
+              <h3>{a.title}</h3>
+              <p>{a.description}</p>
+              <span class="pt-home-go" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 </ProtoLayout>
