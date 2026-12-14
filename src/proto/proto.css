@@ -467,7 +467,7 @@ main::before {
   text-align: center;
 }
 .pt-mega {
-  width: min(86vw, 1100px);
+  width: min(86vw, 1100px, 150svh);
   color: var(--ink);
   transform: translateY(calc(var(--p) * -60vh)) scale(calc(1 - var(--p) * 0.6));
   opacity: calc(1 - var(--p) * 7);
@@ -2387,4 +2387,31 @@ html[data-theme="light"] .pt-top {
 .pt-lite .pt-work a,
 .pt-lite .pt-case-result {
   background: var(--panel-solid);
+}
+
+/* Telefono in orizzontale: schermo largo ma basso. Il logo si misura anche
+   sull'altezza e lascia spazio alla barra in alto. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .pt-intro {
+    padding-top: 5rem;
+    padding-bottom: 12vh;
+  }
+  .pt-mega {
+    width: min(70vw, 120svh);
+  }
+  /* Pagine interne: titolo misurato sull'altezza, così si vede anche il testo. */
+  .pt-hero {
+    min-height: 100svh;
+    padding: 5.5rem var(--pad) 3rem;
+    align-content: center;
+  }
+  .pt-hero-t {
+    font-size: clamp(2.2rem, 13svh, 4.2rem);
+  }
+  /* Pulsanti WhatsApp e assistente più piccoli. */
+  .oz-wa-fab,
+  .oz-bot-fab {
+    width: 2.9rem;
+    height: 2.9rem;
+  }
 }
