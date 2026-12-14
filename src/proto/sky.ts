@@ -52,19 +52,26 @@ vec3 curtain(vec2 uv,float off,float sp,vec3 col,float hgt){
 }
 void main(){
  vec2 uv=gl_FragCoord.xy/r; vec2 q=vec2(uv.x*r.x/r.y,uv.y);
+ // Tema scuro: notte che diventa alba. Tema chiaro: giorno che diventa sera.
+ float dw=dawn*(1.-day);
+ float ev=dawn*day;
  vec3 sky=mix(mix(vec3(.03,.05,.08),vec3(.03,.02,.07),smoothstep(.2,1.,uv.y)),
-              mix(vec3(.98,.62,.42),vec3(.07,.12,.28),smoothstep(.25,.95,uv.y)),dawn);
+              mix(vec3(.98,.62,.42),vec3(.07,.12,.28),smoothstep(.25,.95,uv.y)),dw);
  vec2 cell=floor(q*420.);
  float st=step(.9965,h(cell))*smoothstep(.35,.9,uv.y)*(.6+.4*sin(t*2.+h(cell)*40.));
- sky+=st*(1.-dawn)*.9;
+ sky+=st*(1.-dw)*.9;
  vec3 a=curtain(q,0.,.05,c1,.52)+curtain(q,3.7,.035,c2,.60)*.7+curtain(q,8.1,.028,c3,.70)*.6;
- a*=k*(1.-dawn*.85)*smoothstep(.32,.5,uv.y)*smoothstep(1.05,.78,uv.y);
+ a*=k*(1.-dw*.85)*smoothstep(.32,.5,uv.y)*smoothstep(1.05,.78,uv.y);
  vec3 col=sky+a*.7;
- col+=vec3(.12,.3,.3)*exp(-pow((uv.y-.34)*7.,2.))*(.35+dawn*.6);
+ col+=vec3(.12,.3,.3)*exp(-pow((uv.y-.34)*7.,2.))*(.35+dw*.6);
  vec3 night=1.-exp(-col*1.35);
- vec3 light=mix(vec3(.95,.97,.98),vec3(.80,.88,.94),smoothstep(.3,1.,uv.y));
- light=light*(1.-dot(a,vec3(.33))*.10)+a*.035;
- gl_FragColor=vec4(mix(night,light,day),1.);
+ vec3 light=mix(vec3(.97,.96,.93),vec3(.74,.85,.94),smoothstep(.3,1.,uv.y));
+ // Il sole: alto all'inizio, scende verso le montagne mentre arriva la sera.
+ vec2 sp=vec2(.78*r.x/r.y,.80-ev*.42);
+ float sd=length(q-sp);
+ light+=vec3(1.,.86,.62)*(smoothstep(.045,.04,sd)*.55+exp(-sd*sd*60.)*.28);
+ light=mix(light,light*vec3(1.,.82,.7),ev*.6);
+ gl_FragColor=vec4(mix(night,light,day*(1.-ev*.94)),1.);
 }`;
 
 export function initSky() {
@@ -234,7 +241,12 @@ export function initSky() {
     p = max > 0 ? clamp(scrollY / max) : 0;
     // L'alba arriva negli ultimi tre quarti di schermo, quando compare il piede
     // della pagina: così non illumina i testi che si stanno ancora leggendo.
-    dawn = max > 0 ? smooth(innerHeight * 0.75, 0, max - scrollY) : 0;
+    // In cima alla pagina l'alba non c'è mai, anche nelle pagine corte.
+    const moved = clamp(scrollY / (innerHeight * 0.5));
+    dawn = max > 0 ? smooth(innerHeight * 0.75, 0, max - scrollY) * moved : 0;
+    // Tema chiaro: il viaggio dal sole all'aurora è solo della home; le altre
+    // pagine restano di giorno.
+    if (still && isDay()) dawn = 0;
     const ps = p.toFixed(3);
     const ds = dawn.toFixed(3);
     if (ps !== lastP) root.style.setProperty("--p", (lastP = ps));
@@ -243,6 +255,7 @@ export function initSky() {
   };
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
+  addEventListener("xr-theme", onScroll);
   onScroll();
 
   let visible = true;

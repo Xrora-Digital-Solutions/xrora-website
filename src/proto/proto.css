@@ -1931,6 +1931,183 @@ body:not([data-still]) .pt-sun {
     margin-left: 0.4rem;
   }
 }
+
+/* ---------- Assistente: aspetto rinnovato ---------- */
+.oz-bot,
+.oz-bot input,
+.oz-bot button {
+  font-family: var(--font-sans);
+}
+.oz-bot-panel {
+  width: min(400px, calc(100vw - 2rem));
+  border: 1px solid var(--line);
+  border-radius: 1.6rem;
+  background: var(--bot-bg, rgb(10 13 20 / 95%));
+  box-shadow: 0 40px 90px -40px rgb(0 0 0 / 60%);
+  backdrop-filter: blur(18px);
+}
+.oz-bot-head {
+  padding: 1.1rem 1.2rem 0.8rem;
+  border-bottom: 0;
+  background: transparent;
+}
+.oz-bot-avatar {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: 0.85rem;
+  background: var(--glass-2);
+}
+.oz-bot-who strong {
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+}
+.oz-bot-x {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  transition: background 0.2s;
+}
+.oz-bot-x:hover {
+  background: var(--glass-2);
+  color: var(--ink);
+}
+.oz-bot-log {
+  gap: 0.7rem;
+  padding: 0.6rem 1.2rem 1rem;
+}
+.oz-bot-msg p {
+  padding: 0.75rem 1rem;
+  border-radius: 1.2rem;
+  font-size: 0.93rem;
+}
+.oz-bot-bot p {
+  border: 0;
+  border-bottom-left-radius: 0.4rem;
+  background: var(--glass-2);
+  color: var(--ink);
+}
+.oz-bot-me p {
+  border-bottom-right-radius: 0.4rem;
+  font-weight: 500;
+}
+.oz-bot-links a,
+.oz-bot-chip {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.83rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.oz-bot-links a:hover,
+.oz-bot-chip:hover {
+  border-color: var(--mint);
+  background: var(--glass-2);
+  color: var(--ink);
+}
+.oz-bot-chips {
+  padding: 0 1.2rem 0.9rem;
+}
+.oz-bot-form {
+  gap: 0.5rem;
+  padding: 0.8rem 1rem 1rem;
+  border-top: 0;
+}
+.oz-bot-form input {
+  padding: 0.8rem 1.1rem;
+  border: 1px solid transparent;
+  background: var(--glass-2);
+  font-size: 0.93rem;
+}
+.oz-bot-form input:focus-visible {
+  border-color: var(--mint);
+  outline: none;
+}
+.oz-bot-form button {
+  width: 2.9rem;
+  height: 2.9rem;
+  flex: none;
+}
+.pt-lite .oz-bot-panel {
+  backdrop-filter: none;
+}
+[data-theme="light"] .oz-bot-panel {
+  --bot-bg: #ffffff;
+  box-shadow: 0 30px 70px -30px rgb(30 50 70 / 35%);
+}
+
+/* Card bloccata: Software non è ancora disponibile. */
+.pt-home-locked {
+  position: relative;
+  border-style: dashed !important;
+}
+.pt-home-lock {
+  color: var(--mint);
+}
+
+/* Tema chiaro: si parte dal giorno col sole e si finisce di sera, con l'aurora.
+   Montagne e fondo pagina si scuriscono insieme al cielo. */
+[data-theme="light"] .pt-ridge-1 path {
+  fill: color-mix(in srgb, var(--r1), #0c1d26 calc(var(--dawn) * 90%));
+}
+[data-theme="light"] .pt-ridge-2 path {
+  fill: color-mix(in srgb, var(--r2), #0a1820 calc(var(--dawn) * 90%));
+}
+[data-theme="light"] .pt-ridge-3 path {
+  fill: color-mix(in srgb, var(--r3), #07121a calc(var(--dawn) * 90%));
+}
+[data-theme="light"] .pt-ridge-4 path {
+  fill: color-mix(in srgb, var(--r4), #050c12 calc(var(--dawn) * 90%));
+}
+[data-theme="light"] .pt-ridge-5 path {
+  fill: color-mix(in srgb, var(--r5), #03070b calc(var(--dawn) * 90%));
+}
+[data-theme="light"] .pt-sun {
+  display: none;
+}
+/* In fondo è sera: piede della pagina con i colori della notte; l'ultima
+   sezione e lo sfondo passano dal giorno alla notte insieme al cielo. */
+[data-theme="light"] .pt-foot {
+  --ink: #eef3f1;
+  --ink-2: #d6dedc;
+  --muted: #a9b5b3;
+  --mint: #5fdcb9;
+  --line: rgb(238 243 241 / 14%);
+  --foot-bg: rgb(4 6 11 / 92%);
+  color: var(--ink);
+}
+html[data-theme="light"] {
+  background: color-mix(in srgb, #eef3f6, #05080d calc(var(--dawn) * 100%));
+}
+[data-theme="light"] .pt-alba {
+  --ink: color-mix(in srgb, #0b1220, #eef3f1 calc(var(--dawn) * 100%));
+  --ink-2: color-mix(in srgb, #263241, #d6dedc calc(var(--dawn) * 100%));
+  --muted: color-mix(in srgb, #4c5a68, #a9b5b3 calc(var(--dawn) * 100%));
+  --mint: color-mix(in srgb, #0f7560, #5fdcb9 calc(var(--dawn) * 100%));
+  --on-ink: color-mix(in srgb, #ffffff, #07060f calc(var(--dawn) * 100%));
+  --ghost-line: color-mix(
+    in srgb,
+    rgb(11 18 32 / 30%),
+    rgb(238 243 241 / 45%) calc(var(--dawn) * 100%)
+  );
+  --ghost-bg: transparent;
+  color: var(--ink);
+}
+/* I titoli fuori dalle card schiariscono quando il cielo diventa sera. */
+[data-theme="light"] main .pt-h2,
+[data-theme="light"] main .pt-h2 em,
+[data-theme="light"] .pt-home-lead {
+  color: color-mix(in srgb, var(--ink), #eef3f1 calc(var(--dawn) * 100%));
+}
+[data-theme="light"] main .pt-h2 em {
+  color: color-mix(in srgb, var(--mint), #5fdcb9 calc(var(--dawn) * 100%));
+}
 [data-theme="light"] .pt-alba h2 em {
   color: var(--mint);
 }
