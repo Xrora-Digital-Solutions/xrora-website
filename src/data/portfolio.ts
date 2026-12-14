@@ -106,11 +106,12 @@ export const PORTFOLIO: readonly PortfolioProject[] = [
 ];
 
 /**
- * Gli esempi si vedono solo nell'anteprima (xrora-prove), mai sul sito
- * ufficiale. Se non c'è nessun lavoro vero, il Portfolio sul sito ufficiale
- * resta nascosto (niente voce nel menu, niente pagine).
+ * Con SHOW_EXAMPLES = false gli esempi spariscono: se non resta nessun
+ * lavoro vero, il Portfolio si nasconde (niente voce nel menu, niente pagine).
  */
-export const SHOW_EXAMPLES = import.meta.env.BASE_URL.includes("xrora-prove");
+// Decisione del 14/12/2026: gli esempi si vedono anche sul sito ufficiale,
+// segnati come "Esempio", finché non arrivano i lavori veri.
+export const SHOW_EXAMPLES = true;
 export const VISIBLE_PORTFOLIO: readonly PortfolioProject[] = PORTFOLIO.filter(
   (p) => SHOW_EXAMPLES || !p.example,
 );
