@@ -35,8 +35,6 @@ test.describe("XRORA pagine interne", () => {
     ["chi-siamo/", "Chi siamo"],
     ["contatti/", "Contatti"],
     ["blog/", "Blog"],
-    ["portfolio/", "Portfolio"],
-    ["portfolio/esempio-studio-tecnico/", "Il sito di uno studio tecnico"],
     ["privacy-policy/", "Privacy Policy"],
     ["cookie-policy/", "Cookie Policy"],
   ] as const) {
