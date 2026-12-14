@@ -1,4 +1,5 @@
 ---
+import { VISIBLE_PORTFOLIO } from "@/data/portfolio";
 /**
  * Layout del prototipo 2: cielo con aurora, montagne e alba su ogni pagina.
  */
@@ -35,7 +36,9 @@ const ogImage = new URL(
   Astro.site,
 ).href;
 const nav = [
-  { label: "Portfolio", href: "/portfolio/" },
+  ...(VISIBLE_PORTFOLIO.length > 0
+    ? [{ label: "Portfolio", href: "/portfolio/" }]
+    : []),
   { label: "Chi siamo", href: "/chi-siamo/" },
   { label: "Blog", href: "/blog/" },
   { label: "Contatti", href: "/contatti/" },
