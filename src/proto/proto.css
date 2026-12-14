@@ -17,7 +17,19 @@
   --brand-a: #322653;
   --brand-b: #3a8f7d;
   --night: #07060f;
+  --ink-2: #d6dedc;
+  --on-ink: #07060f;
   --glass: rgb(255 255 255 / 4%);
+  --glass-2: rgb(255 255 255 / 6%);
+  --hi: rgb(255 255 255 / 10%);
+  --panel: rgb(6 9 14 / 60%);
+  --panel-solid: rgb(8 11 18 / 86%);
+  --scrim: rgb(4 6 11 / 70%);
+  --scrim-strong: rgb(4 6 11 / 92%);
+  --menu-bg: rgb(4 6 11 / 94%);
+  --ghost-bg: rgb(4 6 11 / 35%);
+  --ghost-line: rgb(238 243 241 / 45%);
+  --foot-bg: rgb(4 6 11 / 92%);
   --line: rgb(238 243 241 / 14%);
   --p: 0;
   --dawn: 0;
@@ -64,10 +76,7 @@ p {
   text-wrap: pretty;
 }
 em {
-  font-family: "Fraunces", Georgia, serif;
-  font-style: italic;
-  font-weight: 380;
-  letter-spacing: -0.01em;
+  font-style: normal;
 }
 a {
   color: inherit;
@@ -111,7 +120,7 @@ ol {
   padding: 0.6rem 1rem;
   border-radius: 999px;
   background: var(--ink);
-  color: var(--night);
+  color: var(--on-ink);
 }
 .pt-skip:focus {
   top: 1rem;
@@ -148,22 +157,6 @@ section[id] {
   width: 112%;
   height: 100%;
   will-change: transform;
-}
-.pt-horizon {
-  position: fixed;
-  left: 0;
-  right: 0;
-  top: 66vh;
-  z-index: -2;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgb(238 243 241 / calc(0.18 + var(--dawn) * 0.3)) 18%,
-    rgb(238 243 241 / calc(0.18 + var(--dawn) * 0.3)) 82%,
-    transparent
-  );
 }
 .pt-sun {
   position: fixed;
@@ -216,7 +209,7 @@ main::before {
     backdrop-filter 0.4s;
 }
 .is-scrolled .pt-top {
-  background: linear-gradient(rgb(4 6 11 / 70%), rgb(4 6 11 / 0%));
+  background: linear-gradient(var(--scrim), transparent);
   backdrop-filter: blur(6px);
 }
 .pt-brand {
@@ -301,7 +294,7 @@ main::before {
 }
 .pt-dd-panel a:hover,
 .pt-dd-panel a:focus-visible {
-  background: rgb(255 255 255 / 6%);
+  background: var(--glass-2);
 }
 .pt-dd-panel span {
   color: var(--muted);
@@ -344,7 +337,7 @@ main::before {
   align-content: center;
   gap: 0.4rem;
   padding: 5rem var(--pad) 3rem;
-  background: rgb(4 6 11 / 94%);
+  background: var(--menu-bg);
   backdrop-filter: blur(16px);
 }
 .pt-menu[hidden] {
@@ -374,7 +367,7 @@ main::before {
   padding: 0 1.6rem;
   border-radius: 999px;
   background: var(--ink);
-  color: var(--night);
+  color: var(--on-ink);
   font: 700 1rem/1 var(--font-heading);
   text-decoration: none;
   white-space: nowrap;
@@ -390,9 +383,9 @@ main::before {
   font-size: 0.9rem;
 }
 .pt-btn-ghost {
-  background: rgb(4 6 11 / 35%);
+  background: var(--ghost-bg);
   color: var(--ink);
-  border: 1px solid rgb(238 243 241 / 45%);
+  border: 1px solid var(--ghost-line);
   box-shadow: none;
   backdrop-filter: blur(8px);
 }
@@ -438,12 +431,11 @@ main::before {
 }
 .pt-h2 em {
   color: var(--mint);
-  font-weight: 340;
 }
 .pt-lead {
   max-width: 40rem;
   margin-top: 1.2rem;
-  color: #d4dcda;
+  color: var(--ink-2);
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
 }
 .pt-wrap {
@@ -462,7 +454,7 @@ main::before {
 }
 .pt-mega {
   width: min(86vw, 1100px);
-  color: #fff;
+  color: var(--ink);
   transform: translateY(calc(var(--p) * -60vh)) scale(calc(1 - var(--p) * 0.6));
   opacity: calc(1 - var(--p) * 3.2);
 }
@@ -568,44 +560,6 @@ main::before {
 .pt-intro-line em {
   color: var(--mint);
 }
-.pt-hint {
-  position: absolute;
-  bottom: 7vh;
-  left: 50%;
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--muted);
-  font: 600 0.78rem/1 var(--font-heading);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  animation: pt-fade 1s 1.8s both;
-  opacity: calc(1 - var(--p) * 8);
-}
-.pt-hint span {
-  width: 1px;
-  height: 2.6rem;
-  background: linear-gradient(var(--mint), transparent);
-  animation: pt-drop 2s ease-in-out infinite;
-}
-@keyframes pt-drop {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-  50% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  51% {
-    transform-origin: bottom;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
-  }
-}
 
 /* ---------- Home: manifesto ---------- */
 .pt-manifesto {
@@ -650,9 +604,9 @@ main::before {
   overflow: hidden;
   isolation: isolate;
   border-radius: 2rem;
-  background: rgb(255 255 255 / 4%);
+  background: var(--glass);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 10%),
+    inset 0 1px 0 var(--hi),
     0 40px 80px -40px rgb(0 0 0 / 80%);
   backdrop-filter: blur(6px);
 }
@@ -702,9 +656,9 @@ main::before {
 .pt-valli-track .pt-valle,
 .pt-valle {
   border-radius: 2rem;
-  background: rgb(255 255 255 / 4%);
+  background: var(--glass);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 10%),
+    inset 0 1px 0 var(--hi),
     0 40px 80px -40px rgb(0 0 0 / 80%);
   backdrop-filter: blur(6px);
 }
@@ -718,7 +672,7 @@ main::before {
   transition: transform 0.2s linear;
 }
 .pt-valle-peak path {
-  fill: rgb(255 255 255 / 4%);
+  fill: var(--glass);
   stroke: rgb(95 220 185 / 55%);
   stroke-width: 1.5;
 }
@@ -727,7 +681,7 @@ main::before {
   letter-spacing: -0.055em;
 }
 .pt-valle p {
-  color: #d6dedc;
+  color: var(--ink-2);
 }
 .pt-valle ul {
   display: flex;
@@ -890,13 +844,12 @@ main::before {
   text-shadow: 0 10px 40px rgb(0 0 0 / 35%);
 }
 .pt-alba h2 em {
-  font-weight: 360;
   color: #fff7e8;
 }
 .pt-alba p {
   max-width: 36rem;
   margin-top: 1.4rem;
-  color: #e3ece9;
+  color: var(--ink-2);
 }
 .pt-cta {
   display: flex;
@@ -933,7 +886,6 @@ main::before {
   letter-spacing: -0.06em;
 }
 .pt-hero-t em {
-  font-weight: 330;
   letter-spacing: -0.04em;
   color: var(--mint);
 }
@@ -947,7 +899,7 @@ main::before {
 .pt-hero-intro {
   max-width: 38rem;
   margin-top: 1.6rem;
-  color: #d9e1df;
+  color: var(--ink-2);
   font-size: clamp(1.05rem, 1.5vw, 1.3rem);
   animation: pt-fade 1s 0.5s both;
 }
@@ -972,9 +924,9 @@ main::before {
 /* ---------- Pannelli di vetro ---------- */
 .pt-glass {
   border-radius: 1.6rem;
-  background: rgb(6 9 14 / 60%);
+  background: var(--panel);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 10%),
+    inset 0 1px 0 var(--hi),
     0 40px 80px -40px rgb(0 0 0 / 80%);
   backdrop-filter: blur(12px);
 }
@@ -1002,7 +954,7 @@ main::before {
   letter-spacing: -0.04em;
 }
 .pt-offer p {
-  color: #d1d9d7;
+  color: var(--ink-2);
   font-size: 1.08rem;
 }
 .pt-ex-wrap {
@@ -1101,7 +1053,7 @@ main::before {
 }
 .pt-mv p {
   margin-top: 1rem;
-  color: #dbe3e1;
+  color: var(--ink-2);
   font-size: 1.12rem;
 }
 
@@ -1113,7 +1065,7 @@ main::before {
 }
 .pt-live .oz-live-card {
   border-radius: 1.6rem;
-  background: rgb(6 9 14 / 55%);
+  background: var(--panel);
   backdrop-filter: blur(12px);
 }
 .pt-join {
@@ -1209,7 +1161,7 @@ main::before {
 }
 .pt-filter[aria-pressed="true"] {
   background: var(--ink);
-  color: var(--night);
+  color: var(--on-ink);
   border-color: var(--ink);
 }
 .pt-feature {
@@ -1233,7 +1185,7 @@ main::before {
   letter-spacing: -0.04em;
 }
 .pt-feature-copy p {
-  color: #d1d9d7;
+  color: var(--ink-2);
 }
 .pt-meta {
   color: var(--mint);
@@ -1253,7 +1205,7 @@ main::before {
 }
 .pt-post-art {
   aspect-ratio: 16 / 10;
-  background: rgb(255 255 255 / 4%);
+  background: var(--glass);
   position: relative;
 }
 .pt-post-art::after {
@@ -1261,7 +1213,7 @@ main::before {
   position: absolute;
   inset: auto 0 0;
   height: 40%;
-  background: #04070b;
+  background: var(--r3);
   clip-path: polygon(
     0 60%,
     14% 30%,
@@ -1306,7 +1258,7 @@ main::before {
 }
 .pt-prose :where(p, ul, ol, table) {
   margin-top: 0.9rem;
-  color: #d4dcda;
+  color: var(--ink-2);
 }
 .pt-prose ul {
   list-style: disc;
@@ -1333,7 +1285,7 @@ main::before {
 .pt-foot {
   position: relative;
   padding: 3rem var(--pad) 2rem;
-  background: linear-gradient(transparent, rgb(4 6 11 / 92%) 30%);
+  background: linear-gradient(transparent, var(--foot-bg) 30%);
 }
 .pt-foot-grid {
   display: grid;
@@ -1378,11 +1330,11 @@ main::before {
 /* ---------- Assistente: adattamenti ---------- */
 .oz-bot-panel,
 .oz-bot-fab {
-  background: rgb(7 11 17 / 92%);
+  background: var(--panel-solid);
   backdrop-filter: blur(14px);
 }
 .oz-bot-fab-ring::after {
-  background: #070b11;
+  background: var(--xrora-surface-solid);
 }
 
 /* ---------- Tablet e telefono ---------- */
@@ -1496,7 +1448,7 @@ main::before {
   padding: 0 1.6rem;
   border-radius: 999px;
   background: var(--ink);
-  color: var(--night);
+  color: var(--on-ink);
   font: 700 1rem/1 var(--font-heading);
   cursor: pointer;
   box-shadow: 0 10px 40px -12px rgb(95 220 185 / 45%);
@@ -1774,15 +1726,197 @@ html:not(.no-veil) .pt-intro-line {
   backdrop-filter: none !important;
 }
 .pt-lite .pt-glass {
-  background: rgb(6 9 14 / 82%);
+  background: var(--panel-solid);
 }
 .pt-lite .pt-valle,
 .pt-lite .pt-valli-track .pt-valle {
-  background: rgb(10 14 22 / 88%);
+  background: var(--panel-solid);
 }
 .pt-lite.is-scrolled .pt-top {
-  background: linear-gradient(rgb(4 6 11 / 92%), rgb(4 6 11 / 0%));
+  background: linear-gradient(var(--scrim-strong), transparent);
 }
 .pt-lite .pt-x3d-layer:nth-of-type(even) {
   display: none;
+}
+
+/* ---------- Montagne: colori per piano, chiari o scuri col tema ---------- */
+:root {
+  --r1: #0c1d26;
+  --r2: #0a1820;
+  --r3: #07121a;
+  --r4: #050c12;
+  --r5: #03070b;
+  --r1s: rgb(95 220 185 / 32%);
+  --r2s: rgb(108 198 212 / 22%);
+  --r3s: rgb(154 134 240 / 18%);
+  --r4s: rgb(238 243 241 / 10%);
+  --r5s: rgb(238 243 241 / 6%);
+}
+.pt-ridge-1 path {
+  fill: var(--r1);
+  stroke: var(--r1s);
+}
+.pt-ridge-2 path {
+  fill: var(--r2);
+  stroke: var(--r2s);
+}
+.pt-ridge-3 path {
+  fill: var(--r3);
+  stroke: var(--r3s);
+}
+.pt-ridge-4 path {
+  fill: var(--r4);
+  stroke: var(--r4s);
+}
+.pt-ridge-5 path {
+  fill: var(--r5);
+  stroke: var(--r5s);
+}
+
+/* ---------- Home essenziale: cosa facciamo, a chi ci rivolgiamo ---------- */
+.pt-home-lead {
+  max-width: 40rem;
+  margin-top: 1.2rem;
+  color: var(--ink-2);
+  font-size: 1.15rem;
+}
+.pt-home-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2rem 2.5rem;
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+.pt-home-list h3 {
+  font-size: 1.15rem;
+}
+.pt-home-list p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+.pt-home-areas {
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.pt-home-areas a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 1.5rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.pt-home-areas h3 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  letter-spacing: -0.03em;
+}
+.pt-home-areas p {
+  grid-column: 1;
+  color: var(--muted);
+}
+.pt-home-go {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+  color: var(--mint);
+  font-size: 1.5rem;
+  transition: transform 0.3s var(--ease);
+}
+.pt-home-areas a:hover .pt-home-go,
+.pt-home-areas a:focus-visible .pt-home-go {
+  transform: translateX(0.4rem);
+}
+
+/* ---------- Pulsante tema ---------- */
+.pt-theme {
+  display: inline-grid;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--glass);
+  color: var(--ink);
+  cursor: pointer;
+}
+.pt-theme:hover {
+  border-color: var(--mint);
+}
+.pt-theme-moon,
+[data-theme="light"] .pt-theme-sun {
+  display: none;
+}
+[data-theme="light"] .pt-theme-moon {
+  display: block;
+}
+
+/* ---------- Tema chiaro ---------- */
+html[data-theme="light"] {
+  color-scheme: light;
+  --ink: #0b1220;
+  --ink-2: #263241;
+  --muted: #4c5a68;
+  --mint: #0f7560;
+  --cyan: #1a6a7b;
+  --violet: #5641c4;
+  --night: #eef3f6;
+  --on-ink: #ffffff;
+  --glass: rgb(255 255 255 / 60%);
+  --glass-2: rgb(11 18 32 / 6%);
+  --hi: rgb(255 255 255 / 80%);
+  --panel: rgb(255 255 255 / 74%);
+  --panel-solid: rgb(255 255 255 / 92%);
+  --scrim: rgb(238 243 246 / 85%);
+  --scrim-strong: rgb(238 243 246 / 95%);
+  --menu-bg: rgb(238 243 246 / 97%);
+  --ghost-bg: rgb(255 255 255 / 55%);
+  --ghost-line: rgb(11 18 32 / 30%);
+  --foot-bg: rgb(238 243 246 / 94%);
+  --line: rgb(11 18 32 / 14%);
+  --xrora-bg: #f4f7f9;
+  --xrora-bg-elevated: #ffffff;
+  --xrora-surface: #ffffff;
+  --xrora-surface-solid: #ffffff;
+  --xrora-border: #d3dbe2;
+  --xrora-border-strong: #97a6b2;
+  --xrora-accent: #0f7560;
+  --xrora-accent-contrast: #ffffff;
+  --r1: #aebfcd;
+  --r2: #bfcdd9;
+  --r3: #cdd9e2;
+  --r4: #dbe4ea;
+  --r5: #e8eef2;
+  --r1s: rgb(15 117 96 / 30%);
+  --r2s: rgb(26 106 123 / 22%);
+  --r3s: rgb(86 65 196 / 16%);
+  --r4s: rgb(11 18 32 / 10%);
+  --r5s: rgb(11 18 32 / 7%);
+}
+[data-theme="light"] .pt-glass,
+[data-theme="light"] .pt-valle {
+  box-shadow:
+    inset 0 1px 0 var(--hi),
+    0 24px 50px -30px rgb(30 50 70 / 25%);
+}
+
+/* In home niente X che sorge: la home resta essenziale. */
+body:not([data-still]) .pt-sun {
+  display: none;
+}
+
+/* Sul telefono il tema sta accanto al menu, non accanto al logo. */
+@media (max-width: 899px) {
+  .pt-theme {
+    margin-left: auto;
+  }
+  .pt-theme + .pt-burger {
+    margin-left: 0.4rem;
+  }
+}
+[data-theme="light"] .pt-alba h2 em {
+  color: var(--mint);
 }

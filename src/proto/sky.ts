@@ -34,7 +34,7 @@ const FS = `precision mediump float;
 #ifndef OCT
 #define OCT 5
 #endif
-uniform vec2 r;uniform float t;uniform float dawn;uniform vec2 m;uniform float k;
+uniform vec2 r;uniform float t;uniform float dawn;uniform vec2 m;uniform float k;uniform float day;
 uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -61,7 +61,10 @@ void main(){
  a*=k*(1.-dawn*.85)*smoothstep(.32,.5,uv.y)*smoothstep(1.05,.78,uv.y);
  vec3 col=sky+a*.7;
  col+=vec3(.12,.3,.3)*exp(-pow((uv.y-.34)*7.,2.))*(.35+dawn*.6);
- gl_FragColor=vec4(1.-exp(-col*1.35),1.);
+ vec3 night=1.-exp(-col*1.35);
+ vec3 light=mix(vec3(.95,.97,.98),vec3(.80,.88,.94),smoothstep(.3,1.,uv.y));
+ light=light*(1.-dot(a,vec3(.33))*.10)+a*.035;
+ gl_FragColor=vec4(mix(night,light,day),1.);
 }`;
 
 export function initSky() {
@@ -72,7 +75,11 @@ export function initSky() {
   if (!canvas || !ridges) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const palette = PALETTES[body.dataset.sky ?? "mint"] ?? PALETTES.mint!;
-  const intensity = Number(body.dataset.skyK ?? "1");
+  // Fuori dalla home il cielo è fermo e più tenue: richiama la home senza
+  // ripeterla, e non lavora mentre si legge.
+  const still = body.hasAttribute("data-still");
+  const intensity = Number(body.dataset.skyK ?? "1") * (still ? 0.55 : 1);
+  const isDay = () => (root.dataset.theme === "light" ? 1 : 0);
 
   // Telefoni e PC poco potenti: meno dettaglio nell'aurora, niente vetro
   // sfocato. Se poi la pagina scatta comunque, si scala ancora (vedi sotto).
@@ -127,7 +134,14 @@ export function initSky() {
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const u = (n: string) => gl.getUniformLocation(prog, n);
-      const [uR, uT, uD, uM, uK] = ["r", "t", "dawn", "m", "k"].map(u);
+      const [uR, uT, uD, uM, uK, uDay] = [
+        "r",
+        "t",
+        "dawn",
+        "m",
+        "k",
+        "day",
+      ].map(u);
       ["c1", "c2", "c3"].forEach((n, i) => gl.uniform3fv(u(n), palette[i]!));
       gl.uniform1f(uK, intensity);
       resize = () => {
@@ -145,6 +159,7 @@ export function initSky() {
         gl.uniform1f(uT, t);
         gl.uniform1f(uD, dawn);
         gl.uniform2f(uM, mx, my);
+        gl.uniform1f(uDay, isDay());
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
     }
@@ -152,59 +167,41 @@ export function initSky() {
   if (!draw) canvas.classList.add("pt-sky-fallback");
 
   // Montagne generate con un seme fisso: sempre uguali su ogni pagina.
+  // Spostamento del punto medio: creste frastagliate come montagne vere,
+  // più nitide sui piani vicini. I colori vengono dal CSS (tema chiaro/scuro).
   const layers = [
-    {
-      amp: 0.5,
-      base: 0.42,
-      fill: "#0a1a22",
-      stroke: "rgba(100,255,191,.35)",
-      depth: 0.15,
-      seed: 3,
-    },
-    {
-      amp: 0.45,
-      base: 0.55,
-      fill: "#07121a",
-      stroke: "rgba(77,225,255,.25)",
-      depth: 0.3,
-      seed: 7,
-    },
-    {
-      amp: 0.4,
-      base: 0.68,
-      fill: "#050c12",
-      stroke: "rgba(169,139,255,.22)",
-      depth: 0.55,
-      seed: 11,
-    },
-    {
-      amp: 0.3,
-      base: 0.82,
-      fill: "#03070b",
-      stroke: "rgba(238,243,241,.12)",
-      depth: 0.9,
-      seed: 19,
-    },
+    { amp: 0.62, base: 0.5, rough: 0.6, depth: 0.12, seed: 3 },
+    { amp: 0.55, base: 0.59, rough: 0.6, depth: 0.25, seed: 7 },
+    { amp: 0.46, base: 0.68, rough: 0.58, depth: 0.42, seed: 11 },
+    { amp: 0.34, base: 0.77, rough: 0.56, depth: 0.62, seed: 19 },
+    { amp: 0.22, base: 0.86, rough: 0.54, depth: 0.9, seed: 23 },
   ];
   const rand = (seed: number) => () =>
     (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const ridgeEls = layers.map((L) => {
+  const ridgeEls = layers.map((L, li) => {
     const r = rand(L.seed * 977);
-    let y = L.base * 100;
-    let d = `M0 100 L0 ${y.toFixed(1)}`;
-    for (let x = 0; x <= 100; x += 2.5 + r() * 4) {
-      y = clamp(
-        y + (r() - 0.5) * 34 * L.amp,
-        (L.base - L.amp * 0.6) * 100,
-        (L.base + 0.1) * 100,
-      );
-      d += ` L${x.toFixed(1)} ${y.toFixed(1)}`;
+    const N = 256;
+    const h = new Array<number>(N + 1);
+    h[0] = L.base - r() * L.amp * 0.5;
+    h[N] = L.base - r() * L.amp * 0.5;
+    for (let size = N, a = L.amp; size > 1; size /= 2, a *= L.rough) {
+      for (let i = size / 2; i < N; i += size) {
+        h[i] = (h[i - size / 2]! + h[i + size / 2]!) / 2 + (r() - 0.5) * a;
+      }
     }
-    d += ` L100 ${y.toFixed(1)} L100 100 Z`;
+    let d = "M0 100";
+    for (let i = 0; i <= N; i++) {
+      const up = L.base - h[i]!;
+      const peak = up > 0 ? L.base - up * (1 + up * 2.2) : h[i]!;
+      const y = clamp(peak, L.base - L.amp * 0.9, L.base + 0.08) * 100;
+      d += ` L${((i / N) * 100).toFixed(2)} ${y.toFixed(2)}`;
+    }
+    d += " L100 100 Z";
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 100 100");
     svg.setAttribute("preserveAspectRatio", "none");
-    svg.innerHTML = `<path d="${d}" fill="${L.fill}" stroke="${L.stroke}" stroke-width=".25" vector-effect="non-scaling-stroke"/>`;
+    svg.classList.add(`pt-ridge-${li + 1}`);
+    svg.innerHTML = `<path d="${d}" stroke-width=".3" vector-effect="non-scaling-stroke"/>`;
     ridges.append(svg);
     return { svg, depth: L.depth };
   });
@@ -235,7 +232,9 @@ export function initSky() {
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     p = max > 0 ? clamp(scrollY / max) : 0;
-    dawn = smooth(0.8, 0.99, p);
+    // L'alba arriva negli ultimi tre quarti di schermo, quando compare il piede
+    // della pagina: così non illumina i testi che si stanno ancora leggendo.
+    dawn = max > 0 ? smooth(innerHeight * 0.75, 0, max - scrollY) : 0;
     const ps = p.toFixed(3);
     const ds = dawn.toFixed(3);
     if (ps !== lastP) root.style.setProperty("--p", (lastP = ps));
@@ -294,6 +293,35 @@ export function initSky() {
     }
     if (!reduce) requestAnimationFrame(frame);
   };
+  if (still) {
+    // Cielo fermo: si ridisegna solo quando cambia qualcosa (alba, tema, misure).
+    let queued = false;
+    let lastDawn = -1;
+    const redraw = () => {
+      queued = false;
+      if (Math.abs(dawn - lastDawn) < 0.01 && lastDawn >= 0) return;
+      lastDawn = dawn;
+      draw?.(20, dawn, 0.5, 0.5);
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(redraw);
+      }
+    };
+    addEventListener("scroll", queue, { passive: true });
+    const force = () => {
+      lastDawn = -1;
+      queue();
+    };
+    addEventListener("resize", force);
+    addEventListener("xr-theme", force);
+    force();
+    return;
+  }
+  addEventListener("xr-theme", () => {
+    lastDraw = -1e9;
+  });
   document.addEventListener("visibilitychange", () => {
     visible = !document.hidden;
     if (visible) requestAnimationFrame(frame);
