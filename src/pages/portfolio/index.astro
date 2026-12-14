@@ -1,0 +1,104 @@
+---
+import {
+  PORTFOLIO,
+  PORTFOLIO_AREAS,
+  type PortfolioArea,
+} from "@/data/portfolio";
+import { SITE } from "@/data/site";
+import { withBase } from "@/lib/url";
+import Alba from "@/proto/Alba.astro";
+import PageHero from "@/proto/PageHero.astro";
+import ProtoLayout from "@/proto/ProtoLayout.astro";
+import WorkFrame from "@/proto/WorkFrame.astro";
+
+const areas = Object.entries(PORTFOLIO_AREAS) as [PortfolioArea, string][];
+const used = areas.filter(([k]) => PORTFOLIO.some((p) => p.area === k));
+---
+
+<ProtoLayout
+  title={`Portfolio — ${SITE.name}`}
+  description="I lavori di XRORA: siti, applicazioni web e progetti realizzati per persone e aziende."
+  skyK={0.8}
+>
+  <PageHero
+    title="Portfolio"
+    accent="i lavori che parlano per noi."
+    intro="Siti, applicazioni e progetti che abbiamo costruito. Per ognuno raccontiamo da dove siamo partiti, cosa abbiamo fatto e cosa è cambiato."
+  />
+
+  <section class="pt-sec" style="padding-top:0" aria-label="Lavori">
+    <div class="pt-wrap">
+      {used.length > 1 && (
+        <div class="pt-filters" role="group" aria-label="Filtra per area">
+          <button
+            type="button"
+            class="pt-filter"
+            aria-pressed="true"
+            data-filter=""
+          >
+            Tutti
+          </button>
+          {used.map(([k, label]) => (
+            <button
+              type="button"
+              class="pt-filter"
+              aria-pressed="false"
+              data-filter={k}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      <p class="sr-only" aria-live="polite" data-count></p>
+
+      <ul class="pt-works">
+        {PORTFOLIO.map((p) => (
+          <li class="pt-work" data-area={p.area} data-rise>
+            <a href={withBase(`/portfolio/${p.slug}/`)}>
+              <WorkFrame project={p} />
+              <div class="pt-work-copy">
+                <p class="pt-meta">
+                  {PORTFOLIO_AREAS[p.area]} · {p.kind} · {p.year}
+                  {p.example && <span class="pt-work-tag">Esempio</span>}
+                </p>
+                <h2>{p.title}</h2>
+                <p>{p.summary}</p>
+                <span class="pt-work-go">
+                  Guarda il progetto <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Alba
+    line1="Il prossimo"
+    line2="può essere il tuo."
+    text="Raccontaci cosa hai in mente: ti rispondiamo con una prima idea di percorso, tempi e costi."
+  />
+</ProtoLayout>
+
+<script>
+  const buttons = [
+    ...document.querySelectorAll<HTMLButtonElement>("[data-filter]"),
+  ];
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-area]")];
+  const count = document.querySelector<HTMLElement>("[data-count]");
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const area = b.dataset.filter;
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      let n = 0;
+      cards.forEach((c) => {
+        const show = !area || c.dataset.area === area;
+        c.hidden = !show;
+        if (show) n++;
+      });
+      if (count) count.textContent = `${n} lavori`;
+    }),
+  );
+</script>

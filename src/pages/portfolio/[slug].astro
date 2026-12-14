@@ -1,0 +1,136 @@
+---
+import {
+  PORTFOLIO,
+  PORTFOLIO_AREAS,
+  type PortfolioProject,
+} from "@/data/portfolio";
+import { SITE } from "@/data/site";
+import { withBase } from "@/lib/url";
+import Alba from "@/proto/Alba.astro";
+import PageHero from "@/proto/PageHero.astro";
+import ProtoLayout from "@/proto/ProtoLayout.astro";
+import WorkFrame from "@/proto/WorkFrame.astro";
+
+export function getStaticPaths() {
+  return PORTFOLIO.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: PortfolioProject;
+}
+const { project: p } = Astro.props;
+const others = PORTFOLIO.filter((o) => o.slug !== p.slug).slice(0, 2);
+---
+
+<ProtoLayout
+  title={`${p.title} — Portfolio — ${SITE.name}`}
+  description={p.summary}
+  skyK={0.7}
+>
+  <PageHero
+    title={p.title}
+    intro={p.summary}
+    back={{ label: "Portfolio", href: withBase("/portfolio/") }}
+  >
+    {p.example && <p class="pt-work-tag pt-work-tag-lg">Progetto di esempio</p>}
+  </PageHero>
+
+  <section class="pt-sec" style="padding-top:0" aria-label="Anteprima">
+    <div class="pt-wrap">
+      <div data-rise="scale">
+        <WorkFrame project={p} large />
+      </div>
+
+      <dl class="pt-case-facts" data-rise>
+        <div>
+          <dt>Cliente</dt>
+          <dd>{p.client}</dd>
+        </div>
+        <div>
+          <dt>Area</dt>
+          <dd>
+            <a href={withBase(`/prodotti/${p.area}/`)}>
+              {PORTFOLIO_AREAS[p.area]}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>Anno</dt>
+          <dd>{p.year}</dd>
+        </div>
+        <div>
+          <dt>Cosa abbiamo fatto</dt>
+          <dd>{p.services.join(" · ")}</dd>
+        </div>
+        {p.url && (
+          <div>
+            <dt>Online</dt>
+            <dd>
+              <a href={p.url} target="_blank" rel="noopener noreferrer">
+                Visita il sito <span aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+        )}
+      </dl>
+    </div>
+  </section>
+
+  <section class="pt-sec pt-case" aria-label="Il progetto">
+    <div class="pt-wrap pt-case-grid">
+      <div class="pt-case-block" data-rise>
+        <h2>Il punto di partenza</h2>
+        <p>{p.context}</p>
+      </div>
+      <div class="pt-case-block" data-rise>
+        <h2>Cosa abbiamo fatto</h2>
+        <ul>
+          {p.work.map((w) => (
+            <li>{w}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="pt-case-block pt-case-result" data-rise>
+        <h2>Il risultato</h2>
+        <p>{p.result}</p>
+      </div>
+    </div>
+  </section>
+
+  {others.length > 0 && (
+    <section class="pt-sec" aria-labelledby="pt-others-t">
+      <div class="pt-wrap">
+        <h2 id="pt-others-t" class="pt-h2" data-rise>
+          Altri lavori
+        </h2>
+        <ul class="pt-works pt-works-2">
+          {others.map((o) => (
+            <li class="pt-work" data-rise>
+              <a href={withBase(`/portfolio/${o.slug}/`)}>
+                <WorkFrame project={o} />
+                <div class="pt-work-copy">
+                  <p class="pt-meta">
+                    {PORTFOLIO_AREAS[o.area]} · {o.kind}
+                  </p>
+                  <h3>{o.title}</h3>
+                  <span class="pt-work-go">
+                    Guarda il progetto <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <Alba
+    line1="Hai un progetto"
+    line2="simile in mente?"
+    text="Raccontacelo: partiamo da quello che ti serve davvero."
+  />
+</ProtoLayout>
