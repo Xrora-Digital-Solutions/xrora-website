@@ -1,4 +1,5 @@
 ---
+import XCore from "@/proto/XCore.astro";
 import { ABOUT_PAGE } from "@/data/pages";
 import { SITE } from "@/data/site";
 import { withBase } from "@/lib/url";
@@ -47,6 +48,8 @@ const [lead, ...rest] = company.paragraphs;
       </ul>
     </div>
   </section>
+
+  <XCore />
 
   <section id="mission-vision" class="pt-sec" aria-labelledby="pt-mv-t">
     <div class="pt-wrap">

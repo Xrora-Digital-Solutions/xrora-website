@@ -58,6 +58,7 @@ const arms: string[] = xPaths.x;
       tx = 0,
       ty = 0,
       k = 0;
+    let lastTr = "";
     addEventListener(
       "pointermove",
       (e) => {
@@ -95,8 +96,12 @@ const arms: string[] = xPaths.x;
       my += (ty - my) * 0.06;
       const ry = (reduce ? 0 : k * 360 - 20) + mx * 40;
       const rx = -12 + my * -30 + (reduce ? 0 : Math.sin(k * Math.PI) * 18);
-      x.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-      x.style.setProperty("--k", k.toFixed(3));
+      const tr = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+      if (tr !== lastTr) {
+        lastTr = tr;
+        x.style.transform = tr;
+        x.style.setProperty("--k", k.toFixed(3));
+      }
       requestAnimationFrame(loop);
     };
   }

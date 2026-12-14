@@ -1,0 +1,38 @@
+---
+/**
+ * Anteprima di un lavoro dentro una finestra del browser.
+ * Con l'immagine (public/portfolio/...) mostra lo screenshot del sito;
+ * senza, un paesaggio di montagne che tiene il posto.
+ */
+import type { PortfolioProject } from "@/data/portfolio";
+import { withBase } from "@/lib/url";
+
+interface Props {
+  project: PortfolioProject;
+  large?: boolean;
+}
+const { project, large = false } = Astro.props;
+const host = project.url
+  ? new URL(project.url).hostname.replace(/^www\./, "")
+  : `${project.slug.replace(/^esempio-/, "")}.it`;
+---
+
+<div class:list={["pt-frame", { "pt-frame-lg": large }]} aria-hidden="true">
+  <div class="pt-frame-bar">
+    <span></span>
+    <span></span>
+    <span></span>
+    <em>{host}</em>
+  </div>
+  {project.cover ? (
+    <img
+      class="pt-frame-img"
+      src={withBase(`/portfolio/${project.cover}`)}
+      alt=""
+      loading={large ? "eager" : "lazy"}
+      decoding="async"
+    />
+  ) : (
+    <div class="pt-frame-art" data-area={project.area} />
+  )}
+</div>

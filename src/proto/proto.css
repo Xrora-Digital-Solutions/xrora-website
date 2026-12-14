@@ -17,7 +17,19 @@
   --brand-a: #322653;
   --brand-b: #3a8f7d;
   --night: #07060f;
+  --ink-2: #d6dedc;
+  --on-ink: #07060f;
   --glass: rgb(255 255 255 / 4%);
+  --glass-2: rgb(255 255 255 / 6%);
+  --hi: rgb(255 255 255 / 10%);
+  --panel: rgb(6 9 14 / 60%);
+  --panel-solid: rgb(8 11 18 / 86%);
+  --scrim: rgb(4 6 11 / 70%);
+  --scrim-strong: rgb(4 6 11 / 92%);
+  --menu-bg: rgb(4 6 11 / 94%);
+  --ghost-bg: rgb(4 6 11 / 35%);
+  --ghost-line: rgb(238 243 241 / 45%);
+  --foot-bg: rgb(4 6 11 / 92%);
   --line: rgb(238 243 241 / 14%);
   --p: 0;
   --dawn: 0;
@@ -64,10 +76,7 @@ p {
   text-wrap: pretty;
 }
 em {
-  font-family: "Fraunces", Georgia, serif;
-  font-style: italic;
-  font-weight: 380;
-  letter-spacing: -0.01em;
+  font-style: normal;
 }
 a {
   color: inherit;
@@ -111,7 +120,7 @@ ol {
   padding: 0.6rem 1rem;
   border-radius: 999px;
   background: var(--ink);
-  color: var(--night);
+  color: var(--on-ink);
 }
 .pt-skip:focus {
   top: 1rem;
@@ -148,22 +157,6 @@ section[id] {
   width: 112%;
   height: 100%;
   will-change: transform;
-}
-.pt-horizon {
-  position: fixed;
-  left: 0;
-  right: 0;
-  top: 66vh;
-  z-index: -2;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgb(238 243 241 / calc(0.18 + var(--dawn) * 0.3)) 18%,
-    rgb(238 243 241 / calc(0.18 + var(--dawn) * 0.3)) 82%,
-    transparent
-  );
 }
 .pt-sun {
   position: fixed;
@@ -215,9 +208,23 @@ main::before {
     background 0.4s,
     backdrop-filter 0.4s;
 }
-.is-scrolled .pt-top {
-  background: linear-gradient(rgb(4 6 11 / 70%), rgb(4 6 11 / 0%));
+.pt-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  /* Sfocatura che si dissolve verso il basso: nessun bordo netto sotto la barra. */
+  background: linear-gradient(var(--scrim), transparent);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+  transition: opacity 0.4s;
+}
+.is-scrolled .pt-top::before {
+  opacity: 1;
 }
 .pt-brand {
   display: inline-flex;
@@ -301,7 +308,7 @@ main::before {
 }
 .pt-dd-panel a:hover,
 .pt-dd-panel a:focus-visible {
-  background: rgb(255 255 255 / 6%);
+  background: var(--glass-2);
 }
 .pt-dd-panel span {
   color: var(--muted);
@@ -344,7 +351,7 @@ main::before {
   align-content: center;
   gap: 0.4rem;
   padding: 5rem var(--pad) 3rem;
-  background: rgb(4 6 11 / 94%);
+  background: var(--menu-bg);
   backdrop-filter: blur(16px);
 }
 .pt-menu[hidden] {
@@ -374,7 +381,7 @@ main::before {
   padding: 0 1.6rem;
   border-radius: 999px;
   background: var(--ink);
-  color: var(--night);
+  color: var(--on-ink);
   font: 700 1rem/1 var(--font-heading);
   text-decoration: none;
   white-space: nowrap;
@@ -390,9 +397,9 @@ main::before {
   font-size: 0.9rem;
 }
 .pt-btn-ghost {
-  background: rgb(4 6 11 / 35%);
+  background: var(--ghost-bg);
   color: var(--ink);
-  border: 1px solid rgb(238 243 241 / 45%);
+  border: 1px solid var(--ghost-line);
   box-shadow: none;
   backdrop-filter: blur(8px);
 }
@@ -438,12 +445,11 @@ main::before {
 }
 .pt-h2 em {
   color: var(--mint);
-  font-weight: 340;
 }
 .pt-lead {
   max-width: 40rem;
   margin-top: 1.2rem;
-  color: #d4dcda;
+  color: var(--ink-2);
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
 }
 .pt-wrap {
@@ -462,9 +468,9 @@ main::before {
 }
 .pt-mega {
   width: min(86vw, 1100px);
-  color: #fff;
+  color: var(--ink);
   transform: translateY(calc(var(--p) * -60vh)) scale(calc(1 - var(--p) * 0.6));
-  opacity: calc(1 - var(--p) * 3.2);
+  opacity: calc(1 - var(--p) * 7);
 }
 .pt-mega-word {
   display: block;
@@ -568,44 +574,6 @@ main::before {
 .pt-intro-line em {
   color: var(--mint);
 }
-.pt-hint {
-  position: absolute;
-  bottom: 7vh;
-  left: 50%;
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--muted);
-  font: 600 0.78rem/1 var(--font-heading);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  animation: pt-fade 1s 1.8s both;
-  opacity: calc(1 - var(--p) * 8);
-}
-.pt-hint span {
-  width: 1px;
-  height: 2.6rem;
-  background: linear-gradient(var(--mint), transparent);
-  animation: pt-drop 2s ease-in-out infinite;
-}
-@keyframes pt-drop {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-  50% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  51% {
-    transform-origin: bottom;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
-  }
-}
 
 /* ---------- Home: manifesto ---------- */
 .pt-manifesto {
@@ -650,9 +618,9 @@ main::before {
   overflow: hidden;
   isolation: isolate;
   border-radius: 2rem;
-  background: rgb(255 255 255 / 4%);
+  background: var(--glass);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 10%),
+    inset 0 1px 0 var(--hi),
     0 40px 80px -40px rgb(0 0 0 / 80%);
   backdrop-filter: blur(6px);
 }
@@ -702,9 +670,9 @@ main::before {
 .pt-valli-track .pt-valle,
 .pt-valle {
   border-radius: 2rem;
-  background: rgb(255 255 255 / 4%);
+  background: var(--glass);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 10%),
+    inset 0 1px 0 var(--hi),
     0 40px 80px -40px rgb(0 0 0 / 80%);
   backdrop-filter: blur(6px);
 }
@@ -718,7 +686,7 @@ main::before {
   transition: transform 0.2s linear;
 }
 .pt-valle-peak path {
-  fill: rgb(255 255 255 / 4%);
+  fill: var(--glass);
   stroke: rgb(95 220 185 / 55%);
   stroke-width: 1.5;
 }
@@ -727,7 +695,7 @@ main::before {
   letter-spacing: -0.055em;
 }
 .pt-valle p {
-  color: #d6dedc;
+  color: var(--ink-2);
 }
 .pt-valle ul {
   display: flex;
@@ -890,13 +858,12 @@ main::before {
   text-shadow: 0 10px 40px rgb(0 0 0 / 35%);
 }
 .pt-alba h2 em {
-  font-weight: 360;
   color: #fff7e8;
 }
 .pt-alba p {
   max-width: 36rem;
   margin-top: 1.4rem;
-  color: #e3ece9;
+  color: var(--ink-2);
 }
 .pt-cta {
   display: flex;
@@ -933,7 +900,6 @@ main::before {
   letter-spacing: -0.06em;
 }
 .pt-hero-t em {
-  font-weight: 330;
   letter-spacing: -0.04em;
   color: var(--mint);
 }
@@ -947,7 +913,7 @@ main::before {
 .pt-hero-intro {
   max-width: 38rem;
   margin-top: 1.6rem;
-  color: #d9e1df;
+  color: var(--ink-2);
   font-size: clamp(1.05rem, 1.5vw, 1.3rem);
   animation: pt-fade 1s 0.5s both;
 }
@@ -972,9 +938,9 @@ main::before {
 /* ---------- Pannelli di vetro ---------- */
 .pt-glass {
   border-radius: 1.6rem;
-  background: rgb(6 9 14 / 60%);
+  background: var(--panel);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 10%),
+    inset 0 1px 0 var(--hi),
     0 40px 80px -40px rgb(0 0 0 / 80%);
   backdrop-filter: blur(12px);
 }
@@ -1002,7 +968,7 @@ main::before {
   letter-spacing: -0.04em;
 }
 .pt-offer p {
-  color: #d1d9d7;
+  color: var(--ink-2);
   font-size: 1.08rem;
 }
 .pt-ex-wrap {
@@ -1101,7 +1067,7 @@ main::before {
 }
 .pt-mv p {
   margin-top: 1rem;
-  color: #dbe3e1;
+  color: var(--ink-2);
   font-size: 1.12rem;
 }
 
@@ -1113,7 +1079,7 @@ main::before {
 }
 .pt-live .oz-live-card {
   border-radius: 1.6rem;
-  background: rgb(6 9 14 / 55%);
+  background: var(--panel);
   backdrop-filter: blur(12px);
 }
 .pt-join {
@@ -1209,7 +1175,7 @@ main::before {
 }
 .pt-filter[aria-pressed="true"] {
   background: var(--ink);
-  color: var(--night);
+  color: var(--on-ink);
   border-color: var(--ink);
 }
 .pt-feature {
@@ -1233,7 +1199,7 @@ main::before {
   letter-spacing: -0.04em;
 }
 .pt-feature-copy p {
-  color: #d1d9d7;
+  color: var(--ink-2);
 }
 .pt-meta {
   color: var(--mint);
@@ -1253,7 +1219,7 @@ main::before {
 }
 .pt-post-art {
   aspect-ratio: 16 / 10;
-  background: rgb(255 255 255 / 4%);
+  background: var(--glass);
   position: relative;
 }
 .pt-post-art::after {
@@ -1261,7 +1227,7 @@ main::before {
   position: absolute;
   inset: auto 0 0;
   height: 40%;
-  background: #04070b;
+  background: var(--r3);
   clip-path: polygon(
     0 60%,
     14% 30%,
@@ -1306,7 +1272,7 @@ main::before {
 }
 .pt-prose :where(p, ul, ol, table) {
   margin-top: 0.9rem;
-  color: #d4dcda;
+  color: var(--ink-2);
 }
 .pt-prose ul {
   list-style: disc;
@@ -1333,7 +1299,7 @@ main::before {
 .pt-foot {
   position: relative;
   padding: 3rem var(--pad) 2rem;
-  background: linear-gradient(transparent, rgb(4 6 11 / 92%) 30%);
+  background: linear-gradient(transparent, var(--foot-bg) 30%);
 }
 .pt-foot-grid {
   display: grid;
@@ -1378,11 +1344,11 @@ main::before {
 /* ---------- Assistente: adattamenti ---------- */
 .oz-bot-panel,
 .oz-bot-fab {
-  background: rgb(7 11 17 / 92%);
+  background: var(--panel-solid);
   backdrop-filter: blur(14px);
 }
 .oz-bot-fab-ring::after {
-  background: #070b11;
+  background: var(--xrora-surface-solid);
 }
 
 /* ---------- Tablet e telefono ---------- */
@@ -1496,7 +1462,7 @@ main::before {
   padding: 0 1.6rem;
   border-radius: 999px;
   background: var(--ink);
-  color: var(--night);
+  color: var(--on-ink);
   font: 700 1rem/1 var(--font-heading);
   cursor: pointer;
   box-shadow: 0 10px 40px -12px rgb(95 220 185 / 45%);
@@ -1762,4 +1728,663 @@ html:not(.no-veil) .pt-intro-line {
 .oz-ex-stage::before,
 .oz-live-card::before {
   display: none;
+}
+
+/* ---------- Versione leggera per dispositivi poco potenti ---------- */
+/* Il vetro sfocato sopra un cielo che si muove va ricalcolato a ogni
+   immagine: sui telefoni economici è la cosa che pesa di più. */
+.pt-lite *,
+.pt-lite *::before,
+.pt-lite *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.pt-lite .pt-glass {
+  background: var(--panel-solid);
+}
+.pt-lite .pt-valle,
+.pt-lite .pt-valli-track .pt-valle {
+  background: var(--panel-solid);
+}
+.pt-lite .pt-top::before {
+  background: linear-gradient(var(--scrim-strong), transparent);
+}
+.pt-lite .pt-x3d-layer:nth-of-type(even) {
+  display: none;
+}
+
+/* ---------- Montagne: colori per piano, chiari o scuri col tema ---------- */
+:root {
+  --r1: #0c1d26;
+  --r2: #0a1820;
+  --r3: #07121a;
+  --r4: #050c12;
+  --r5: #03070b;
+  --r1s: rgb(95 220 185 / 32%);
+  --r2s: rgb(108 198 212 / 22%);
+  --r3s: rgb(154 134 240 / 18%);
+  --r4s: rgb(238 243 241 / 10%);
+  --r5s: rgb(238 243 241 / 6%);
+}
+.pt-ridge-1 path {
+  fill: var(--r1);
+  stroke: var(--r1s);
+}
+.pt-ridge-2 path {
+  fill: var(--r2);
+  stroke: var(--r2s);
+}
+.pt-ridge-3 path {
+  fill: var(--r3);
+  stroke: var(--r3s);
+}
+.pt-ridge-4 path {
+  fill: var(--r4);
+  stroke: var(--r4s);
+}
+.pt-ridge-5 path {
+  fill: var(--r5);
+  stroke: var(--r5s);
+}
+
+/* ---------- Home essenziale: cosa facciamo, a chi ci rivolgiamo ---------- */
+.pt-home-lead {
+  max-width: 40rem;
+  margin-top: 1.2rem;
+  color: var(--ink-2);
+  font-size: 1.15rem;
+}
+.pt-home-list,
+.pt-home-areas {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+.pt-home-list {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+.pt-home-areas {
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+/* Card: superficie piatta, bordo sottile, niente sfumature. */
+.pt-home-list li,
+.pt-home-areas a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.6rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--panel);
+}
+.pt-home-list h3 {
+  font-size: 1.15rem;
+}
+.pt-home-list p,
+.pt-home-areas p {
+  color: var(--muted);
+}
+.pt-home-areas a {
+  min-height: 13rem;
+  text-decoration: none;
+  transition:
+    border-color 0.3s,
+    transform 0.3s var(--ease);
+}
+.pt-home-areas h3 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.03em;
+}
+.pt-home-go {
+  margin-top: auto;
+  color: var(--mint);
+  font-size: 1.4rem;
+  transition: transform 0.3s var(--ease);
+}
+.pt-home-areas a:hover,
+.pt-home-areas a:focus-visible {
+  border-color: var(--mint);
+  transform: translateY(-3px);
+}
+.pt-home-areas a:hover .pt-home-go,
+.pt-home-areas a:focus-visible .pt-home-go {
+  transform: translateX(0.4rem);
+}
+.pt-lite .pt-home-list li,
+.pt-lite .pt-home-areas a {
+  background: var(--panel-solid);
+}
+
+/* ---------- Pulsante tema ---------- */
+.pt-theme {
+  display: inline-grid;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--glass);
+  color: var(--ink);
+  cursor: pointer;
+}
+.pt-theme:hover {
+  border-color: var(--mint);
+}
+.pt-theme-moon,
+[data-theme="light"] .pt-theme-sun {
+  display: none;
+}
+[data-theme="light"] .pt-theme-moon {
+  display: block;
+}
+
+/* ---------- Tema chiaro ---------- */
+html[data-theme="light"] {
+  color-scheme: light;
+  --ink: #0b1220;
+  --ink-2: #263241;
+  --muted: #4c5a68;
+  --mint: #0f7560;
+  --cyan: #1a6a7b;
+  --violet: #5641c4;
+  --night: #eef3f6;
+  --on-ink: #ffffff;
+  --glass: rgb(255 255 255 / 60%);
+  --glass-2: rgb(11 18 32 / 6%);
+  --hi: rgb(255 255 255 / 80%);
+  --panel: rgb(255 255 255 / 74%);
+  --panel-solid: rgb(255 255 255 / 92%);
+  --scrim: rgb(238 243 246 / 85%);
+  --scrim-strong: rgb(238 243 246 / 95%);
+  --menu-bg: rgb(238 243 246 / 97%);
+  --ghost-bg: rgb(255 255 255 / 55%);
+  --ghost-line: rgb(11 18 32 / 30%);
+  --foot-bg: rgb(238 243 246 / 94%);
+  --line: rgb(11 18 32 / 14%);
+  --xrora-bg: #f4f7f9;
+  --xrora-bg-elevated: #ffffff;
+  --xrora-surface: #ffffff;
+  --xrora-surface-solid: #ffffff;
+  --xrora-border: #d3dbe2;
+  --xrora-border-strong: #97a6b2;
+  --xrora-accent: #0f7560;
+  --xrora-accent-contrast: #ffffff;
+  --r1: #aebfcd;
+  --r2: #bfcdd9;
+  --r3: #cdd9e2;
+  --r4: #dbe4ea;
+  --r5: #e8eef2;
+  --r1s: rgb(15 117 96 / 30%);
+  --r2s: rgb(26 106 123 / 22%);
+  --r3s: rgb(86 65 196 / 16%);
+  --r4s: rgb(11 18 32 / 10%);
+  --r5s: rgb(11 18 32 / 7%);
+}
+[data-theme="light"] .pt-glass,
+[data-theme="light"] .pt-valle {
+  box-shadow:
+    inset 0 1px 0 var(--hi),
+    0 24px 50px -30px rgb(30 50 70 / 25%);
+}
+
+/* In home niente X che sorge: la home resta essenziale. */
+body:not([data-still]) .pt-sun {
+  display: none;
+}
+
+/* Sul telefono il tema sta accanto al menu, non accanto al logo. */
+@media (max-width: 899px) {
+  .pt-theme {
+    margin-left: auto;
+  }
+  .pt-theme + .pt-burger {
+    margin-left: 0.4rem;
+  }
+}
+
+/* ---------- Assistente: aspetto rinnovato ---------- */
+.oz-bot,
+.oz-bot input,
+.oz-bot button {
+  font-family: var(--font-sans);
+}
+.oz-bot-panel {
+  width: min(400px, calc(100vw - 2rem));
+  border: 1px solid var(--line);
+  border-radius: 1.6rem;
+  background: var(--bot-bg, rgb(10 13 20 / 95%));
+  box-shadow: 0 40px 90px -40px rgb(0 0 0 / 60%);
+  backdrop-filter: blur(18px);
+}
+.oz-bot-head {
+  padding: 1.1rem 1.2rem 0.8rem;
+  border-bottom: 0;
+  background: transparent;
+}
+.oz-bot-avatar {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: 0.85rem;
+  background: var(--glass-2);
+}
+.oz-bot-who strong {
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+}
+.oz-bot-x {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  transition: background 0.2s;
+}
+.oz-bot-x:hover {
+  background: var(--glass-2);
+  color: var(--ink);
+}
+.oz-bot-log {
+  gap: 0.7rem;
+  padding: 0.6rem 1.2rem 1rem;
+}
+.oz-bot-msg p {
+  padding: 0.75rem 1rem;
+  border-radius: 1.2rem;
+  font-size: 0.93rem;
+}
+.oz-bot-bot p {
+  border: 0;
+  border-bottom-left-radius: 0.4rem;
+  background: var(--glass-2);
+  color: var(--ink);
+}
+.oz-bot-me p {
+  border-bottom-right-radius: 0.4rem;
+  font-weight: 500;
+}
+.oz-bot-links a,
+.oz-bot-chip {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.83rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.oz-bot-links a:hover,
+.oz-bot-chip:hover {
+  border-color: var(--mint);
+  background: var(--glass-2);
+  color: var(--ink);
+}
+.oz-bot-chips {
+  padding: 0 1.2rem 0.9rem;
+}
+.oz-bot-form {
+  gap: 0.5rem;
+  padding: 0.8rem 1rem 1rem;
+  border-top: 0;
+}
+.oz-bot-form input {
+  padding: 0.8rem 1.1rem;
+  border: 1px solid transparent;
+  background: var(--glass-2);
+  font-size: 0.93rem;
+}
+.oz-bot-form input:focus-visible {
+  border-color: var(--mint);
+  outline: none;
+}
+.oz-bot-form button {
+  width: 2.9rem;
+  height: 2.9rem;
+  flex: none;
+}
+.pt-lite .oz-bot-panel {
+  backdrop-filter: none;
+}
+[data-theme="light"] .oz-bot-panel {
+  --bot-bg: #ffffff;
+  box-shadow: 0 30px 70px -30px rgb(30 50 70 / 35%);
+}
+
+/* Card bloccata: Software non è ancora disponibile. */
+.pt-home-locked {
+  position: relative;
+  border-style: dashed !important;
+}
+.pt-home-lock {
+  color: var(--mint);
+}
+
+/* Tema chiaro: si parte dal giorno col sole e si finisce di sera, con l'aurora.
+   Montagne e fondo pagina si scuriscono insieme al cielo. */
+[data-theme="light"] .pt-ridge-1 path {
+  fill: color-mix(in srgb, var(--r1), #0c1d26 calc(var(--dawn) * 90%));
+}
+[data-theme="light"] .pt-ridge-2 path {
+  fill: color-mix(in srgb, var(--r2), #0a1820 calc(var(--dawn) * 90%));
+}
+[data-theme="light"] .pt-ridge-3 path {
+  fill: color-mix(in srgb, var(--r3), #07121a calc(var(--dawn) * 90%));
+}
+[data-theme="light"] .pt-ridge-4 path {
+  fill: color-mix(in srgb, var(--r4), #050c12 calc(var(--dawn) * 90%));
+}
+[data-theme="light"] .pt-ridge-5 path {
+  fill: color-mix(in srgb, var(--r5), #03070b calc(var(--dawn) * 90%));
+}
+[data-theme="light"] .pt-sun {
+  display: none;
+}
+/* In fondo è sera: piede della pagina con i colori della notte; l'ultima
+   sezione e lo sfondo passano dal giorno alla notte insieme al cielo. */
+[data-theme="light"] body:not([data-still]) .pt-foot {
+  --ink: #eef3f1;
+  --ink-2: #d6dedc;
+  --muted: #a9b5b3;
+  --mint: #5fdcb9;
+  --line: rgb(238 243 241 / 14%);
+  --foot-bg: rgb(4 6 11 / 92%);
+  color: var(--ink);
+}
+html[data-theme="light"] {
+  background: color-mix(in srgb, #eef3f6, #05080d calc(var(--dawn) * 100%));
+}
+[data-theme="light"] .pt-alba {
+  --ink: color-mix(in srgb, #0b1220, #eef3f1 calc(var(--dawn) * 100%));
+  --ink-2: color-mix(in srgb, #263241, #d6dedc calc(var(--dawn) * 100%));
+  --muted: color-mix(in srgb, #4c5a68, #a9b5b3 calc(var(--dawn) * 100%));
+  --mint: color-mix(in srgb, #0f7560, #5fdcb9 calc(var(--dawn) * 100%));
+  --on-ink: color-mix(in srgb, #ffffff, #07060f calc(var(--dawn) * 100%));
+  --ghost-line: color-mix(
+    in srgb,
+    rgb(11 18 32 / 30%),
+    rgb(238 243 241 / 45%) calc(var(--dawn) * 100%)
+  );
+  --ghost-bg: transparent;
+  color: var(--ink);
+}
+/* I titoli fuori dalle card schiariscono quando il cielo diventa sera. */
+[data-theme="light"] main .pt-h2,
+[data-theme="light"] main .pt-h2 em,
+[data-theme="light"] .pt-home-lead {
+  color: color-mix(in srgb, var(--ink), #eef3f1 calc(var(--dawn) * 100%));
+}
+[data-theme="light"] main .pt-h2 em {
+  color: color-mix(in srgb, var(--mint), #5fdcb9 calc(var(--dawn) * 100%));
+}
+[data-theme="light"] .pt-alba h2 em {
+  color: var(--mint);
+}
+
+/* Tema chiaro in home: la barra in alto segue il cielo, chiara di giorno e
+   scura di sera, con i testi che cambiano colore insieme. */
+html[data-theme="light"] .pt-top {
+  --scrim: color-mix(
+    in srgb,
+    rgb(238 243 246 / 85%),
+    rgb(4 6 11 / 75%) calc(var(--dawn) * 100%)
+  );
+  --scrim-strong: color-mix(
+    in srgb,
+    rgb(238 243 246 / 95%),
+    rgb(4 6 11 / 92%) calc(var(--dawn) * 100%)
+  );
+  --ink: color-mix(in srgb, #0b1220, #eef3f1 calc(var(--dawn) * 100%));
+  --muted: color-mix(in srgb, #4c5a68, #a9b5b3 calc(var(--dawn) * 100%));
+  --on-ink: color-mix(in srgb, #ffffff, #07060f calc(var(--dawn) * 100%));
+  --line: color-mix(
+    in srgb,
+    rgb(11 18 32 / 14%),
+    rgb(238 243 241 / 14%) calc(var(--dawn) * 100%)
+  );
+  --glass: color-mix(
+    in srgb,
+    rgb(255 255 255 / 60%),
+    rgb(255 255 255 / 6%) calc(var(--dawn) * 100%)
+  );
+  color: var(--ink);
+}
+/* Card della home in chiaro quasi piene: il sole al tramonto non si vede attraverso. */
+[data-theme="light"] .pt-home-list li,
+[data-theme="light"] .pt-home-areas a {
+  background: rgb(255 255 255 / 94%);
+}
+[data-theme="light"] .pt-home-locked {
+  background: rgb(255 255 255 / 80%);
+}
+
+/* Parte in evidenza dei titoli: stesso carattere, peso più leggero. */
+.pt-hero-t em,
+.pt-h2 em,
+.pt-alba h2 em {
+  font-weight: 500;
+}
+
+/* ---------- Portfolio ---------- */
+.pt-works {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+}
+.pt-works-2 {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+.pt-work[hidden] {
+  display: none;
+}
+.pt-work a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--panel);
+  overflow: hidden;
+  text-decoration: none;
+  transition:
+    border-color 0.3s,
+    transform 0.4s var(--ease);
+}
+.pt-work a:hover,
+.pt-work a:focus-visible {
+  border-color: var(--mint);
+  transform: translateY(-4px);
+}
+.pt-work .pt-frame {
+  margin: 1rem 1rem 0;
+}
+.pt-work-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.2rem 1.5rem 1.6rem;
+}
+.pt-work-copy h2,
+.pt-work-copy h3 {
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  letter-spacing: -0.02em;
+}
+.pt-work-copy p:not(.pt-meta) {
+  color: var(--muted);
+}
+.pt-work-go {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  color: var(--mint);
+  font-weight: 600;
+}
+.pt-work-go span {
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+.pt-work a:hover .pt-work-go span {
+  transform: translateX(0.35rem);
+}
+.pt-work-tag {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.pt-work-tag-lg {
+  width: fit-content;
+  margin: 1.2rem 0 0;
+  font-size: 0.85rem;
+}
+
+/* Finestra del browser con l'anteprima del lavoro */
+.pt-frame {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel-solid);
+  overflow: hidden;
+}
+.pt-frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.pt-frame-bar span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--line);
+}
+.pt-frame-bar em {
+  margin-left: 0.6rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-style: normal;
+}
+.pt-frame-img,
+.pt-frame-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+.pt-frame-art {
+  position: relative;
+  background: var(--glass-2);
+}
+.pt-frame-art::before,
+.pt-frame-art::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+}
+.pt-frame-art::before {
+  height: 62%;
+  background: var(--r2);
+  clip-path: polygon(
+    0 60%,
+    14% 30%,
+    26% 52%,
+    41% 12%,
+    55% 44%,
+    68% 22%,
+    82% 48%,
+    100% 18%,
+    100% 100%,
+    0 100%
+  );
+  opacity: 0.9;
+}
+.pt-frame-art::after {
+  height: 42%;
+  background: var(--r4);
+  clip-path: polygon(
+    0 55%,
+    18% 25%,
+    33% 50%,
+    50% 20%,
+    64% 45%,
+    80% 15%,
+    100% 40%,
+    100% 100%,
+    0 100%
+  );
+}
+.pt-frame-art[data-area="aziende"] {
+  background: color-mix(in srgb, var(--glass-2), var(--cyan) 14%);
+}
+.pt-frame-art[data-area="privati"] {
+  background: color-mix(in srgb, var(--glass-2), var(--mint) 14%);
+}
+.pt-frame-art[data-area="progetti-speciali"] {
+  background: color-mix(in srgb, var(--glass-2), var(--violet) 14%);
+}
+.pt-frame-lg {
+  border-radius: 1.4rem;
+}
+
+/* Pagina del singolo lavoro */
+.pt-case-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem 2rem;
+  margin: 2rem 0 0;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.pt-case-facts dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.pt-case-facts dd {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+}
+.pt-case-facts a {
+  color: var(--mint);
+}
+.pt-case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+.pt-case-block h2 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.02em;
+}
+.pt-case-block p,
+.pt-case-block li {
+  color: var(--ink-2);
+}
+.pt-case-block ul {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.1rem;
+}
+.pt-case-result {
+  padding: 1.5rem;
+  border: 1px solid var(--mint);
+  border-radius: 1.25rem;
+  background: var(--panel);
+}
+.pt-lite .pt-work a,
+.pt-lite .pt-case-result {
+  background: var(--panel-solid);
 }

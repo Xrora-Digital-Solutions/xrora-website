@@ -1,4 +1,5 @@
 ---
+import { VISIBLE_PORTFOLIO } from "@/data/portfolio";
 /**
  * Layout del prototipo 2: cielo con aurora, montagne e alba su ogni pagina.
  */
@@ -16,6 +17,8 @@ interface Props {
   sky?: "mint" | "cyan" | "violet";
   /** Forza dell'aurora: 1 in home, più bassa nelle pagine con molto testo. */
   skyK?: number;
+  /** Solo la home ha il cielo in movimento; le altre pagine lo richiamano fermo. */
+  home?: boolean;
 }
 
 const {
@@ -23,6 +26,7 @@ const {
   description = SITE.description,
   sky = "mint",
   skyK = 1,
+  home = false,
 } = Astro.props;
 
 const path = Astro.url.pathname;
@@ -32,6 +36,9 @@ const ogImage = new URL(
   Astro.site,
 ).href;
 const nav = [
+  ...(VISIBLE_PORTFOLIO.length > 0
+    ? [{ label: "Portfolio", href: "/portfolio/" }]
+    : []),
   { label: "Chi siamo", href: "/chi-siamo/" },
   { label: "Blog", href: "/blog/" },
   { label: "Contatti", href: "/contatti/" },
@@ -39,9 +46,11 @@ const nav = [
 const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
   s.href.includes("wa.me"),
 )?.href;
-const instagram = CONTACT_CONFIG.socialLinks.find((s) =>
-  s.href.includes("instagram"),
-)?.href;
+// Profili social (Instagram, Facebook, LinkedIn...): il nome è la parte
+// dell'etichetta prima di "·". WhatsApp ha il suo posto a parte.
+const socials = CONTACT_CONFIG.socialLinks
+  .filter((s) => !s.href.includes("wa.me"))
+  .map((s) => ({ name: s.label.split("·")[0]!.trim(), href: s.href }));
 ---
 
 <!doctype html>
@@ -58,13 +67,6 @@ const instagram = CONTACT_CONFIG.socialLinks.find((s) =>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
-    <link
-      rel="preload"
-      href={withBase("/fonts/fraunces-latin-wght-italic.woff2")}
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:site_name" content={SITE.name} />
@@ -75,13 +77,29 @@ const instagram = CONTACT_CONFIG.socialLinks.find((s) =>
     <meta name="twitter:card" content="summary_large_image" />
     <style
       is:inline
-      set:html={`@font-face{font-family:"Fraunces";src:url("${withBase("/fonts/fraunces-latin-wght-italic.woff2")}") format("woff2");font-style:italic;font-weight:100 900;font-display:swap}:root{--x-mask:url("${withBase("/x-mask.svg")}")}`}
+      set:html={`:root{--x-mask:url("${withBase("/x-mask.svg")}")}`}
     />
+    <script is:inline>
+      // Tema chiaro o scuro: scelta salvata, altrimenti quella del dispositivo.
+      (() => {
+        let t = null;
+        try {
+          t = localStorage.getItem("xr-theme");
+        } catch {}
+        if (t !== "light" && t !== "dark")
+          t = matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
   </head>
-  <body data-sky={sky} data-sky-k={skyK}>
-    <div class="pt-intro-veil" aria-hidden="true" data-veil>
-      <XMark gradient class="pt-veil-x" />
-    </div>
+  <body data-sky={sky} data-sky-k={skyK} data-still={home ? undefined : ""}>
+    {home && (
+      <div class="pt-intro-veil" aria-hidden="true" data-veil>
+        <XMark gradient class="pt-veil-x" />
+      </div>
+    )}
     <script is:inline>
       // Schermata d'ingresso solo alla prima pagina della visita.
       try {
@@ -101,7 +119,6 @@ const instagram = CONTACT_CONFIG.socialLinks.find((s) =>
       <XMark gradient />
     </div>
     <div class="pt-ridges" aria-hidden="true"></div>
-    <div class="pt-horizon" aria-hidden="true"></div>
 
     <header class="pt-top">
       <a href={withBase("/")} class="pt-brand">
@@ -155,6 +172,41 @@ const instagram = CONTACT_CONFIG.socialLinks.find((s) =>
       >
         Raccontaci la tua idea
       </a>
+      <button
+        type="button"
+        class="pt-theme"
+        aria-label="Passa al tema chiaro"
+        data-theme-btn
+      >
+        <svg
+          class="pt-theme-sun"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg
+          class="pt-theme-moon"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
+        </svg>
+      </button>
       <button
         type="button"
         class="pt-burger"
@@ -218,15 +270,15 @@ const instagram = CONTACT_CONFIG.socialLinks.find((s) =>
                 WhatsApp
               </a>
             )}
-            {instagram && (
+            {socials.map((s) => (
               <>
                 {" "}
                 ·{" "}
-                <a href={instagram} target="_blank" rel="noopener noreferrer">
-                  Instagram
+                <a href={s.href} target="_blank" rel="noopener noreferrer">
+                  {s.name}
                 </a>
               </>
-            )}
+            ))}
           </p>
         </div>
         <div>
@@ -250,6 +302,30 @@ const instagram = CONTACT_CONFIG.socialLinks.find((s) =>
       initSky();
       initRise();
       initMagnet();
+
+      // Pulsante del tema chiaro/scuro.
+      const themeBtn =
+        document.querySelector<HTMLButtonElement>("[data-theme-btn]");
+      const html = document.documentElement;
+      const syncTheme = () => {
+        const light = html.dataset.theme === "light";
+        themeBtn?.setAttribute(
+          "aria-label",
+          light ? "Passa al tema scuro" : "Passa al tema chiaro",
+        );
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", light ? "#eef3f6" : "#0b0a16");
+      };
+      syncTheme();
+      themeBtn?.addEventListener("click", () => {
+        html.dataset.theme = html.dataset.theme === "light" ? "dark" : "light";
+        try {
+          localStorage.setItem("xr-theme", html.dataset.theme);
+        } catch {}
+        syncTheme();
+        dispatchEvent(new Event("xr-theme"));
+      });
 
       // Menu Prodotti: passaggio del mouse o click/tocco.
       document.querySelectorAll<HTMLElement>("[data-dd]").forEach((dd) => {

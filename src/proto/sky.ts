@@ -31,12 +31,15 @@ const smooth = (a: number, b: number, v: number) => {
 };
 
 const FS = `precision mediump float;
-uniform vec2 r;uniform float t;uniform float dawn;uniform vec2 m;uniform float k;
+#ifndef OCT
+#define OCT 5
+#endif
+uniform vec2 r;uniform float t;uniform float dawn;uniform vec2 m;uniform float k;uniform float day;
 uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<OCT;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
 vec3 curtain(vec2 uv,float off,float sp,vec3 col,float hgt){
  float x=uv.x*1.3+off+t*sp*.6;
  float wave=(fbm(vec2(x*1.1,t*sp))-.5)*.5+(m.x-.5)*.16*(1.-uv.y);
@@ -49,16 +52,26 @@ vec3 curtain(vec2 uv,float off,float sp,vec3 col,float hgt){
 }
 void main(){
  vec2 uv=gl_FragCoord.xy/r; vec2 q=vec2(uv.x*r.x/r.y,uv.y);
+ // Tema scuro: notte che diventa alba. Tema chiaro: giorno che diventa sera.
+ float dw=dawn*(1.-day);
+ float ev=dawn*day;
  vec3 sky=mix(mix(vec3(.03,.05,.08),vec3(.03,.02,.07),smoothstep(.2,1.,uv.y)),
-              mix(vec3(.98,.62,.42),vec3(.07,.12,.28),smoothstep(.25,.95,uv.y)),dawn);
+              mix(vec3(.98,.62,.42),vec3(.07,.12,.28),smoothstep(.25,.95,uv.y)),dw);
  vec2 cell=floor(q*420.);
  float st=step(.9965,h(cell))*smoothstep(.35,.9,uv.y)*(.6+.4*sin(t*2.+h(cell)*40.));
- sky+=st*(1.-dawn)*.9;
+ sky+=st*(1.-dw)*.9;
  vec3 a=curtain(q,0.,.05,c1,.52)+curtain(q,3.7,.035,c2,.60)*.7+curtain(q,8.1,.028,c3,.70)*.6;
- a*=k*(1.-dawn*.85)*smoothstep(.32,.5,uv.y)*smoothstep(1.05,.78,uv.y);
+ a*=k*(1.-dw*.85)*smoothstep(.32,.5,uv.y)*smoothstep(1.05,.78,uv.y);
  vec3 col=sky+a*.7;
- col+=vec3(.12,.3,.3)*exp(-pow((uv.y-.34)*7.,2.))*(.35+dawn*.6);
- gl_FragColor=vec4(1.-exp(-col*1.35),1.);
+ col+=vec3(.12,.3,.3)*exp(-pow((uv.y-.34)*7.,2.))*(.35+dw*.6);
+ vec3 night=1.-exp(-col*1.35);
+ vec3 light=mix(vec3(.97,.96,.93),vec3(.74,.85,.94),smoothstep(.3,1.,uv.y));
+ // Il sole: alto all'inizio, scende verso le montagne mentre arriva la sera.
+ vec2 sp=vec2(.78*r.x/r.y,.80-ev*.42);
+ float sd=length(q-sp);
+ light+=vec3(1.,.86,.62)*(smoothstep(.045,.04,sd)*.55+exp(-sd*sd*60.)*.28);
+ light=mix(light,light*vec3(1.,.82,.7),ev*.6);
+ gl_FragColor=vec4(mix(night,light,day*(1.-ev)),1.);
 }`;
 
 export function initSky() {
@@ -69,7 +82,21 @@ export function initSky() {
   if (!canvas || !ridges) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const palette = PALETTES[body.dataset.sky ?? "mint"] ?? PALETTES.mint!;
-  const intensity = Number(body.dataset.skyK ?? "1");
+  // Fuori dalla home il cielo è fermo e più tenue: richiama la home senza
+  // ripeterla, e non lavora mentre si legge.
+  const still = body.hasAttribute("data-still");
+  const intensity = Number(body.dataset.skyK ?? "1") * (still ? 0.55 : 1);
+  const isDay = () => (root.dataset.theme === "light" ? 1 : 0);
+
+  // Telefoni e PC poco potenti: meno dettaglio nell'aurora, niente vetro
+  // sfocato. Se poi la pagina scatta comunque, si scala ancora (vedi sotto).
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  const weak =
+    (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
+  const lite = () => root.classList.add("pt-lite");
+  if (weak) lite();
+  let scale = weak ? 0.38 : 0.6;
+  let resize = () => {};
 
   const gl = canvas.getContext("webgl", {
     antialias: false,
@@ -94,7 +121,13 @@ export function initSky() {
         "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}",
       ),
     );
-    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.attachShader(
+      prog,
+      sh(
+        gl.FRAGMENT_SHADER,
+        FS.replace("\n", `\n#define OCT ${weak ? 3 : 5}\n`),
+      ),
+    );
     gl.linkProgram(prog);
     if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
       gl.useProgram(prog);
@@ -108,12 +141,20 @@ export function initSky() {
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const u = (n: string) => gl.getUniformLocation(prog, n);
-      const [uR, uT, uD, uM, uK] = ["r", "t", "dawn", "m", "k"].map(u);
+      const [uR, uT, uD, uM, uK, uDay] = [
+        "r",
+        "t",
+        "dawn",
+        "m",
+        "k",
+        "day",
+      ].map(u);
       ["c1", "c2", "c3"].forEach((n, i) => gl.uniform3fv(u(n), palette[i]!));
       gl.uniform1f(uK, intensity);
-      const resize = () => {
+      resize = () => {
         const s =
-          Math.min(devicePixelRatio || 1, 1.5) * (innerWidth < 760 ? 0.5 : 0.6);
+          Math.min(devicePixelRatio || 1, 1.5) *
+          (innerWidth < 760 ? Math.min(scale, 0.5) : scale);
         canvas.width = Math.round(innerWidth * s);
         canvas.height = Math.round(innerHeight * s);
         gl.viewport(0, 0, canvas.width, canvas.height);
@@ -125,6 +166,7 @@ export function initSky() {
         gl.uniform1f(uT, t);
         gl.uniform1f(uD, dawn);
         gl.uniform2f(uM, mx, my);
+        gl.uniform1f(uDay, isDay());
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
     }
@@ -132,59 +174,41 @@ export function initSky() {
   if (!draw) canvas.classList.add("pt-sky-fallback");
 
   // Montagne generate con un seme fisso: sempre uguali su ogni pagina.
+  // Spostamento del punto medio: creste frastagliate come montagne vere,
+  // più nitide sui piani vicini. I colori vengono dal CSS (tema chiaro/scuro).
   const layers = [
-    {
-      amp: 0.5,
-      base: 0.42,
-      fill: "#0a1a22",
-      stroke: "rgba(100,255,191,.35)",
-      depth: 0.15,
-      seed: 3,
-    },
-    {
-      amp: 0.45,
-      base: 0.55,
-      fill: "#07121a",
-      stroke: "rgba(77,225,255,.25)",
-      depth: 0.3,
-      seed: 7,
-    },
-    {
-      amp: 0.4,
-      base: 0.68,
-      fill: "#050c12",
-      stroke: "rgba(169,139,255,.22)",
-      depth: 0.55,
-      seed: 11,
-    },
-    {
-      amp: 0.3,
-      base: 0.82,
-      fill: "#03070b",
-      stroke: "rgba(238,243,241,.12)",
-      depth: 0.9,
-      seed: 19,
-    },
+    { amp: 0.62, base: 0.5, rough: 0.6, depth: 0.12, seed: 3 },
+    { amp: 0.55, base: 0.59, rough: 0.6, depth: 0.25, seed: 7 },
+    { amp: 0.46, base: 0.68, rough: 0.58, depth: 0.42, seed: 11 },
+    { amp: 0.34, base: 0.77, rough: 0.56, depth: 0.62, seed: 19 },
+    { amp: 0.22, base: 0.86, rough: 0.54, depth: 0.9, seed: 23 },
   ];
   const rand = (seed: number) => () =>
     (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const ridgeEls = layers.map((L) => {
+  const ridgeEls = layers.map((L, li) => {
     const r = rand(L.seed * 977);
-    let y = L.base * 100;
-    let d = `M0 100 L0 ${y.toFixed(1)}`;
-    for (let x = 0; x <= 100; x += 2.5 + r() * 4) {
-      y = clamp(
-        y + (r() - 0.5) * 34 * L.amp,
-        (L.base - L.amp * 0.6) * 100,
-        (L.base + 0.1) * 100,
-      );
-      d += ` L${x.toFixed(1)} ${y.toFixed(1)}`;
+    const N = 256;
+    const h = new Array<number>(N + 1);
+    h[0] = L.base - r() * L.amp * 0.5;
+    h[N] = L.base - r() * L.amp * 0.5;
+    for (let size = N, a = L.amp; size > 1; size /= 2, a *= L.rough) {
+      for (let i = size / 2; i < N; i += size) {
+        h[i] = (h[i - size / 2]! + h[i + size / 2]!) / 2 + (r() - 0.5) * a;
+      }
     }
-    d += ` L100 ${y.toFixed(1)} L100 100 Z`;
+    let d = "M0 100";
+    for (let i = 0; i <= N; i++) {
+      const up = L.base - h[i]!;
+      const peak = up > 0 ? L.base - up * (1 + up * 2.2) : h[i]!;
+      const y = clamp(peak, L.base - L.amp * 0.9, L.base + 0.08) * 100;
+      d += ` L${((i / N) * 100).toFixed(2)} ${y.toFixed(2)}`;
+    }
+    d += " L100 100 Z";
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 100 100");
     svg.setAttribute("preserveAspectRatio", "none");
-    svg.innerHTML = `<path d="${d}" fill="${L.fill}" stroke="${L.stroke}" stroke-width=".25" vector-effect="non-scaling-stroke"/>`;
+    svg.classList.add(`pt-ridge-${li + 1}`);
+    svg.innerHTML = `<path d="${d}" stroke-width=".3" vector-effect="non-scaling-stroke"/>`;
     ridges.append(svg);
     return { svg, depth: L.depth };
   });
@@ -210,34 +234,107 @@ export function initSky() {
 
   let p = 0;
   let dawn = 0;
+  let lastP = "";
+  let lastD = "";
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     p = max > 0 ? clamp(scrollY / max) : 0;
-    dawn = smooth(0.8, 0.99, p);
-    root.style.setProperty("--p", p.toFixed(4));
-    root.style.setProperty("--dawn", dawn.toFixed(4));
+    // L'alba arriva negli ultimi tre quarti di schermo, quando compare il piede
+    // della pagina: così non illumina i testi che si stanno ancora leggendo.
+    // In cima alla pagina l'alba non c'è mai, anche nelle pagine corte.
+    const moved = clamp(scrollY / (innerHeight * 0.5));
+    dawn = max > 0 ? smooth(innerHeight * 0.75, 0, max - scrollY) * moved : 0;
+    // Tema chiaro: il viaggio dal sole all'aurora è solo della home; le altre
+    // pagine restano di giorno.
+    if (still && isDay()) dawn = 0;
+    const ps = p.toFixed(3);
+    const ds = dawn.toFixed(3);
+    if (ps !== lastP) root.style.setProperty("--p", (lastP = ps));
+    if (ds !== lastD) root.style.setProperty("--dawn", (lastD = ds));
     root.classList.toggle("is-scrolled", scrollY > 24);
   };
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
+  addEventListener("xr-theme", onScroll);
   onScroll();
 
   let visible = true;
   const t0 = performance.now();
+  // L'aurora si muove piano: 30 immagini al secondo bastano e dimezzano il lavoro.
+  let every = 1000 / 30;
+  let lastDraw = -1e9;
+  const last = new Map<Element, string>();
+  // Controllo automatico: se i primi secondi scattano, si alleggerisce.
+  let prev = 0;
+  let slow = 0;
+  let count = 0;
+  let step = 0;
   const frame = (now: number) => {
     if (!visible) return;
+    if (prev && step < 2) {
+      count++;
+      if (now - prev > 26) slow++;
+      if (count >= 90) {
+        if (slow > 30) {
+          step++;
+          lite();
+          scale = step === 1 ? 0.32 : 0.25;
+          every = step === 1 ? 1000 / 24 : 1000 / 12;
+          resize();
+        } else step = 2;
+        count = slow = 0;
+      }
+    }
+    prev = now;
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
-    draw?.(reduce ? 20 : (now - t0) / 1000, dawn, pointer.x, pointer.y);
+    if (reduce || now - lastDraw >= every) {
+      lastDraw = now;
+      draw?.(reduce ? 20 : (now - t0) / 1000, dawn, pointer.x, pointer.y);
+    }
     for (const { svg, depth } of ridgeEls) {
       const mx = (pointer.x - 0.5) * -40 * depth;
       // Si scende nella valle: le creste vicine salgono e si allargano.
       const sy = p * 160 * depth - dawn * 60 * depth;
       const sc = 1 + p * 0.25 * depth;
-      svg.style.transform = `translate3d(${mx}px,${sy}px,0) scale(${sc.toFixed(3)})`;
+      const tr = `translate3d(${mx.toFixed(1)}px,${sy.toFixed(1)}px,0) scale(${sc.toFixed(3)})`;
+      // Si riscrive solo se cambia, così il browser non ridisegna per niente.
+      if (last.get(svg) !== tr) {
+        last.set(svg, tr);
+        svg.style.transform = tr;
+      }
     }
     if (!reduce) requestAnimationFrame(frame);
   };
+  if (still) {
+    // Cielo fermo: si ridisegna solo quando cambia qualcosa (alba, tema, misure).
+    let queued = false;
+    let lastDawn = -1;
+    const redraw = () => {
+      queued = false;
+      if (Math.abs(dawn - lastDawn) < 0.01 && lastDawn >= 0) return;
+      lastDawn = dawn;
+      draw?.(20, dawn, 0.5, 0.5);
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(redraw);
+      }
+    };
+    addEventListener("scroll", queue, { passive: true });
+    const force = () => {
+      lastDawn = -1;
+      queue();
+    };
+    addEventListener("resize", force);
+    addEventListener("xr-theme", force);
+    force();
+    return;
+  }
+  addEventListener("xr-theme", () => {
+    lastDraw = -1e9;
+  });
   document.addEventListener("visibilitychange", () => {
     visible = !document.hidden;
     if (visible) requestAnimationFrame(frame);
