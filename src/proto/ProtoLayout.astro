@@ -35,6 +35,7 @@ const ogImage = new URL(
   Astro.site,
 ).href;
 const nav = [
+  { label: "Portfolio", href: "/portfolio/" },
   { label: "Chi siamo", href: "/chi-siamo/" },
   { label: "Blog", href: "/blog/" },
   { label: "Contatti", href: "/contatti/" },
@@ -42,9 +43,11 @@ const nav = [
 const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
   s.href.includes("wa.me"),
 )?.href;
-const instagram = CONTACT_CONFIG.socialLinks.find((s) =>
-  s.href.includes("instagram"),
-)?.href;
+// Profili social (Instagram, Facebook, LinkedIn...): il nome è la parte
+// dell'etichetta prima di "·". WhatsApp ha il suo posto a parte.
+const socials = CONTACT_CONFIG.socialLinks
+  .filter((s) => !s.href.includes("wa.me"))
+  .map((s) => ({ name: s.label.split("·")[0]!.trim(), href: s.href }));
 ---
 
 <!doctype html>
@@ -264,15 +267,15 @@ const instagram = CONTACT_CONFIG.socialLinks.find((s) =>
                 WhatsApp
               </a>
             )}
-            {instagram && (
+            {socials.map((s) => (
               <>
                 {" "}
                 ·{" "}
-                <a href={instagram} target="_blank" rel="noopener noreferrer">
-                  Instagram
+                <a href={s.href} target="_blank" rel="noopener noreferrer">
+                  {s.name}
                 </a>
               </>
-            )}
+            ))}
           </p>
         </div>
         <div>
