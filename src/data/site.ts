@@ -149,6 +149,14 @@ export const CONTACT_CONFIG: ContactConfig = {
       href: "https://www.instagram.com/xroradigital",
     },
     {
+      label: "Facebook · XRORA Digital Solutions",
+      href: "https://www.facebook.com/profile.php?id=61596976536185",
+    },
+    {
+      label: "LinkedIn · XRORA Digital Solutions",
+      href: "https://www.linkedin.com/company/xrora-digital-solutions/",
+    },
+    {
       label: "WhatsApp · +39 348 742 9068",
       href: "https://wa.me/393487429068",
     },

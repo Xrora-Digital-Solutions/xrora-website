@@ -104,3 +104,13 @@ export const PORTFOLIO: readonly PortfolioProject[] = [
     example: true,
   },
 ];
+
+/**
+ * Gli esempi si vedono solo nell'anteprima (xrora-prove), mai sul sito
+ * ufficiale. Se non c'è nessun lavoro vero, il Portfolio sul sito ufficiale
+ * resta nascosto (niente voce nel menu, niente pagine).
+ */
+export const SHOW_EXAMPLES = import.meta.env.BASE_URL.includes("xrora-prove");
+export const VISIBLE_PORTFOLIO: readonly PortfolioProject[] = PORTFOLIO.filter(
+  (p) => SHOW_EXAMPLES || !p.example,
+);
