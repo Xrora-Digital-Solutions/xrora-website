@@ -1,7 +1,7 @@
 ---
 import {
-  PORTFOLIO,
   PORTFOLIO_AREAS,
+  VISIBLE_PORTFOLIO as PORTFOLIO,
   type PortfolioArea,
 } from "@/data/portfolio";
 import { SITE } from "@/data/site";
@@ -10,6 +10,9 @@ import Alba from "@/proto/Alba.astro";
 import PageHero from "@/proto/PageHero.astro";
 import ProtoLayout from "@/proto/ProtoLayout.astro";
 import WorkFrame from "@/proto/WorkFrame.astro";
+
+// Nessun lavoro vero ancora: la pagina rimanda alla home.
+if (PORTFOLIO.length === 0) return Astro.redirect(withBase("/"));
 
 const areas = Object.entries(PORTFOLIO_AREAS) as [PortfolioArea, string][];
 const used = areas.filter(([k]) => PORTFOLIO.some((p) => p.area === k));
