@@ -28,12 +28,36 @@ import XroraWord from "@/proto/XroraWord.astro";
         {WEB_DEV_CONTENT.intro}
       </p>
       <ul class="pt-home-list">
-        {WEB_DEV_CONTENT.pillars.map((p) => (
+        {WEB_DEV_CONTENT.pillars.slice(0, 2).map((p) => (
           <li data-rise>
             <h3>{p.title}</h3>
             <p>{p.description}</p>
           </li>
         ))}
+        <li class="pt-home-locked" data-rise>
+          <svg
+            class="pt-home-lock"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect>
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path>
+          </svg>
+          <h3>
+            Software <span class="sr-only">(non ancora disponibile)</span>
+          </h3>
+          <p>
+            Prodotti nostri, pronti da usare. Ci stiamo lavorando: si sbloccano
+            presto.
+          </p>
+        </li>
       </ul>
     </div>
   </section>
