@@ -94,7 +94,8 @@ const arms: string[] = xPaths.x;
       if (!on) return;
       mx += (tx - mx) * 0.06;
       my += (ty - my) * 0.06;
-      const ry = (reduce ? 0 : k * 360 - 20) + mx * 40;
+      // Oscilla piano mentre si scorre, senza fare giri completi.
+      const ry = (reduce ? 0 : -28 + k * 56) + mx * 30;
       const rx = -12 + my * -30 + (reduce ? 0 : Math.sin(k * Math.PI) * 18);
       const tr = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
       if (tr !== lastTr) {

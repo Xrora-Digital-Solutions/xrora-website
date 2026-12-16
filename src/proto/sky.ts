@@ -69,7 +69,11 @@ void main(){
  // Il sole: alto all'inizio, scende verso le montagne mentre arriva la sera.
  vec2 sp=vec2(.78*r.x/r.y,.80-ev*.42);
  float sd=length(q-sp);
- light+=vec3(1.,.86,.62)*(smoothstep(.045,.04,sd)*.55+exp(-sd*sd*60.)*.28);
+ // Sole caldo: disco dorato, alone arancio chiaro intorno.
+ vec3 disc=mix(vec3(1.,.72,.28),vec3(1.,.86,.5),smoothstep(.04,0.,sd));
+ light=mix(light,disc,smoothstep(.045,.038,sd));
+ light=mix(light,vec3(1.,.8,.48),exp(-sd*sd*55.)*.45);
+ light=mix(light,vec3(.99,.9,.75),exp(-sd*sd*8.)*.25);
  light=mix(light,light*vec3(1.,.82,.7),ev*.6);
  gl_FragColor=vec4(mix(night,light,day*(1.-ev)),1.);
 }`;
