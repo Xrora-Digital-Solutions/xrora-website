@@ -6,7 +6,6 @@ import { CONTACT_CONFIG, SITE } from "@/data/site";
 import { withBase } from "@/lib/url";
 import ProtoLayout from "@/proto/ProtoLayout.astro";
 import SocialIcon from "@/proto/SocialIcon.astro";
-import WorkFrame from "@/proto/WorkFrame.astro";
 import XroraWord from "@/proto/XroraWord.astro";
 
 const [sites, apps] = WEB_DEV_CONTENT.pillars;
@@ -16,7 +15,6 @@ const areaBySlug = Object.fromEntries(MARKET_AREAS.map((a) => [a.slug, a]));
 const areas = ["privati", "aziende", "progetti-speciali"]
   .map((s) => areaBySlug[s])
   .filter(Boolean);
-const works = VISIBLE_PORTFOLIO.slice(0, 2);
 const whatsapp = CONTACT_CONFIG.socialLinks.find((l) =>
   l.href.includes("wa.me"),
 )?.href;
@@ -55,6 +53,10 @@ const steps = [
       <XroraWord class="pt-mega-word" />
     </h1>
     <p class="pt-intro-line">Un nuovo orizzonte per il tuo software.</p>
+    <a class="pt-scroll-cue" href="#pt-cosa-t">
+      <span>Scorri</span>
+      <i aria-hidden="true"></i>
+    </a>
   </section>
 
   <section class="pt-sec pt-home" aria-labelledby="pt-cosa-t">
@@ -168,63 +170,6 @@ const steps = [
     </div>
   </section>
 
-  {works.length > 0 && (
-    <section class="pt-sec pt-home" aria-labelledby="pt-lavori-t">
-      <div class="pt-wrap">
-        <div class="pt-home-head">
-          <h2 id="pt-lavori-t" class="pt-h2" data-rise>
-            Lavori <em>recenti</em>
-          </h2>
-          <a class="pt-link" href={withBase("/portfolio/")}>
-            Tutto il portfolio <span aria-hidden="true">→</span>
-          </a>
-        </div>
-        <div class="pt-hworks">
-          {works.map((w, i) => (
-            <article class={`pt-hw ${i % 2 ? "pt-hw-r" : ""}`} data-rise>
-              <a
-                class="pt-hw-pic"
-                href={withBase(`/portfolio/${w.slug}/`)}
-                data-tilt
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                <WorkFrame project={w} />
-              </a>
-              <div class="pt-hw-copy">
-                <p class="pt-hw-client">{w.client}</p>
-                <h3>
-                  <a href={withBase(`/portfolio/${w.slug}/`)}>{w.title}</a>
-                </h3>
-                <p>{w.summary}</p>
-                <ul class="pt-hw-tags">
-                  {w.services.map((sv) => (
-                    <li>{sv}</li>
-                  ))}
-                </ul>
-                <div class="pt-hw-links">
-                  <a class="pt-link" href={withBase(`/portfolio/${w.slug}/`)}>
-                    Com'è fatto <span aria-hidden="true">→</span>
-                  </a>
-                  {w.url && (
-                    <a
-                      class="pt-link pt-link-soft"
-                      href={w.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Sito dal vivo <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
   <section class="pt-sec pt-home" aria-labelledby="pt-come-t">
     <div class="pt-wrap">
       <h2 id="pt-come-t" class="pt-h2" data-rise>
@@ -257,10 +202,10 @@ const steps = [
             d="M0 112 C60 112 80 92 125 92 S300 62 375 62 S560 74 625 74 S820 20 875 20 S960 12 1000 10"
           />
         </svg>
-        <ol class="pt-steps">
+        <ol class="pt-climb-steps">
           {steps.map((st, i) => (
             <li style={`--y:${st.y}px;--i:${i}`}>
-              <span class="pt-step-dot" aria-hidden="true" />
+              <span class="pt-climb-dot" aria-hidden="true" />
               <h3>{st.t}</h3>
               <p>{st.d}</p>
             </li>
