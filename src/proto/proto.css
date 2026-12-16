@@ -3147,63 +3147,6 @@ html:not(.no-veil).is-scrolled .pt-scroll-cue {
   }
 }
 
-/* ---------- Chiusura delle pagine: la X che sorge sopra il titolo ---------- */
-.pt-alba {
-  min-height: 0;
-  align-content: center;
-  padding: clamp(6rem, 16vh, 10rem) var(--pad) clamp(5rem, 14vh, 9rem);
-}
-.pt-alba-x {
-  position: relative;
-  display: grid;
-  width: clamp(4.5rem, 7vw, 6.5rem);
-  aspect-ratio: 1;
-  place-items: center;
-  margin-bottom: clamp(1.6rem, 4vh, 2.6rem);
-}
-.pt-alba-x::before {
-  content: "";
-  position: absolute;
-  inset: -120%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgb(95 220 185 / 30%),
-    rgb(154 134 240 / 14%) 55%,
-    transparent
-  );
-  animation: pt-alba-glow 5s ease-in-out infinite alternate;
-}
-.pt-alba-x svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 0 18px rgb(95 220 185 / 45%))
-    drop-shadow(0 0 40px rgb(154 134 240 / 35%));
-}
-.pt-alba-x.is-in svg {
-  animation: pt-alba-rise 1.4s cubic-bezier(0.2, 0.9, 0.2, 1) both;
-}
-@keyframes pt-alba-rise {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem) scale(0.85);
-  }
-}
-@keyframes pt-alba-glow {
-  to {
-    opacity: 0.6;
-    transform: scale(0.9);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pt-alba-x::before,
-  .pt-alba-x.is-in svg {
-    animation: none;
-  }
-}
-
 /* ---------- Home, a chi ci rivolgiamo: scene più vive ---------- */
 .pt-who-scene::before {
   content: "";
@@ -3348,17 +3291,194 @@ html:not(.no-veil).is-scrolled .pt-scroll-cue {
     transition: none;
   }
 }
-/* La chiusura sta tutta sopra il piede: titolo più compatto e meno vuoto sotto. */
+/* ---------- Chiusura delle pagine: l'alba della X ---------- */
+:root {
+  --horizon: #04060b;
+}
+[data-theme="light"] body[data-still] {
+  --horizon: #eef3f6;
+}
 .pt-alba {
-  padding-bottom: clamp(2.5rem, 6vh, 4rem);
+  min-height: 0;
+  align-content: start;
+  padding: clamp(5rem, 12vh, 8rem) var(--pad) 0;
 }
 .pt-alba h2 {
-  font-size: clamp(2.3rem, 5vw, 4.6rem);
-}
-.pt-alba-x {
-  width: clamp(3.8rem, 5vw, 5rem);
-  margin-bottom: clamp(1.2rem, 3vh, 2rem);
+  font-size: clamp(2.3rem, 5.4vw, 5rem);
 }
 .pt-alba .pt-cta {
   margin-top: 1.8rem;
+}
+/* Il palco dell'alba: largo quanto lo schermo, chiuso sotto da una cresta. */
+.pt-dawn {
+  position: relative;
+  width: calc(100% + 2 * var(--pad));
+  height: clamp(18rem, 50vh, 30rem);
+  margin: clamp(1.5rem, 5vh, 3.5rem) calc(-1 * var(--pad)) 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pt-dawn-x {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: clamp(12rem, 26vw, 23rem);
+  transform: translate(-50%, 70%) scale(0.92);
+  opacity: 0.2;
+  transition:
+    transform 2.8s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 1.6s ease;
+}
+.pt-dawn-x svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 22px rgb(95 220 185 / 55%))
+    drop-shadow(0 0 60px rgb(154 134 240 / 45%));
+}
+.pt-dawn.is-in .pt-dawn-x {
+  transform: translate(-50%, 2%) scale(1);
+  opacity: 1;
+}
+/* Bagliore all'orizzonte */
+.pt-dawn-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -30%;
+  width: min(120vw, 90rem);
+  aspect-ratio: 2.2;
+  transform: translateX(-50%) scale(0.6);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(95 220 185 / 55%),
+    rgb(108 198 212 / 25%) 35%,
+    rgb(154 134 240 / 16%) 60%,
+    transparent
+  );
+  opacity: 0;
+  transition:
+    opacity 2.4s ease 0.3s,
+    transform 3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pt-dawn.is-in .pt-dawn-glow {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+/* Raggi di luce che ruotano piano dietro la X */
+.pt-dawn-rays {
+  position: absolute;
+  left: 50%;
+  bottom: -55%;
+  width: min(150vw, 110rem);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgb(95 220 185 / 34%) 0deg 3deg,
+    transparent 3deg 11deg,
+    rgb(154 134 240 / 26%) 11deg 13deg,
+    transparent 12.5deg 22deg
+  );
+  -webkit-mask-image: radial-gradient(closest-side, #000 8%, transparent 70%);
+  mask-image: radial-gradient(closest-side, #000 8%, transparent 70%);
+  opacity: 0;
+  transition: opacity 3s ease 0.8s;
+  animation: pt-dawn-spin 120s linear infinite;
+}
+.pt-dawn.is-in .pt-dawn-rays {
+  opacity: 1;
+}
+@keyframes pt-dawn-spin {
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+/* Scintille che salgono dall'orizzonte */
+.pt-dawn-sparks i {
+  position: absolute;
+  left: var(--l);
+  bottom: 22%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #dff8ef;
+  box-shadow: 0 0 8px 2px rgb(95 220 185 / 70%);
+  opacity: 0;
+}
+.pt-dawn.is-in .pt-dawn-sparks i {
+  animation: pt-spark 5.6s ease-out var(--d) infinite;
+}
+@keyframes pt-spark {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14rem);
+  }
+}
+/* La cresta davanti: nasconde la parte bassa della X e si unisce al piede */
+.pt-dawn-ridge {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 40%;
+}
+.pt-dawn-ridge path {
+  fill: var(--horizon);
+}
+.pt-dawn-ridge .pt-dawn-rim {
+  fill: none;
+  stroke: url(#pt-dawn-rim-g);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transition: opacity 2s ease 1s;
+}
+.pt-dawn.is-in .pt-dawn-rim {
+  opacity: 1;
+}
+.pt-dawn-ridge .pt-dawn-rim-blur {
+  stroke-width: 10;
+  filter: url(#pt-dawn-blur);
+}
+body:has(.pt-dawn) .pt-foot {
+  background: var(--horizon);
+}
+.pt-lite .pt-dawn-rays,
+.pt-lite .pt-dawn-sparks {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-dawn-x,
+  .pt-dawn-glow,
+  .pt-dawn-rays,
+  .pt-dawn-rim {
+    transition: none;
+  }
+  .pt-dawn-rays,
+  .pt-dawn.is-in .pt-dawn-sparks i {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .pt-dawn {
+    height: 17rem;
+  }
+  .pt-dawn-x {
+    width: 13rem;
+  }
+  .pt-dawn.is-in .pt-dawn-x {
+    transform: translate(-50%, -14%) scale(1);
+  }
+  .pt-dawn-ridge {
+    height: 30%;
+  }
 }

@@ -1,7 +1,7 @@
 ---
 /**
  * Chiusura all'alba: in fondo a ogni pagina il cielo schiarisce e la X
- * sorge sopra il titolo.
+ * sorge da dietro le montagne, come il sole.
  */
 import { CONTACT_CONFIG } from "@/data/site";
 import { withBase } from "@/lib/url";
@@ -19,9 +19,6 @@ const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
 ---
 
 <section class="pt-alba" aria-labelledby="pt-alba-t">
-  <div class="pt-alba-x" aria-hidden="true" data-alba-x>
-    <XMark gradient />
-  </div>
   <h2 id="pt-alba-t" data-rise>
     {line1}
     <br />
@@ -44,6 +41,50 @@ const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
       </a>
     )}
   </div>
+  <div class="pt-dawn" aria-hidden="true" data-alba-x>
+    <div class="pt-dawn-rays"></div>
+    <div class="pt-dawn-glow"></div>
+    <div class="pt-dawn-x">
+      <XMark gradient />
+    </div>
+    <div class="pt-dawn-sparks">
+      <i style="--d:0.0s;--l:38%"></i>
+      <i style="--d:0.7s;--l:46%"></i>
+      <i style="--d:1.4s;--l:53%"></i>
+      <i style="--d:2.1s;--l:58%"></i>
+      <i style="--d:2.8s;--l:43%"></i>
+      <i style="--d:3.5s;--l:62%"></i>
+      <i style="--d:4.2s;--l:50%"></i>
+      <i style="--d:4.9s;--l:35%"></i>
+    </div>
+    <svg
+      class="pt-dawn-ridge"
+      viewBox="0 0 1440 220"
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <linearGradient id="pt-dawn-rim-g" x1="0" x2="1">
+          <stop offset="0" stop-color="#5fdcb9" stop-opacity="0" />
+          <stop offset="0.38" stop-color="#5fdcb9" stop-opacity="0.9" />
+          <stop offset="0.5" stop-color="#e6fff6" stop-opacity="1" />
+          <stop offset="0.62" stop-color="#9a86f0" stop-opacity="0.9" />
+          <stop offset="1" stop-color="#9a86f0" stop-opacity="0" />
+        </linearGradient>
+        <filter id="pt-dawn-blur" x="-5%" y="-50%" width="110%" height="200%">
+          <feGaussianBlur stdDeviation="5" />
+        </filter>
+      </defs>
+      <path d="M0 220 L0 39 L24 50 L48 48 L72 42 L96 56 L120 52 L144 41 L168 60 L192 63 L216 58 L240 55 L264 66 L288 53 L312 70 L336 80 L360 61 L384 76 L408 89 L432 82 L456 74 L480 76 L504 79 L528 79 L552 76 L576 88 L600 81 L624 76 L648 97 L672 93 L696 93 L720 98 L744 102 L768 87 L792 94 L816 96 L840 81 L864 91 L888 101 L912 90 L936 79 L960 81 L984 78 L1008 66 L1032 67 L1056 84 L1080 65 L1104 72 L1128 72 L1152 73 L1176 63 L1200 57 L1224 57 L1248 58 L1272 56 L1296 68 L1320 44 L1344 38 L1368 56 L1392 48 L1416 32 L1440 38 L1440 220 Z" />
+      <path
+        class="pt-dawn-rim pt-dawn-rim-blur"
+        d="M0 39 L24 50 L48 48 L72 42 L96 56 L120 52 L144 41 L168 60 L192 63 L216 58 L240 55 L264 66 L288 53 L312 70 L336 80 L360 61 L384 76 L408 89 L432 82 L456 74 L480 76 L504 79 L528 79 L552 76 L576 88 L600 81 L624 76 L648 97 L672 93 L696 93 L720 98 L744 102 L768 87 L792 94 L816 96 L840 81 L864 91 L888 101 L912 90 L936 79 L960 81 L984 78 L1008 66 L1032 67 L1056 84 L1080 65 L1104 72 L1128 72 L1152 73 L1176 63 L1200 57 L1224 57 L1248 58 L1272 56 L1296 68 L1320 44 L1344 38 L1368 56 L1392 48 L1416 32 L1440 38"
+      />
+      <path
+        class="pt-dawn-rim"
+        d="M0 39 L24 50 L48 48 L72 42 L96 56 L120 52 L144 41 L168 60 L192 63 L216 58 L240 55 L264 66 L288 53 L312 70 L336 80 L360 61 L384 76 L408 89 L432 82 L456 74 L480 76 L504 79 L528 79 L552 76 L576 88 L600 81 L624 76 L648 97 L672 93 L696 93 L720 98 L744 102 L768 87 L792 94 L816 96 L840 81 L864 91 L888 101 L912 90 L936 79 L960 81 L984 78 L1008 66 L1032 67 L1056 84 L1080 65 L1104 72 L1128 72 L1152 73 L1176 63 L1200 57 L1224 57 L1248 58 L1272 56 L1296 68 L1320 44 L1344 38 L1368 56 L1392 48 L1416 32 L1440 38"
+      />
+    </svg>
+  </div>
 </section>
 
 <script>
@@ -58,7 +99,7 @@ const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
             io.disconnect();
           }
         },
-        { threshold: 0.5 },
+        { threshold: 0.35 },
       );
       io.observe(ax);
     }
