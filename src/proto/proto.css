@@ -2888,3 +2888,245 @@ html[data-theme="light"] .pt-top {
   --dd-bg: rgb(255 255 255 / 96%);
   box-shadow: 0 24px 50px -24px rgb(30 50 70 / 30%);
 }
+
+/* ---------- Home: lavori recenti ---------- */
+.pt-home-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.pt-home-head .pt-link {
+  margin-top: 0;
+}
+.pt-hworks {
+  display: grid;
+  gap: clamp(3.5rem, 9vw, 7rem);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+.pt-hw {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.8rem, 5vw, 4.5rem);
+}
+.pt-hw-r .pt-hw-pic {
+  order: 2;
+}
+.pt-hw-pic {
+  display: block;
+  border-radius: 1.2rem;
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 55%);
+  transform: perspective(1100px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition: transform 0.6s var(--ease);
+}
+.pt-hw-pic .pt-frame {
+  border-radius: 1.2rem;
+}
+.pt-hw-pic .pt-frame-img {
+  transition: transform 1.2s var(--ease);
+}
+.pt-hw-pic:hover .pt-frame-img {
+  transform: scale(1.03);
+}
+.pt-hw-client {
+  color: var(--mint);
+  font: 700 0.85rem/1.2 var(--font-heading);
+  letter-spacing: 0.02em;
+}
+.pt-hw-copy h3 {
+  margin-top: 0.5rem;
+  font: 700 clamp(1.7rem, 3.2vw, 2.6rem) / 1.05 var(--font-heading);
+  letter-spacing: -0.035em;
+}
+.pt-hw-copy h3 a {
+  text-decoration: none;
+}
+.pt-hw-copy h3 a:hover {
+  color: var(--mint);
+}
+.pt-hw-copy > p:not(.pt-hw-client) {
+  margin-top: 0.9rem;
+  color: var(--ink-2);
+}
+.pt-hw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+.pt-hw-tags li {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.pt-hw-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6rem;
+}
+.pt-link-soft {
+  color: var(--muted);
+}
+.pt-link-soft:hover {
+  color: var(--ink);
+}
+
+/* ---------- Home: come lavoriamo (il sentiero) ---------- */
+.pt-climb {
+  position: relative;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+.pt-climb-path {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 120px;
+  overflow: visible;
+}
+.pt-climb-path path {
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.pt-climb-ghost {
+  stroke: var(--line);
+  stroke-dasharray: 4 6;
+}
+.pt-climb-line {
+  stroke: url(#pt-climb-g);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.pt-climb.is-in .pt-climb-line {
+  stroke-dashoffset: 0;
+}
+.pt-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pt-steps li {
+  padding-top: calc(var(--y) + 2.2rem);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(0.8rem);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+  transition-delay: calc(0.35s + var(--i) * 0.45s);
+}
+.pt-climb.is-in .pt-steps li {
+  opacity: 1;
+  transform: none;
+}
+.pt-step-dot {
+  position: absolute;
+  top: var(--y);
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: -0.55rem 0 0 -0.55rem;
+  border: 3px solid var(--mint);
+  border-radius: 50%;
+  background: var(--panel-solid);
+  box-shadow: 0 0 0 6px rgb(95 220 185 / 14%);
+}
+.pt-steps li {
+  position: relative;
+}
+.pt-steps li .pt-step-dot {
+  left: 50%;
+}
+.pt-steps li:last-child .pt-step-dot {
+  border-color: #9a86f0;
+  box-shadow: 0 0 0 6px rgb(154 134 240 / 18%);
+}
+.pt-steps h3 {
+  font: 700 clamp(1.25rem, 2vw, 1.55rem) / 1.1 var(--font-heading);
+  letter-spacing: -0.03em;
+}
+.pt-steps p {
+  max-width: 17rem;
+  margin: 0.6rem auto 0;
+  color: var(--ink-2);
+  font-size: 0.98rem;
+}
+@media (max-width: 899px) {
+  .pt-hw {
+    grid-template-columns: 1fr;
+  }
+  .pt-hw-r .pt-hw-pic {
+    order: 0;
+  }
+  .pt-climb-path {
+    display: none;
+  }
+  .pt-steps {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-left: 2.2rem;
+    border-left: 2px dashed var(--line);
+    margin-left: 0.6rem;
+  }
+  .pt-steps li {
+    padding-top: 0;
+    text-align: left;
+  }
+  .pt-steps li .pt-step-dot {
+    top: 0.65rem;
+    left: calc(-2.2rem - 1px);
+  }
+  .pt-steps p {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Home: chiusura ---------- */
+.pt-final {
+  padding-bottom: clamp(6rem, 16vh, 11rem);
+}
+.pt-final-in {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.pt-final .pt-h2 {
+  font-size: clamp(2.6rem, 7vw, 6rem);
+}
+.pt-final .pt-lead {
+  margin-inline: auto;
+}
+.pt-final .pt-btn-ghost .pt-sicon {
+  color: #25d366;
+}
+/* La chiusura della home arriva quando il cielo si fa sera: nel tema chiaro i
+   colori seguono il cielo, come la barra in alto. */
+html[data-theme="light"] .pt-final {
+  --ink: color-mix(in srgb, #0b1220, #eef3f1 calc(var(--dawn) * 100%));
+  --ink-2: color-mix(in srgb, #2b3644, #c9d3d1 calc(var(--dawn) * 100%));
+  --on-ink: color-mix(in srgb, #ffffff, #07060f calc(var(--dawn) * 100%));
+  --ghost-bg: color-mix(
+    in srgb,
+    rgb(255 255 255 / 60%),
+    rgb(255 255 255 / 10%) calc(var(--dawn) * 100%)
+  );
+  --ghost-line: color-mix(
+    in srgb,
+    rgb(11 18 32 / 16%),
+    rgb(238 243 241 / 25%) calc(var(--dawn) * 100%)
+  );
+  color: var(--ink);
+}
