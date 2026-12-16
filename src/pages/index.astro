@@ -231,6 +231,13 @@ const steps = [
               <div class="pt-who-scene" aria-hidden="true">
                 {a!.slug === "privati" && (
                   <div class="pt-phone">
+                    <span class="pt-ph-toast">
+                      <b>✓</b>
+                      <span>
+                        Giulia ha confermato
+                        <em>adesso</em>
+                      </span>
+                    </span>
                     <div class="pt-phone-in">
                       <span class="pt-ph-hero" />
                       <b>Ci sposiamo!</b>
@@ -262,12 +269,25 @@ const steps = [
                 )}
                 {a!.slug === "progetti-speciali" && (
                   <svg class="pt-flow" viewBox="0 0 240 170">
-                    <rect x="14" y="20" width="70" height="40" rx="8" />
-                    <rect x="150" y="20" width="76" height="40" rx="8" />
-                    <rect x="82" y="112" width="76" height="40" rx="8" />
                     <path d="M84 40 H150" />
                     <path d="M188 60 C188 90 158 100 158 120" />
                     <path d="M49 60 C49 95 70 112 82 128" />
+                    <rect x="14" y="20" width="70" height="40" rx="8" />
+                    <rect x="150" y="20" width="76" height="40" rx="8" />
+                    <rect x="82" y="112" width="76" height="40" rx="8" />
+                    <circle class="pt-flow-ic" cx="28" cy="40" r="3.5" />
+                    <text x="55" y="44">
+                      Idea
+                    </text>
+                    <circle class="pt-flow-ic" cx="162" cy="40" r="3.5" />
+                    <text x="193" y="44">
+                      Prova
+                    </text>
+                    <circle class="pt-flow-ic" cx="94" cy="132" r="3.5" />
+                    <text x="124" y="136">
+                      Lancio
+                    </text>
+                    <circle class="pt-flow-dot" r="4" />
                   </svg>
                 )}
               </div>
