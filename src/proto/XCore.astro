@@ -78,9 +78,10 @@ const arms: string[] = xPaths.x;
     );
     const onScroll = () => {
       const r = root.getBoundingClientRect();
+      // Da quando la sezione entra dal basso a quando esce dall'alto.
       k = Math.min(
         1,
-        Math.max(0, -r.top / Math.max(1, r.height - innerHeight)),
+        Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)),
       );
     };
     addEventListener("scroll", onScroll, { passive: true });

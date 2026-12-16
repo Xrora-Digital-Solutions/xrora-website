@@ -1645,14 +1645,14 @@ html:not(.no-veil) .pt-intro-line {
 }
 
 /* ---------- La X in 3D ---------- */
+/* La X non blocca lo scorrimento: la sezione scorre come le altre e la X
+   oscilla mentre attraversa lo schermo. */
 .pt-core {
   position: relative;
-  height: 260vh;
 }
 .pt-core-pin {
-  position: sticky;
-  top: 0;
-  height: 100svh;
+  position: relative;
+  min-height: 100svh;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
