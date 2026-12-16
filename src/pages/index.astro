@@ -2,9 +2,11 @@
 import { WEB_DEV_CONTENT } from "@/data/homepage";
 import { MARKET_AREAS } from "@/data/pages";
 import { VISIBLE_PORTFOLIO } from "@/data/portfolio";
-import { SITE } from "@/data/site";
+import { CONTACT_CONFIG, SITE } from "@/data/site";
 import { withBase } from "@/lib/url";
 import ProtoLayout from "@/proto/ProtoLayout.astro";
+import SocialIcon from "@/proto/SocialIcon.astro";
+import WorkFrame from "@/proto/WorkFrame.astro";
 import XroraWord from "@/proto/XroraWord.astro";
 
 const [sites, apps] = WEB_DEV_CONTENT.pillars;
@@ -14,6 +16,33 @@ const areaBySlug = Object.fromEntries(MARKET_AREAS.map((a) => [a.slug, a]));
 const areas = ["privati", "aziende", "progetti-speciali"]
   .map((s) => areaBySlug[s])
   .filter(Boolean);
+const works = VISIBLE_PORTFOLIO.slice(0, 2);
+const whatsapp = CONTACT_CONFIG.socialLinks.find((l) =>
+  l.href.includes("wa.me"),
+)?.href;
+// Il percorso di lavoro: quattro tappe che salgono verso la cima.
+const steps = [
+  {
+    t: "Ascoltiamo",
+    d: "Ci racconti l'idea, a voce o per scritto. Capiamo cosa ti serve davvero, senza paroloni.",
+    y: 92,
+  },
+  {
+    t: "Disegniamo",
+    d: "Ti mostriamo come sarà prima di costruirlo, e lo sistemiamo insieme finché ti convince.",
+    y: 62,
+  },
+  {
+    t: "Costruiamo",
+    d: "Lo realizziamo veloce, leggero e semplice da usare, anche dal telefono.",
+    y: 74,
+  },
+  {
+    t: "Restiamo",
+    d: "Dopo la consegna ci siamo ancora: modifiche, aggiornamenti e una mano quando serve.",
+    y: 20,
+  },
+];
 ---
 
 <ProtoLayout
@@ -139,6 +168,108 @@ const areas = ["privati", "aziende", "progetti-speciali"]
     </div>
   </section>
 
+  {works.length > 0 && (
+    <section class="pt-sec pt-home" aria-labelledby="pt-lavori-t">
+      <div class="pt-wrap">
+        <div class="pt-home-head">
+          <h2 id="pt-lavori-t" class="pt-h2" data-rise>
+            Lavori <em>recenti</em>
+          </h2>
+          <a class="pt-link" href={withBase("/portfolio/")}>
+            Tutto il portfolio <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="pt-hworks">
+          {works.map((w, i) => (
+            <article class={`pt-hw ${i % 2 ? "pt-hw-r" : ""}`} data-rise>
+              <a
+                class="pt-hw-pic"
+                href={withBase(`/portfolio/${w.slug}/`)}
+                data-tilt
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <WorkFrame project={w} />
+              </a>
+              <div class="pt-hw-copy">
+                <p class="pt-hw-client">{w.client}</p>
+                <h3>
+                  <a href={withBase(`/portfolio/${w.slug}/`)}>{w.title}</a>
+                </h3>
+                <p>{w.summary}</p>
+                <ul class="pt-hw-tags">
+                  {w.services.map((sv) => (
+                    <li>{sv}</li>
+                  ))}
+                </ul>
+                <div class="pt-hw-links">
+                  <a class="pt-link" href={withBase(`/portfolio/${w.slug}/`)}>
+                    Com'è fatto <span aria-hidden="true">→</span>
+                  </a>
+                  {w.url && (
+                    <a
+                      class="pt-link pt-link-soft"
+                      href={w.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Sito dal vivo <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="pt-sec pt-home" aria-labelledby="pt-come-t">
+    <div class="pt-wrap">
+      <h2 id="pt-come-t" class="pt-h2" data-rise>
+        Come <em>lavoriamo</em>
+      </h2>
+      <p class="pt-home-lead" data-rise>
+        Un passo alla volta, sempre insieme a te: dalla prima chiacchierata fino
+        a ben oltre la consegna.
+      </p>
+      <div class="pt-climb" data-trail>
+        <svg
+          class="pt-climb-path"
+          viewBox="0 0 1000 120"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="pt-climb-g" x1="0" x2="1">
+              <stop offset="0" stop-color="var(--mint)" />
+              <stop offset="1" stop-color="#9a86f0" />
+            </linearGradient>
+          </defs>
+          <path
+            class="pt-climb-ghost"
+            d="M0 112 C60 112 80 92 125 92 S300 62 375 62 S560 74 625 74 S820 20 875 20 S960 12 1000 10"
+          />
+          <path
+            class="pt-climb-line"
+            pathLength="1"
+            d="M0 112 C60 112 80 92 125 92 S300 62 375 62 S560 74 625 74 S820 20 875 20 S960 12 1000 10"
+          />
+        </svg>
+        <ol class="pt-steps">
+          {steps.map((st, i) => (
+            <li style={`--y:${st.y}px;--i:${i}`}>
+              <span class="pt-step-dot" aria-hidden="true" />
+              <h3>{st.t}</h3>
+              <p>{st.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section class="pt-sec pt-home" aria-labelledby="pt-chi-t">
     <div class="pt-wrap">
       <h2 id="pt-chi-t" class="pt-h2" data-rise>
@@ -208,6 +339,35 @@ const areas = ["privati", "aziende", "progetti-speciali"]
       </ul>
     </div>
   </section>
+  <section class="pt-sec pt-final" aria-labelledby="pt-final-t">
+    <div class="pt-wrap pt-final-in" data-rise>
+      <h2 id="pt-final-t" class="pt-h2">
+        Hai un'idea?
+        <br />
+        <em>Partiamo da lì.</em>
+      </h2>
+      <p class="pt-lead">
+        Scrivici due righe su quello che ti serve: ti rispondiamo il prima
+        possibile, anche solo per capire insieme da dove cominciare.
+      </p>
+      <div class="pt-cta">
+        <a class="pt-btn" href={withBase("/contatti/")}>
+          Raccontaci la tua idea <span aria-hidden="true">→</span>
+        </a>
+        {whatsapp && (
+          <a
+            class="pt-btn pt-btn-ghost"
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <SocialIcon name="whatsapp" />
+            Scrivici su WhatsApp
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
 </ProtoLayout>
 
 <script>
@@ -215,6 +375,24 @@ const areas = ["privati", "aziende", "progetti-speciali"]
   // riducono le animazioni o il dispositivo è in modalità leggera).
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer: fine)").matches;
+  // Il sentiero di "Come lavoriamo" si disegna quando arriva sullo schermo.
+  const trail = document.querySelector<HTMLElement>("[data-trail]");
+  if (trail) {
+    if (reduce || !("IntersectionObserver" in window)) {
+      trail.classList.add("is-in");
+    } else {
+      const io = new IntersectionObserver(
+        (es) => {
+          if (es.some((e) => e.isIntersecting)) {
+            trail.classList.add("is-in");
+            io.disconnect();
+          }
+        },
+        { threshold: 0.35 },
+      );
+      io.observe(trail);
+    }
+  }
   if (!reduce && fine) {
     document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
