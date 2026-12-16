@@ -1,7 +1,11 @@
 ---
-/** Chiusura all'alba: in fondo a ogni pagina il cielo schiarisce. */
+/**
+ * Chiusura all'alba: in fondo a ogni pagina il cielo schiarisce e la X
+ * sorge sopra il titolo.
+ */
 import { CONTACT_CONFIG } from "@/data/site";
 import { withBase } from "@/lib/url";
+import XMark from "./XMark.astro";
 
 interface Props {
   line1: string;
@@ -15,6 +19,9 @@ const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
 ---
 
 <section class="pt-alba" aria-labelledby="pt-alba-t">
+  <div class="pt-alba-x" aria-hidden="true" data-alba-x>
+    <XMark gradient />
+  </div>
   <h2 id="pt-alba-t" data-rise>
     {line1}
     <br />
@@ -38,3 +45,22 @@ const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
     )}
   </div>
 </section>
+
+<script>
+  const ax = document.querySelector<HTMLElement>("[data-alba-x]");
+  if (ax) {
+    if (!("IntersectionObserver" in window)) ax.classList.add("is-in");
+    else {
+      const io = new IntersectionObserver(
+        (es) => {
+          if (es.some((e) => e.isIntersecting)) {
+            ax.classList.add("is-in");
+            io.disconnect();
+          }
+        },
+        { threshold: 0.5 },
+      );
+      io.observe(ax);
+    }
+  }
+</script>

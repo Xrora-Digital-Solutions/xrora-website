@@ -159,6 +159,7 @@ section[id] {
   will-change: transform;
 }
 .pt-sun {
+  display: none !important;
   position: fixed;
   left: 50%;
   top: 66vh;
@@ -216,11 +217,15 @@ main::before {
   opacity: 0;
   pointer-events: none;
   /* Sfocatura che si dissolve verso il basso: nessun bordo netto sotto la barra. */
-  background: linear-gradient(var(--scrim), transparent);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  -webkit-mask-image: linear-gradient(#000 55%, transparent);
-  mask-image: linear-gradient(#000 55%, transparent);
+  background: linear-gradient(
+    var(--scrim-strong),
+    var(--scrim) 60%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
   transition: opacity 0.4s;
 }
 .is-scrolled .pt-top::before {
@@ -3140,4 +3145,220 @@ html:not(.no-veil).is-scrolled .pt-scroll-cue {
   .pt-scroll-cue {
     display: none;
   }
+}
+
+/* ---------- Chiusura delle pagine: la X che sorge sopra il titolo ---------- */
+.pt-alba {
+  min-height: 0;
+  align-content: center;
+  padding: clamp(6rem, 16vh, 10rem) var(--pad) clamp(5rem, 14vh, 9rem);
+}
+.pt-alba-x {
+  position: relative;
+  display: grid;
+  width: clamp(4.5rem, 7vw, 6.5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  margin-bottom: clamp(1.6rem, 4vh, 2.6rem);
+}
+.pt-alba-x::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(95 220 185 / 30%),
+    rgb(154 134 240 / 14%) 55%,
+    transparent
+  );
+  animation: pt-alba-glow 5s ease-in-out infinite alternate;
+}
+.pt-alba-x svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgb(95 220 185 / 45%))
+    drop-shadow(0 0 40px rgb(154 134 240 / 35%));
+}
+.pt-alba-x.is-in svg {
+  animation: pt-alba-rise 1.4s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+@keyframes pt-alba-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.85);
+  }
+}
+@keyframes pt-alba-glow {
+  to {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-alba-x::before,
+  .pt-alba-x.is-in svg {
+    animation: none;
+  }
+}
+
+/* ---------- Home, a chi ci rivolgiamo: scene più vive ---------- */
+.pt-who-scene::before {
+  content: "";
+  position: absolute;
+  inset: 15% 20% -30%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--scene, var(--mint)) 35%, transparent),
+    transparent
+  );
+  opacity: 0.8;
+  transition: opacity 0.5s;
+}
+.pt-who-card:hover .pt-who-scene::before {
+  opacity: 1;
+}
+.pt-who-privati {
+  --scene: var(--mint);
+}
+.pt-who-aziende {
+  --scene: var(--cyan);
+}
+.pt-who-progetti-speciali {
+  --scene: var(--violet);
+}
+.pt-phone,
+.pt-who-shot,
+.pt-flow {
+  position: relative;
+}
+/* La notifica che arriva sul telefono */
+.pt-ph-toast {
+  position: absolute;
+  right: -5.2rem;
+  top: 2.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.7rem 0.45rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--panel-solid);
+  box-shadow: 0 16px 30px -18px rgb(0 0 0 / 60%);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  transform: translateY(0.4rem);
+  opacity: 0;
+  transition:
+    opacity 0.5s var(--ease) 0.9s,
+    transform 0.5s var(--ease) 0.9s;
+}
+.pt-ph-toast b {
+  display: grid;
+  width: 1.4rem;
+  height: 1.4rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--on-ink);
+}
+.pt-ph-toast em {
+  display: block;
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 500;
+}
+.is-in .pt-ph-toast {
+  opacity: 1;
+  transform: none;
+}
+/* Schema dei progetti speciali: tappe con nome e un punto che le percorre */
+.pt-flow text {
+  fill: var(--ink);
+  stroke: none;
+  font: 600 11px/1 var(--font-heading);
+  text-anchor: middle;
+}
+.pt-flow .pt-flow-ic {
+  fill: var(--violet);
+  stroke: none;
+}
+.pt-flow-dot {
+  fill: var(--mint);
+  stroke: none;
+  filter: drop-shadow(0 0 4px var(--mint));
+  offset-path: path("M84 40 H150 M188 60 C188 90 158 100 158 120");
+  animation: pt-flow-dot 3.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+@keyframes pt-flow-dot {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+/* La freccia in alto a destra, così la card non ha un vuoto in fondo */
+.pt-who-copy {
+  position: relative;
+  padding-right: 4.2rem;
+}
+.pt-who-copy .pt-home-go {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.4rem;
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition:
+    transform 0.4s var(--ease),
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.pt-who-card:hover .pt-home-go,
+.pt-who-card:focus-visible .pt-home-go {
+  border-color: var(--mint);
+  background: var(--mint);
+  color: var(--on-ink);
+  transform: rotate(-45deg);
+}
+@media (max-width: 899px) {
+  .pt-ph-toast {
+    right: -6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-flow-dot {
+    animation: none;
+    offset-distance: 50%;
+  }
+  .pt-ph-toast {
+    transition: none;
+  }
+}
+/* La chiusura sta tutta sopra il piede: titolo più compatto e meno vuoto sotto. */
+.pt-alba {
+  padding-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+.pt-alba h2 {
+  font-size: clamp(2.3rem, 5vw, 4.6rem);
+}
+.pt-alba-x {
+  width: clamp(3.8rem, 5vw, 5rem);
+  margin-bottom: clamp(1.2rem, 3vh, 2rem);
+}
+.pt-alba .pt-cta {
+  margin-top: 1.8rem;
 }
