@@ -3153,57 +3153,6 @@ html:not(.no-veil).is-scrolled .pt-scroll-cue {
   align-content: center;
   padding: clamp(6rem, 16vh, 10rem) var(--pad) clamp(5rem, 14vh, 9rem);
 }
-.pt-alba-x {
-  position: relative;
-  display: grid;
-  width: clamp(4.5rem, 7vw, 6.5rem);
-  aspect-ratio: 1;
-  place-items: center;
-  margin-bottom: clamp(1.6rem, 4vh, 2.6rem);
-}
-.pt-alba-x::before {
-  content: "";
-  position: absolute;
-  inset: -120%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgb(95 220 185 / 30%),
-    rgb(154 134 240 / 14%) 55%,
-    transparent
-  );
-  animation: pt-alba-glow 5s ease-in-out infinite alternate;
-}
-.pt-alba-x svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 0 18px rgb(95 220 185 / 45%))
-    drop-shadow(0 0 40px rgb(154 134 240 / 35%));
-}
-.pt-alba-x.is-in svg {
-  animation: pt-alba-rise 1.4s cubic-bezier(0.2, 0.9, 0.2, 1) both;
-}
-@keyframes pt-alba-rise {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem) scale(0.85);
-  }
-}
-@keyframes pt-alba-glow {
-  to {
-    opacity: 0.6;
-    transform: scale(0.9);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pt-alba-x::before,
-  .pt-alba-x.is-in svg {
-    animation: none;
-  }
-}
-
 /* ---------- Home, a chi ci rivolgiamo: scene più vive ---------- */
 .pt-who-scene::before {
   content: "";
@@ -3354,10 +3303,6 @@ html:not(.no-veil).is-scrolled .pt-scroll-cue {
 }
 .pt-alba h2 {
   font-size: clamp(2.3rem, 5vw, 4.6rem);
-}
-.pt-alba-x {
-  width: clamp(3.8rem, 5vw, 5rem);
-  margin-bottom: clamp(1.2rem, 3vh, 2rem);
 }
 .pt-alba .pt-cta {
   margin-top: 1.8rem;
