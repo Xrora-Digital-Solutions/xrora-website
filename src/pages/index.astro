@@ -1,10 +1,19 @@
 ---
 import { WEB_DEV_CONTENT } from "@/data/homepage";
 import { MARKET_AREAS } from "@/data/pages";
+import { VISIBLE_PORTFOLIO } from "@/data/portfolio";
 import { SITE } from "@/data/site";
 import { withBase } from "@/lib/url";
 import ProtoLayout from "@/proto/ProtoLayout.astro";
 import XroraWord from "@/proto/XroraWord.astro";
+
+const [sites, apps] = WEB_DEV_CONTENT.pillars;
+// Le schermate dei lavori veri del Portfolio diventano le immagini della card.
+const shots = VISIBLE_PORTFOLIO.filter((p) => p.cover).slice(0, 2);
+const areaBySlug = Object.fromEntries(MARKET_AREAS.map((a) => [a.slug, a]));
+const areas = ["privati", "aziende", "progetti-speciali"]
+  .map((s) => areaBySlug[s])
+  .filter(Boolean);
 ---
 
 <ProtoLayout
@@ -27,36 +36,104 @@ import XroraWord from "@/proto/XroraWord.astro";
       <p class="pt-home-lead" data-rise>
         {WEB_DEV_CONTENT.intro}
       </p>
-      <ul class="pt-home-list">
-        {WEB_DEV_CONTENT.pillars.slice(0, 2).map((p) => (
-          <li data-rise>
-            <h3>{p.title}</h3>
-            <p>{p.description}</p>
-          </li>
-        ))}
-        <li class="pt-home-locked" data-rise>
-          <svg
-            class="pt-home-lock"
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect>
-            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path>
-          </svg>
-          <h3>
-            Software <span class="sr-only">(non ancora disponibile)</span>
-          </h3>
-          <p>
-            Prodotti nostri, pronti da usare. Ci stiamo lavorando: si sbloccano
-            presto.
-          </p>
+
+      <ul class="pt-bento">
+        <li class="pt-bento-sites" data-tilt data-rise>
+          <div class="pt-bento-copy">
+            <h3>{sites?.title}</h3>
+            <p>{sites?.description}</p>
+            {shots.length > 0 && (
+              <a class="pt-bento-link" href={withBase("/portfolio/")}>
+                Guarda i lavori <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+          <div class="pt-bento-stack" aria-hidden="true">
+            {shots.map((s, i) => (
+              <figure class={`pt-shot pt-shot-${i + 1}`}>
+                <div class="pt-shot-bar">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <img
+                  src={withBase(`/portfolio/${s.cover}`)}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1280"
+                  height="800"
+                />
+              </figure>
+            ))}
+          </div>
+        </li>
+
+        <li class="pt-bento-apps" data-tilt data-rise>
+          <div class="pt-bento-copy">
+            <h3>{apps?.title}</h3>
+            <p>{apps?.description}</p>
+          </div>
+          <div class="pt-app" aria-hidden="true">
+            <div class="pt-app-top">
+              <span class="pt-app-dot"></span>
+              <span class="pt-app-line" style="--w:40%"></span>
+              <span class="pt-app-pill"></span>
+            </div>
+            <div class="pt-app-kpis">
+              <div>
+                <b>128</b>
+                <i>Ordini</i>
+              </div>
+              <div>
+                <b>94%</b>
+                <i>Puntuali</i>
+              </div>
+              <div>
+                <b>12</b>
+                <i>Oggi</i>
+              </div>
+            </div>
+            <div class="pt-app-chart">
+              {[42, 64, 50, 78, 58, 88, 70, 96].map((h, i) => (
+                <span style={`--h:${h}%;--i:${i}`} />
+              ))}
+            </div>
+            <div class="pt-app-rows">
+              <span style="--w:72%"></span>
+              <span style="--w:54%"></span>
+              <span style="--w:63%"></span>
+            </div>
+          </div>
+        </li>
+
+        <li class="pt-bento-soft" data-rise>
+          <div class="pt-soft-art" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="pt-soft-lock">
+            <svg
+              viewBox="0 0 24 24"
+              width="26"
+              height="26"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect>
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path>
+            </svg>
+            <h3>
+              Software <span class="sr-only">(non ancora disponibile)</span>
+            </h3>
+            <p>Prodotti nostri, pronti da usare. Si sbloccano presto.</p>
+          </div>
         </li>
       </ul>
     </div>
@@ -67,15 +144,64 @@ import XroraWord from "@/proto/XroraWord.astro";
       <h2 id="pt-chi-t" class="pt-h2" data-rise>
         A chi ci rivolgiamo
       </h2>
-      <ul class="pt-home-areas">
-        {MARKET_AREAS.map((a) => (
+      <ul class="pt-who">
+        {areas.map((a) => (
           <li data-rise>
-            <a href={withBase(`/prodotti/${a.slug}/`)}>
-              <h3>{a.title}</h3>
-              <p>{a.description}</p>
-              <span class="pt-home-go" aria-hidden="true">
-                →
-              </span>
+            <a
+              href={withBase(`/prodotti/${a!.slug}/`)}
+              class={`pt-who-card pt-who-${a!.slug}`}
+              data-tilt
+            >
+              <div class="pt-who-scene" aria-hidden="true">
+                {a!.slug === "privati" && (
+                  <div class="pt-phone">
+                    <div class="pt-phone-in">
+                      <span class="pt-ph-hero" />
+                      <b>Ci sposiamo!</b>
+                      <i>21 giugno · Aci Castello</i>
+                      <span class="pt-ph-btn">Conferma presenza</span>
+                      <span class="pt-ph-line" style="--w:70%" />
+                      <span class="pt-ph-line" style="--w:52%" />
+                    </div>
+                  </div>
+                )}
+                {a!.slug === "aziende" && shots[0] && (
+                  <figure class="pt-who-shot">
+                    <div class="pt-shot-bar">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <img
+                      src={withBase(
+                        `/portfolio/${shots[1]?.cover ?? shots[0].cover}`,
+                      )}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width="1280"
+                      height="800"
+                    />
+                  </figure>
+                )}
+                {a!.slug === "progetti-speciali" && (
+                  <svg class="pt-flow" viewBox="0 0 240 170">
+                    <rect x="14" y="20" width="70" height="40" rx="8" />
+                    <rect x="150" y="20" width="76" height="40" rx="8" />
+                    <rect x="82" y="112" width="76" height="40" rx="8" />
+                    <path d="M84 40 H150" />
+                    <path d="M188 60 C188 90 158 100 158 120" />
+                    <path d="M49 60 C49 95 70 112 82 128" />
+                  </svg>
+                )}
+              </div>
+              <div class="pt-who-copy">
+                <h3>{a!.title}</h3>
+                <p>{a!.description}</p>
+                <span class="pt-home-go" aria-hidden="true">
+                  →
+                </span>
+              </div>
             </a>
           </li>
         ))}
@@ -83,3 +209,26 @@ import XroraWord from "@/proto/XroraWord.astro";
     </div>
   </section>
 </ProtoLayout>
+
+<script>
+  // Inclinazione leggera che segue il puntatore (solo mouse, niente se si
+  // riducono le animazioni o il dispositivo è in modalità leggera).
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(pointer: fine)").matches;
+  if (!reduce && fine) {
+    document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        if (document.documentElement.classList.contains("pt-lite")) return;
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty("--rx", `${(-y * 4).toFixed(2)}deg`);
+        el.style.setProperty("--ry", `${(x * 6).toFixed(2)}deg`);
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.removeProperty("--rx");
+        el.style.removeProperty("--ry");
+      });
+    });
+  }
+</script>
