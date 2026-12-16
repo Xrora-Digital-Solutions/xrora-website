@@ -1219,8 +1219,41 @@ main::before {
 }
 .pt-post-art {
   aspect-ratio: 16 / 10;
-  background: var(--glass);
   position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      55% 75% at var(--ax, 40%) 18%,
+      hsl(var(--hue, 160) 70% 62% / 55%),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 60% at calc(100% - var(--ax, 40%)) 10%,
+      hsl(calc(var(--hue, 160) + 90) 65% 66% / 35%),
+      transparent 70%
+    ),
+    var(--glass);
+}
+.pt-post-art::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 58%;
+  background: var(--r2);
+  opacity: 0.75;
+  clip-path: polygon(
+    0 55%,
+    12% 35%,
+    22% 48%,
+    35% 18%,
+    48% 40%,
+    63% 10%,
+    78% 38%,
+    90% 24%,
+    100% 40%,
+    100% 100%,
+    0 100%
+  );
 }
 .pt-post-art::after {
   content: "";
@@ -2889,95 +2922,6 @@ html[data-theme="light"] .pt-top {
   box-shadow: 0 24px 50px -24px rgb(30 50 70 / 30%);
 }
 
-/* ---------- Home: lavori recenti ---------- */
-.pt-home-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-}
-.pt-home-head .pt-link {
-  margin-top: 0;
-}
-.pt-hworks {
-  display: grid;
-  gap: clamp(3.5rem, 9vw, 7rem);
-  margin-top: clamp(2.5rem, 6vw, 4.5rem);
-}
-.pt-hw {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1.8rem, 5vw, 4.5rem);
-}
-.pt-hw-r .pt-hw-pic {
-  order: 2;
-}
-.pt-hw-pic {
-  display: block;
-  border-radius: 1.2rem;
-  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 55%);
-  transform: perspective(1100px) rotateX(var(--rx, 0deg))
-    rotateY(var(--ry, 0deg));
-  transition: transform 0.6s var(--ease);
-}
-.pt-hw-pic .pt-frame {
-  border-radius: 1.2rem;
-}
-.pt-hw-pic .pt-frame-img {
-  transition: transform 1.2s var(--ease);
-}
-.pt-hw-pic:hover .pt-frame-img {
-  transform: scale(1.03);
-}
-.pt-hw-client {
-  color: var(--mint);
-  font: 700 0.85rem/1.2 var(--font-heading);
-  letter-spacing: 0.02em;
-}
-.pt-hw-copy h3 {
-  margin-top: 0.5rem;
-  font: 700 clamp(1.7rem, 3.2vw, 2.6rem) / 1.05 var(--font-heading);
-  letter-spacing: -0.035em;
-}
-.pt-hw-copy h3 a {
-  text-decoration: none;
-}
-.pt-hw-copy h3 a:hover {
-  color: var(--mint);
-}
-.pt-hw-copy > p:not(.pt-hw-client) {
-  margin-top: 0.9rem;
-  color: var(--ink-2);
-}
-.pt-hw-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 1.1rem;
-  padding: 0;
-  list-style: none;
-}
-.pt-hw-tags li {
-  padding: 0.3rem 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-.pt-hw-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.6rem;
-}
-.pt-link-soft {
-  color: var(--muted);
-}
-.pt-link-soft:hover {
-  color: var(--ink);
-}
-
 /* ---------- Home: come lavoriamo (il sentiero) ---------- */
 .pt-climb {
   position: relative;
@@ -3010,7 +2954,7 @@ html[data-theme="light"] .pt-top {
 .pt-climb.is-in .pt-climb-line {
   stroke-dashoffset: 0;
 }
-.pt-steps {
+.pt-climb-steps {
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3019,7 +2963,7 @@ html[data-theme="light"] .pt-top {
   padding: 0;
   list-style: none;
 }
-.pt-steps li {
+.pt-climb-steps li {
   padding-top: calc(var(--y) + 2.2rem);
   text-align: center;
   opacity: 0;
@@ -3029,11 +2973,11 @@ html[data-theme="light"] .pt-top {
     transform 0.7s var(--ease);
   transition-delay: calc(0.35s + var(--i) * 0.45s);
 }
-.pt-climb.is-in .pt-steps li {
+.pt-climb.is-in .pt-climb-steps li {
   opacity: 1;
   transform: none;
 }
-.pt-step-dot {
+.pt-climb-dot {
   position: absolute;
   top: var(--y);
   width: 1.1rem;
@@ -3044,52 +2988,46 @@ html[data-theme="light"] .pt-top {
   background: var(--panel-solid);
   box-shadow: 0 0 0 6px rgb(95 220 185 / 14%);
 }
-.pt-steps li {
+.pt-climb-steps li {
   position: relative;
 }
-.pt-steps li .pt-step-dot {
+.pt-climb-steps li .pt-climb-dot {
   left: 50%;
 }
-.pt-steps li:last-child .pt-step-dot {
+.pt-climb-steps li:last-child .pt-climb-dot {
   border-color: #9a86f0;
   box-shadow: 0 0 0 6px rgb(154 134 240 / 18%);
 }
-.pt-steps h3 {
+.pt-climb-steps h3 {
   font: 700 clamp(1.25rem, 2vw, 1.55rem) / 1.1 var(--font-heading);
   letter-spacing: -0.03em;
 }
-.pt-steps p {
+.pt-climb-steps p {
   max-width: 17rem;
   margin: 0.6rem auto 0;
   color: var(--ink-2);
   font-size: 0.98rem;
 }
 @media (max-width: 899px) {
-  .pt-hw {
-    grid-template-columns: 1fr;
-  }
-  .pt-hw-r .pt-hw-pic {
-    order: 0;
-  }
   .pt-climb-path {
     display: none;
   }
-  .pt-steps {
+  .pt-climb-steps {
     grid-template-columns: 1fr;
     gap: 2rem;
     padding-left: 2.2rem;
     border-left: 2px dashed var(--line);
     margin-left: 0.6rem;
   }
-  .pt-steps li {
+  .pt-climb-steps li {
     padding-top: 0;
     text-align: left;
   }
-  .pt-steps li .pt-step-dot {
+  .pt-climb-steps li .pt-climb-dot {
     top: 0.65rem;
     left: calc(-2.2rem - 1px);
   }
-  .pt-steps p {
+  .pt-climb-steps p {
     margin-left: 0;
   }
 }
@@ -3129,4 +3067,77 @@ html[data-theme="light"] .pt-final {
     rgb(238 243 241 / 25%) calc(var(--dawn) * 100%)
   );
   color: var(--ink);
+}
+
+/* Invito a scorrere in fondo all'apertura: sparisce appena si scorre. */
+.pt-intro {
+  position: relative;
+}
+.pt-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.5rem, 5vh, 3rem);
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  min-width: 2.75rem;
+  padding: 0.4rem;
+  color: var(--ink);
+  font: 600 0.8rem/1 var(--font-heading);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  transition: opacity 0.4s;
+}
+.pt-scroll-cue i {
+  position: relative;
+  width: 1px;
+  height: 2.6rem;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 25%, transparent);
+}
+.pt-scroll-cue i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mint);
+  animation: pt-cue 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes pt-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+.is-scrolled .pt-scroll-cue {
+  opacity: 0;
+  pointer-events: none;
+}
+html:not(.no-veil) .pt-scroll-cue {
+  opacity: 0;
+  animation: pt-cue-in 0.8s 2.6s forwards;
+}
+html:not(.no-veil).is-scrolled .pt-scroll-cue {
+  animation: none;
+}
+@keyframes pt-cue-in {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-scroll-cue i::after {
+    animation: none;
+    transform: none;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .pt-scroll-cue {
+    display: none;
+  }
 }
