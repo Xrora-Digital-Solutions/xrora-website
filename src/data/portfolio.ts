@@ -16,7 +16,7 @@ export interface PortfolioProject {
   readonly title: string;
   readonly client: string;
   readonly area: PortfolioArea;
-  readonly year: string;
+  readonly year?: string;
   /** Tipo di lavoro, es. "Sito aziendale". */
   readonly kind: string;
   /** Una o due righe per la card. */
@@ -26,9 +26,11 @@ export interface PortfolioProject {
   readonly cover?: string;
   /** Indirizzo del lavoro online, se c'è. */
   readonly url?: string;
-  readonly context: string;
+  /** Com'era prima (facoltativo: se manca, la sezione non compare). */
+  readonly context?: string;
   readonly work: readonly string[];
-  readonly result: string;
+  /** Cosa è cambiato (facoltativo). */
+  readonly result?: string;
   /** Segnaposto da sostituire con un lavoro vero. */
   readonly example?: boolean;
 }
@@ -41,67 +43,41 @@ export const PORTFOLIO_AREAS: Record<PortfolioArea, string> = {
 
 export const PORTFOLIO: readonly PortfolioProject[] = [
   {
-    slug: "esempio-studio-tecnico",
-    title: "Il sito di uno studio tecnico",
-    client: "Studio di esempio",
+    slug: "salvo-nicolosi",
+    title: "Salvo Nicolosi Photography",
+    client: "Salvo Nicolosi, fotografo",
     area: "aziende",
     year: "2026",
-    kind: "Sito aziendale",
+    kind: "Sito vetrina",
     summary:
-      "Un sito chiaro per presentare servizi e lavori, con una richiesta di preventivo semplice da compilare.",
-    services: ["Sito aziendale", "Testi", "Modulo contatti"],
-    context:
-      "Lo studio aveva un sito datato, difficile da aggiornare e quasi invisibile da telefono. I clienti chiamavano per chiedere cose che avrebbero potuto trovare online.",
+      "Il sito di un fotografo per eventi in Sicilia: matrimoni, feste private ed eventi pubblici, con i lavori in primo piano e la richiesta di preventivo.",
+    services: ["Sito vetrina", "Design", "Sviluppo"],
+    cover: "salvo-nicolosi.jpg",
+    url: "https://www.salvonicolosiph.it/",
     work: [
-      "Abbiamo riordinato i servizi in poche pagine, una per tipo di cliente.",
-      "Abbiamo costruito un modulo di preventivo con le domande giuste, così le richieste arrivano complete.",
-      "Il sito si aggiorna da un pannello semplice, senza dover chiamare nessuno.",
+      "I lavori in evidenza scorrono in un carosello nella pagina principale, con il portfolio completo in una pagina dedicata.",
+      "I servizi sono divisi tra eventi privati (matrimoni, compleanni, lauree, battesimi) ed eventi pubblici (festival, spettacoli, pubblicità).",
+      "Richiesta di preventivo e collegamenti a Instagram, Facebook, LinkedIn e WhatsApp.",
+      "Banner dei cookie con la scelta del visitatore e pagine di privacy e cookie.",
     ],
-    result:
-      "Meno telefonate per informazioni di base e richieste di preventivo più precise.",
-    example: true,
   },
   {
-    slug: "esempio-pagina-evento",
-    title: "Una pagina per un matrimonio",
-    client: "Cliente privato",
-    area: "privati",
-    year: "2026",
-    kind: "Pagina evento",
+    slug: "agata-beauty",
+    title: "Agata Beauty",
+    client: "Agata, makeup artist",
+    area: "aziende",
+    kind: "Sito vetrina",
     summary:
-      "Programma, luoghi, conferma di presenza e foto in un'unica pagina da condividere con gli invitati.",
-    services: ["Pagina evento", "Conferma presenza", "Galleria foto"],
-    context:
-      "Gli sposi volevano evitare decine di messaggi con le stesse domande: orari, indirizzi, parcheggio, cosa indossare.",
+      "Il sito di una makeup artist per spose, eventi e shooting: servizi con i prezzi di partenza, lavori, recensioni e contatto diretto su Instagram.",
+    services: ["Sito vetrina", "Design", "Sviluppo"],
+    cover: "agata-makeup-beauty.jpg",
+    url: "https://agatamakeupbeauty1.github.io/agata-makeup-beauty/",
     work: [
-      "Una sola pagina con programma, mappe e informazioni pratiche.",
-      "Un modulo per confermare la presenza e indicare intolleranze o esigenze.",
-      "Dopo l'evento, la stessa pagina è diventata la galleria delle foto.",
+      "Servizi presentati con i prezzi di partenza: trucco sposa, eventi e servizi editoriali.",
+      "Una sezione con i lavori e le recensioni delle clienti.",
+      "Domande frequenti su tempi, prova trucco e trasferte.",
+      "Contatto con un messaggio diretto su Instagram, da ogni pagina.",
     ],
-    result:
-      "Le conferme sono arrivate in ordine in un unico elenco, senza rincorrere nessuno.",
-    example: true,
-  },
-  {
-    slug: "esempio-prototipo-prenotazioni",
-    title: "Un prototipo per le prenotazioni",
-    client: "Progetto di esempio",
-    area: "progetti-speciali",
-    year: "2026",
-    kind: "Prototipo",
-    summary:
-      "Una prima versione funzionante per provare l'idea con utenti veri prima di investire nello sviluppo completo.",
-    services: ["Prototipo", "Design dell'interfaccia", "Test con utenti"],
-    context:
-      "L'idea era chiara, ma non si sapeva se le persone l'avrebbero usata davvero. Serviva qualcosa da far provare, in fretta.",
-    work: [
-      "Abbiamo scelto il percorso più importante e costruito solo quello.",
-      "Lo abbiamo fatto provare a un piccolo gruppo di persone e raccolto i commenti.",
-      "Abbiamo corretto il percorso in base a quello che è emerso.",
-    ],
-    result:
-      "Una base concreta da mostrare a soci e investitori, con dati veri sull'uso.",
-    example: true,
   },
 ];
 
