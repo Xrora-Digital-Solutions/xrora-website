@@ -11,7 +11,7 @@
     "astro": "astro",
     "check": "astro check",
     "format": "prettier --write .",
-    "format:check": "prettier --write src/pages/contatti.astro && printf '__CONTACT_BASE64_BEGIN__' && base64 -w0 src/pages/contatti.astro && printf '__CONTACT_BASE64_END__\\\\n'",
+    "format:check": "prettier --check .",
     "test:e2e": "playwright test"
   },
   "dependencies": {
