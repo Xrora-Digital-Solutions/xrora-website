@@ -26,7 +26,7 @@ const used = areas.filter(([k]) => PORTFOLIO.some((p) => p.area === k));
   <PageHero
     title="Portfolio"
     accent="i lavori che parlano per noi."
-    intro="Siti, applicazioni e progetti che abbiamo costruito. Per ognuno raccontiamo da dove siamo partiti, cosa abbiamo fatto e cosa è cambiato."
+    intro="Siti e progetti che abbiamo costruito per i nostri clienti. Per ognuno trovi cosa abbiamo fatto e il link per vederlo dal vivo."
   />
 
   <section class="pt-sec" style="padding-top:0" aria-label="Lavori">
@@ -62,7 +62,8 @@ const used = areas.filter(([k]) => PORTFOLIO.some((p) => p.area === k));
               <WorkFrame project={p} />
               <div class="pt-work-copy">
                 <p class="pt-meta">
-                  {PORTFOLIO_AREAS[p.area]} · {p.kind} · {p.year}
+                  {PORTFOLIO_AREAS[p.area]} · {p.kind}
+                  {p.year && ` · ${p.year}`}
                   {p.example && <span class="pt-work-tag">Esempio</span>}
                 </p>
                 <h2>{p.title}</h2>

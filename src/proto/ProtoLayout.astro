@@ -1,4 +1,6 @@
 ---
+import SocialIcon from "./SocialIcon.astro";
+import { iconFor } from "./social";
 import { VISIBLE_PORTFOLIO } from "@/data/portfolio";
 /**
  * Layout del prototipo 2: cielo con aurora, montagne e alba su ogni pagina.
@@ -264,22 +266,35 @@ const socials = CONTACT_CONFIG.socialLinks
                 {CONTACT_CONFIG.email}
               </a>
             )}
-            <br />
+          </p>
+          <ul class="pt-foot-social">
             {whatsapp && (
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                WhatsApp
-              </a>
+              <li>
+                <a
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  title="WhatsApp"
+                >
+                  <SocialIcon name="whatsapp" size={20} />
+                </a>
+              </li>
             )}
             {socials.map((s) => (
-              <>
-                {" "}
-                ·{" "}
-                <a href={s.href} target="_blank" rel="noopener noreferrer">
-                  {s.name}
+              <li>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.name}
+                  title={s.name}
+                >
+                  <SocialIcon name={iconFor(s.href)} size={20} />
                 </a>
-              </>
+              </li>
             ))}
-          </p>
+          </ul>
         </div>
         <div>
           <h2>Note legali</h2>

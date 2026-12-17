@@ -34,7 +34,7 @@ const FS = `precision mediump float;
 #ifndef OCT
 #define OCT 5
 #endif
-uniform vec2 r;uniform float t;uniform float dawn;uniform vec2 m;uniform float k;uniform float day;
+uniform vec2 r;uniform float t;uniform float dawn;uniform vec2 m;uniform float k;uniform float day;uniform float calm;
 uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -59,17 +59,23 @@ void main(){
               mix(vec3(.98,.62,.42),vec3(.07,.12,.28),smoothstep(.25,.95,uv.y)),dw);
  vec2 cell=floor(q*420.);
  float st=step(.9965,h(cell))*smoothstep(.35,.9,uv.y)*(.6+.4*sin(t*2.+h(cell)*40.));
- sky+=st*(1.-dw)*.9;
+ sky+=st*(1.-dw)*.9*(1.-calm*.7);
  vec3 a=curtain(q,0.,.05,c1,.52)+curtain(q,3.7,.035,c2,.60)*.7+curtain(q,8.1,.028,c3,.70)*.6;
  a*=k*(1.-dw*.85)*smoothstep(.32,.5,uv.y)*smoothstep(1.05,.78,uv.y);
+ // Mentre si legge l'aurora si quieta: resta un cielo scuro e pulito.
+ a*=1.-calm*.82;
  vec3 col=sky+a*.7;
- col+=vec3(.12,.3,.3)*exp(-pow((uv.y-.34)*7.,2.))*(.35+dw*.6);
+ col+=vec3(.12,.3,.3)*exp(-pow((uv.y-.34)*7.,2.))*(.35*(1.-calm*.75)+dw*.6);
  vec3 night=1.-exp(-col*1.35);
  vec3 light=mix(vec3(.97,.96,.93),vec3(.74,.85,.94),smoothstep(.3,1.,uv.y));
  // Il sole: alto all'inizio, scende verso le montagne mentre arriva la sera.
  vec2 sp=vec2(.78*r.x/r.y,.80-ev*.42);
  float sd=length(q-sp);
- light+=vec3(1.,.86,.62)*(smoothstep(.045,.04,sd)*.55+exp(-sd*sd*60.)*.28);
+ // Sole caldo: disco dorato, alone arancio chiaro intorno.
+ vec3 disc=mix(vec3(1.,.72,.28),vec3(1.,.86,.5),smoothstep(.04,0.,sd));
+ light=mix(light,disc,smoothstep(.045,.038,sd));
+ light=mix(light,vec3(1.,.8,.48),exp(-sd*sd*55.)*.45);
+ light=mix(light,vec3(.99,.9,.75),exp(-sd*sd*8.)*.25);
  light=mix(light,light*vec3(1.,.82,.7),ev*.6);
  gl_FragColor=vec4(mix(night,light,day*(1.-ev)),1.);
 }`;
@@ -82,6 +88,8 @@ export function initSky() {
   if (!canvas || !ridges) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const palette = PALETTES[body.dataset.sky ?? "mint"] ?? PALETTES.mint!;
+  // Quanto si sta leggendo: 0 in cima, 1 dopo un po' di scorrimento.
+  let calm = 0;
   // Fuori dalla home il cielo è fermo e più tenue: richiama la home senza
   // ripeterla, e non lavora mentre si legge.
   const still = body.hasAttribute("data-still");
@@ -141,13 +149,14 @@ export function initSky() {
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const u = (n: string) => gl.getUniformLocation(prog, n);
-      const [uR, uT, uD, uM, uK, uDay] = [
+      const [uR, uT, uD, uM, uK, uDay, uCalm] = [
         "r",
         "t",
         "dawn",
         "m",
         "k",
         "day",
+        "calm",
       ].map(u);
       ["c1", "c2", "c3"].forEach((n, i) => gl.uniform3fv(u(n), palette[i]!));
       gl.uniform1f(uK, intensity);
@@ -167,6 +176,7 @@ export function initSky() {
         gl.uniform1f(uD, dawn);
         gl.uniform2f(uM, mx, my);
         gl.uniform1f(uDay, isDay());
+        gl.uniform1f(uCalm, calm);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
     }
@@ -247,6 +257,7 @@ export function initSky() {
     // Tema chiaro: il viaggio dal sole all'aurora è solo della home; le altre
     // pagine restano di giorno.
     if (still && isDay()) dawn = 0;
+    calm = clamp(scrollY / (innerHeight * 0.7)) * (1 - dawn);
     const ps = p.toFixed(3);
     const ds = dawn.toFixed(3);
     if (ps !== lastP) root.style.setProperty("--p", (lastP = ps));
@@ -312,8 +323,9 @@ export function initSky() {
     let lastDawn = -1;
     const redraw = () => {
       queued = false;
-      if (Math.abs(dawn - lastDawn) < 0.01 && lastDawn >= 0) return;
-      lastDawn = dawn;
+      const key = dawn + calm * 7;
+      if (Math.abs(key - lastDawn) < 0.01 && lastDawn >= 0) return;
+      lastDawn = key;
       draw?.(20, dawn, 0.5, 0.5);
     };
     const queue = () => {

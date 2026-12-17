@@ -57,10 +57,12 @@ const others = PORTFOLIO.filter((o) => o.slug !== p.slug).slice(0, 2);
             </a>
           </dd>
         </div>
-        <div>
-          <dt>Anno</dt>
-          <dd>{p.year}</dd>
-        </div>
+        {p.year && (
+          <div>
+            <dt>Anno</dt>
+            <dd>{p.year}</dd>
+          </div>
+        )}
         <div>
           <dt>Cosa abbiamo fatto</dt>
           <dd>{p.services.join(" · ")}</dd>
@@ -81,10 +83,12 @@ const others = PORTFOLIO.filter((o) => o.slug !== p.slug).slice(0, 2);
 
   <section class="pt-sec pt-case" aria-label="Il progetto">
     <div class="pt-wrap pt-case-grid">
-      <div class="pt-case-block" data-rise>
-        <h2>Il punto di partenza</h2>
-        <p>{p.context}</p>
-      </div>
+      {p.context && (
+        <div class="pt-case-block" data-rise>
+          <h2>Il punto di partenza</h2>
+          <p>{p.context}</p>
+        </div>
+      )}
       <div class="pt-case-block" data-rise>
         <h2>Cosa abbiamo fatto</h2>
         <ul>
@@ -93,10 +97,12 @@ const others = PORTFOLIO.filter((o) => o.slug !== p.slug).slice(0, 2);
           ))}
         </ul>
       </div>
-      <div class="pt-case-block pt-case-result" data-rise>
-        <h2>Il risultato</h2>
-        <p>{p.result}</p>
-      </div>
+      {p.result && (
+        <div class="pt-case-block pt-case-result" data-rise>
+          <h2>Il risultato</h2>
+          <p>{p.result}</p>
+        </div>
+      )}
     </div>
   </section>
 

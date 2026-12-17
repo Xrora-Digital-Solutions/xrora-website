@@ -1,4 +1,6 @@
 ---
+import SocialIcon from "@/proto/SocialIcon.astro";
+import { iconFor } from "@/proto/social";
 import ContactForm from "@/components/pages/ContactForm.astro";
 import { CONTACT_PAGE } from "@/data/pages";
 import { CONTACT_CONFIG, SITE } from "@/data/site";
@@ -39,7 +41,10 @@ const mapSrc = a
       <div class="pt-channels">
         {CONTACT_CONFIG.email && (
           <div class="pt-channel pt-glass">
-            <span>{c.email.title}</span>
+            <span class="pt-ch-label">
+              <SocialIcon name="mail" />
+              {c.email.title}
+            </span>
             <a href={`mailto:${CONTACT_CONFIG.email}`}>
               <strong>{CONTACT_CONFIG.email}</strong>
             </a>
@@ -61,7 +66,10 @@ const mapSrc = a
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>{c.whatsapp.title}</span>
+            <span class="pt-ch-label">
+              <SocialIcon name="whatsapp" />
+              {c.whatsapp.title}
+            </span>
             <strong>{after(whatsapp.label)}</strong>
             <em>{c.whatsapp.action} ↗</em>
           </a>
@@ -73,7 +81,10 @@ const mapSrc = a
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>{s.label.split("·")[0]!.trim()}</span>
+            <span class="pt-ch-label">
+              <SocialIcon name={iconFor(s.href)} />
+              {s.label.split("·")[0]!.trim()}
+            </span>
             <strong>{after(s.label)}</strong>
             <em>{c.instagram.action} ↗</em>
           </a>
