@@ -1,7 +1,8 @@
 /**
  * Assistente del sito: cerca parole chiave nel messaggio e risponde con i
- * contenuti del sito. Nessun dato lascia il browser; la conversazione resta
- * solo in questa scheda (sessionStorage).
+ * contenuti del sito. Nessun dato lascia il browser. La conversazione segue
+ * chi passa da una pagina all'altra del sito (sessionStorage), ma riparte da
+ * zero se si ricarica la pagina o si preme "Nuova conversazione".
  */
 interface Link {
   label: string;
@@ -63,6 +64,19 @@ function load(): Msg[] {
     return [];
   }
 }
+function clear() {
+  try {
+    sessionStorage.removeItem(KEY);
+  } catch {
+    /* niente da cancellare */
+  }
+}
+/** true se la pagina è stata ricaricata (F5, ricarica forzata). */
+function reloaded() {
+  const nav = performance.getEntriesByType("navigation")[0] as
+    PerformanceNavigationTiming | undefined;
+  return nav?.type === "reload";
+}
 function save(msgs: Msg[]) {
   try {
     sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-40)));
@@ -84,6 +98,7 @@ export function initBot() {
   const chips = root.querySelector<HTMLElement>("[data-bot-chips]")!;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  if (reloaded()) clear();
   let msgs = load();
   let busy = false;
 
@@ -184,7 +199,20 @@ export function initBot() {
     }
   };
 
+  // Nuova conversazione: cancella tutto e riparte dal saluto.
+  const restart = () => {
+    if (busy) return;
+    msgs = [];
+    clear();
+    log.replaceChildren();
+    push({ from: "bot", text: data.hello });
+    chips.hidden = false;
+    input.value = "";
+    input.focus();
+  };
+
   toggle.addEventListener("click", () => open(Boolean(panel.hidden)));
+  root.querySelector("[data-bot-reset]")?.addEventListener("click", restart);
   root
     .querySelector("[data-bot-close]")
     ?.addEventListener("click", () => open(false));
