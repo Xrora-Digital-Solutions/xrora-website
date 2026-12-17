@@ -1,0 +1,40 @@
+name: Temporary contact formatter
+
+on:
+  push:
+    branches:
+      - contatti-redesign-2026-12-17
+
+permissions:
+  contents: write
+
+jobs:
+  format-contact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: contatti-redesign-2026-12-17
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Format contact page
+        run: npx prettier --write src/pages/contatti.astro
+
+      - name: Commit formatted page
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/pages/contatti.astro
+            git commit -m "Format contact page with Prettier"
+            git push origin HEAD:contatti-redesign-2026-12-17
+          fi
