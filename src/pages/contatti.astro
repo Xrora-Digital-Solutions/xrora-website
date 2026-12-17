@@ -4,216 +4,857 @@ import { iconFor } from "@/proto/social";
 import ContactForm from "@/components/pages/ContactForm.astro";
 import { CONTACT_PAGE } from "@/data/pages";
 import { CONTACT_CONFIG, SITE } from "@/data/site";
-import PageHero from "@/proto/PageHero.astro";
 import ProtoLayout from "@/proto/ProtoLayout.astro";
 
 const c = CONTACT_PAGE.channels;
-const whatsapp = CONTACT_CONFIG.socialLinks.find((s) =>
-  s.href.includes("wa.me"),
+const whatsapp = CONTACT_CONFIG.socialLinks.find((item) =>
+  item.href.includes("wa.me"),
 );
-// Tutti i profili social tranne WhatsApp, che ha la sua card.
 const socials = CONTACT_CONFIG.socialLinks.filter(
-  (s) => !s.href.includes("wa.me"),
+  (item) => !item.href.includes("wa.me"),
 );
 const after = (label: string) => label.split("·").pop()?.trim() ?? label;
 const a = CONTACT_CONFIG.address;
 const mapSrc = a
-  ? `https://www.openstreetmap.org/export/embed.html?bbox=${(a.lon - 0.0085).toFixed(4)},${(a.lat - 0.0045).toFixed(4)},${(a.lon + 0.0085).toFixed(4)},${(a.lat + 0.0045).toFixed(4)}&layer=mapnik&marker=${a.lat},${a.lon}`
+  ? "https://www.openstreetmap.org/export/embed.html?bbox=" +
+    (a.lon - 0.0085).toFixed(4) + "," +
+    (a.lat - 0.0045).toFixed(4) + "," +
+    (a.lon + 0.0085).toFixed(4) + "," +
+    (a.lat + 0.0045).toFixed(4) +
+    "&layer=mapnik&marker=" + a.lat + "," + a.lon
   : "";
 ---
 
 <ProtoLayout
   title={`${CONTACT_PAGE.title} — ${SITE.name}`}
   description={CONTACT_PAGE.intro}
-  skyK={0.8}
+  skyK={0.68}
 >
-  <PageHero
-    title="Contatti"
-    accent="scrivici dove vuoi."
-    intro={CONTACT_PAGE.intro}
-  />
-
-  <section class="pt-sec" aria-labelledby="pt-ch-t" style="padding-top:0">
-    <div class="pt-wrap">
-      <h2 id="pt-ch-t" class="sr-only">
-        {c.heading}
-      </h2>
-      <div class="pt-channels">
-        {CONTACT_CONFIG.email && (
-          <div class="pt-channel pt-glass">
-            <span class="pt-ch-label">
-              <SocialIcon name="mail" />
-              {c.email.title}
-            </span>
-            <a href={`mailto:${CONTACT_CONFIG.email}`}>
-              <strong>{CONTACT_CONFIG.email}</strong>
-            </a>
-            <button
-              type="button"
-              class="pt-link"
-              style="justify-self:start;margin-top:.6rem;cursor:pointer"
-              data-copy={CONTACT_CONFIG.email}
-              data-done={c.email.copied}
-            >
-              {c.email.copy}
-            </button>
-          </div>
-        )}
-        {whatsapp && (
-          <a
-            class="pt-channel pt-glass"
-            href={whatsapp.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="pt-ch-label">
-              <SocialIcon name="whatsapp" />
-              {c.whatsapp.title}
-            </span>
-            <strong>{after(whatsapp.label)}</strong>
-            <em>{c.whatsapp.action} ↗</em>
-          </a>
-        )}
-        {socials.map((s) => (
-          <a
-            class="pt-channel pt-glass"
-            href={s.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="pt-ch-label">
-              <SocialIcon name={iconFor(s.href)} />
-              {s.label.split("·")[0]!.trim()}
-            </span>
-            <strong>{after(s.label)}</strong>
-            <em>{c.instagram.action} ↗</em>
-          </a>
-        ))}
-      </div>
-
-      <div class="pt-contact-grid">
-        <div class="pt-form-box pt-glass">
-          <h2>{CONTACT_PAGE.form.heading}</h2>
-          <ContactForm />
-        </div>
-        <aside class="pt-steps pt-glass" aria-labelledby="pt-steps-t">
-          <h2
-            id="pt-steps-t"
-            class="pt-h2"
-            style="font-size:clamp(1.8rem,3vw,2.4rem)"
-          >
-            {CONTACT_PAGE.nextSteps.heading}
-          </h2>
-          {CONTACT_PAGE.nextSteps.items.map((s) => (
-            <div>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
-          ))}
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  {a && (
-    <section id="sede" class="pt-sec" aria-labelledby="sede-h">
-      <div class="pt-wrap oz-office">
-        <div class="oz-office-info">
-          <h2 id="sede-h" class="pt-h2">
-            {CONTACT_PAGE.office.heading}
-          </h2>
-          <address class="oz-office-addr">
-            <span class="oz-office-pin" aria-hidden="true" />
-            <span>
-              <strong>XRORA Digital Solutions</strong>
-              <span>{a.street}</span>
-              <span>{a.city}</span>
-            </span>
-          </address>
-          <p class="oz-office-text">{CONTACT_PAGE.office.text}</p>
-          <div class="pt-cta" style="justify-content:flex-start">
-            <a
-              class="pt-btn"
-              href={`https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {CONTACT_PAGE.office.directions} <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              class="pt-btn pt-btn-ghost"
-              href={`https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lon}#map=17/${a.lat}/${a.lon}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {CONTACT_PAGE.office.osm}
-            </a>
-          </div>
-        </div>
-        <div class="oz-map pt-glass" data-map={mapSrc}>
-          <svg
-            class="oz-map-art"
-            viewBox="0 0 600 400"
-            aria-hidden="true"
-            preserveAspectRatio="xMidYMid slice"
-          >
-            <path
-              class="r2"
-              d="M-20 300 C120 260 200 330 330 280 S520 200 640 230"
-            />
-            <path class="r2" d="M80 -20 C120 120 90 220 160 420" />
-            <path class="r2" d="M430 -20 C400 120 470 260 420 420" />
-            <path
-              class="r3"
-              d="M-20 120 C140 150 260 90 380 140 S560 110 640 90"
-            />
-            <path class="r3" d="M240 -20 L280 420" />
-            <path class="r3" d="M-20 360 L640 330" />
-            <path
-              class="r1"
-              d="M-20 210 C150 180 230 230 300 200 S470 170 640 190"
-            />
-          </svg>
-          <span class="oz-map-pin" aria-hidden="true">
-            <i />
-          </span>
-          <span class="oz-map-label" aria-hidden="true">
-            {a.street}
-          </span>
-          <div class="oz-map-cta">
-            <button type="button" class="pt-btn" data-map-load>
-              {CONTACT_PAGE.office.load}
-            </button>
-            <small>{CONTACT_PAGE.office.note}</small>
-          </div>
-        </div>
+  <div class="ct-page">
+    <section class="ct-hero" aria-labelledby="ct-title">
+      <div class="ct-shell">
+        <p class="ct-kicker">Parliamo del prossimo passo</p>
+        <h1 id="ct-title">
+          <span>Contatti</span>
+          <em>scrivici dove vuoi.</em>
+        </h1>
+        <p class="ct-intro">{CONTACT_PAGE.intro}</p>
       </div>
     </section>
-  )}
+
+    <section class="ct-reach" aria-label={c.heading}>
+      <div class="ct-shell">
+        <div class="ct-direct">
+          {CONTACT_CONFIG.email && (
+            <article class="ct-method">
+              <span class="ct-method-label">
+                <SocialIcon name="mail" size={17} />
+                {c.email.title}
+              </span>
+              <div class="ct-method-line">
+                <a class="ct-method-value" href={`mailto:${CONTACT_CONFIG.email}`}>
+                  {CONTACT_CONFIG.email}
+                </a>
+                <button
+                  type="button"
+                  class="ct-copy"
+                  data-ct-copy={CONTACT_CONFIG.email}
+                  data-done={c.email.copied}
+                >
+                  {c.email.copy}
+                </button>
+              </div>
+            </article>
+          )}
+
+          {whatsapp && (
+            <article class="ct-method">
+              <span class="ct-method-label">
+                <SocialIcon name="whatsapp" size={17} />
+                {c.whatsapp.title}
+              </span>
+              <a
+                class="ct-method-value"
+                href={whatsapp.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {after(whatsapp.label)}
+                <span class="ct-arrow" aria-hidden="true">↗</span>
+              </a>
+              <span class="ct-method-hint">{c.whatsapp.action}</span>
+            </article>
+          )}
+        </div>
+
+        {socials.length > 0 && (
+          <nav class="ct-socials" aria-label="Seguici sui social">
+            <span class="ct-socials-label">Ci trovi anche su</span>
+            <ul>
+              {socials.map((social) => (
+                <li>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <SocialIcon name={iconFor(social.href)} size={16} />
+                    <span>{after(social.label)}</span>
+                    <span class="ct-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+    </section>
+
+    <section class="ct-main" aria-label="Invia una richiesta">
+      <div class="ct-shell ct-main-grid">
+        <div class="ct-form-panel">
+          <div class="ct-form-heading">
+            <h2>{CONTACT_PAGE.form.heading}</h2>
+            <p>Ogni progetto comincia da una conversazione.</p>
+          </div>
+          <ContactForm />
+        </div>
+
+        <aside class="ct-steps" aria-labelledby="ct-steps-title">
+          <p class="ct-kicker">Dal primo messaggio alla proposta</p>
+          <h2 id="ct-steps-title">{CONTACT_PAGE.nextSteps.heading}</h2>
+          <ol>
+            {CONTACT_PAGE.nextSteps.items.map((step, index) => (
+              <li>
+                <span class="ct-step-number">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    {a && (
+      <section id="sede" class="ct-location" aria-labelledby="ct-location-title">
+        <div class="ct-shell ct-location-grid">
+          <div class="ct-location-copy">
+            <p class="ct-location-kicker">XRORA Digital Solutions</p>
+            <h2 id="ct-location-title">{CONTACT_PAGE.office.heading}</h2>
+            <address>
+              <span class="ct-location-pin" aria-hidden="true"></span>
+              <span>
+                <strong>{SITE.name}</strong>
+                <span>{a.street}</span>
+                <span>{a.city}</span>
+              </span>
+            </address>
+            <p class="ct-location-note">{CONTACT_PAGE.office.text}</p>
+            <div class="ct-location-actions">
+              <a
+                class="ct-location-primary"
+                href={`https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {CONTACT_PAGE.office.directions}
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                class="ct-location-secondary"
+                href={`https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lon}#map=17/${a.lat}/${a.lon}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {CONTACT_PAGE.office.osm}
+              </a>
+            </div>
+          </div>
+
+          <div class="ct-map" data-ct-map={mapSrc}>
+            <svg
+              class="ct-map-art"
+              viewBox="0 0 600 400"
+              aria-hidden="true"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <path class="ct-road ct-road-major" d="M-20 245 C105 205 198 270 295 235 S486 182 640 205" />
+              <path class="ct-road" d="M75 -20 C110 115 95 235 156 420" />
+              <path class="ct-road" d="M430 -20 C400 120 470 260 420 420" />
+              <path class="ct-road ct-road-minor" d="M-20 105 C140 145 260 85 380 130 S560 115 640 78" />
+              <path class="ct-road ct-road-minor" d="M248 -20 L282 420" />
+              <path class="ct-road ct-road-minor" d="M-20 350 L640 320" />
+            </svg>
+            <span class="ct-map-pin" aria-hidden="true"><i></i></span>
+            <span class="ct-map-label">{a.street}</span>
+            <div class="ct-map-action">
+              <button type="button" class="ct-map-button" data-ct-map-load>
+                {CONTACT_PAGE.office.load}
+                <span aria-hidden="true">↗</span>
+              </button>
+              <small>{CONTACT_PAGE.office.note}</small>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+  </div>
 </ProtoLayout>
 
 <script>
-  document.querySelectorAll<HTMLElement>("[data-map]").forEach((box) => {
-    box.querySelector("[data-map-load]")?.addEventListener("click", () => {
-      const frame = document.createElement("iframe");
-      frame.src = box.dataset.map ?? "";
-      frame.title = "Mappa della sede XRORA";
-      frame.loading = "lazy";
-      frame.referrerPolicy = "no-referrer";
-      box.classList.add("is-live");
-      box.append(frame);
-    });
+  const mapBox = document.querySelector<HTMLElement>("[data-ct-map]");
+  const mapButton = mapBox?.querySelector<HTMLButtonElement>("[data-ct-map-load]");
+
+  mapButton?.addEventListener("click", () => {
+    if (!mapBox || mapBox.classList.contains("is-live")) return;
+
+    const frame = document.createElement("iframe");
+    frame.src = mapBox.dataset.ctMap ?? "";
+    frame.title = "Mappa della sede XRORA";
+    frame.loading = "lazy";
+    frame.referrerPolicy = "no-referrer";
+    frame.allowFullscreen = true;
+
+    mapBox.classList.add("is-live");
+    mapBox.append(frame);
   });
-  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => {
-    const label = b.textContent;
-    b.addEventListener("click", async () => {
+
+  document.querySelectorAll<HTMLButtonElement>("[data-ct-copy]").forEach((button) => {
+    const originalLabel = button.textContent?.trim() ?? "Copia";
+
+    button.addEventListener("click", async () => {
+      const value = button.dataset.ctCopy;
+      if (!value || !navigator.clipboard?.writeText) return;
+
       try {
-        await navigator.clipboard.writeText(b.dataset.copy ?? "");
-        b.textContent = b.dataset.done ?? label;
-        window.setTimeout(() => (b.textContent = label), 1800);
+        await navigator.clipboard.writeText(value);
+        button.textContent = button.dataset.done ?? "Copiato";
+        window.setTimeout(() => {
+          button.textContent = originalLabel;
+        }, 1800);
       } catch {
-        /* appunti non disponibili: resta il link email */
+        // Il link mailto resta comunque disponibile come alternativa.
       }
     });
   });
 </script>
+
+<style>
+  .ct-page {
+    position: relative;
+  }
+
+  .ct-shell {
+    width: min(76rem, calc(100% - 2 * var(--pad)));
+    margin-inline: auto;
+  }
+
+  .ct-hero {
+    padding: clamp(8.5rem, 16vh, 11rem) var(--pad) clamp(3.5rem, 7vh, 5.5rem);
+  }
+
+  .ct-kicker {
+    margin-bottom: 1.25rem;
+    color: var(--mint);
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
+  }
+
+  .ct-hero h1 {
+    display: grid;
+    max-width: 13ch;
+    font: 760 clamp(3.6rem, 9.8vw, 8.8rem) / 0.9 var(--font-heading);
+    letter-spacing: -0.065em;
+  }
+
+  .ct-hero h1 em {
+    color: var(--mint);
+    font-style: normal;
+    font-weight: 560;
+    letter-spacing: -0.06em;
+  }
+
+  .ct-intro {
+    max-width: 38rem;
+    margin-top: 1.5rem;
+    color: var(--ink-2);
+    font-size: clamp(1rem, 1.35vw, 1.16rem);
+    line-height: 1.7;
+  }
+
+  .ct-reach {
+    position: relative;
+    z-index: 1;
+    padding-block: 0.25rem 1.5rem;
+  }
+
+  .ct-direct {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ct-method {
+    min-width: 0;
+    padding: 1.5rem 1.75rem 1.65rem 0;
+  }
+
+  .ct-method + .ct-method {
+    padding-left: clamp(1.25rem, 3vw, 2.5rem);
+    border-left: 1px solid var(--line);
+  }
+
+  .ct-method-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .ct-method-label :global(svg) {
+    color: var(--mint);
+  }
+
+  .ct-method-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.45rem;
+  }
+
+  .ct-method-value {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    max-width: 100%;
+    color: var(--ink);
+    font: 690 clamp(1.35rem, 2.5vw, 2rem) / 1.2 var(--font-heading);
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .ct-method-value:hover {
+    color: var(--mint);
+  }
+
+  .ct-method-hint {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .ct-arrow {
+    color: var(--mint);
+    font-size: 0.85em;
+    transition: transform 180ms ease;
+  }
+
+  a:hover .ct-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .ct-copy {
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .ct-copy:hover {
+    border-color: var(--mint);
+    color: var(--mint);
+  }
+
+  .ct-socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 2rem;
+    padding-top: 1.1rem;
+  }
+
+  .ct-socials-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .ct-socials ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 1.7rem;
+  }
+
+  .ct-socials a {
+    display: inline-flex;
+    min-height: 2rem;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink-2);
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .ct-socials a:hover {
+    color: var(--mint);
+  }
+
+  .ct-socials a :global(svg) {
+    color: var(--mint);
+  }
+
+  .ct-main {
+    padding-block: clamp(4rem, 8vw, 7rem) clamp(5rem, 9vw, 8rem);
+  }
+
+  .ct-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(17rem, 0.9fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .ct-form-panel {
+    min-width: 0;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--line);
+    border-radius: 1.35rem;
+    background: var(--panel-solid);
+    box-shadow: 0 28px 70px -48px rgb(0 0 0 / 80%);
+  }
+
+  .ct-form-heading h2 {
+    font: 720 clamp(1.5rem, 2.3vw, 1.9rem) / 1.15 var(--font-heading);
+    letter-spacing: -0.04em;
+  }
+
+  .ct-form-heading p {
+    margin-top: 0.55rem;
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  .ct-form-panel :global(.oz-form) {
+    margin-top: 1.6rem;
+    gap: 1rem;
+  }
+
+  .ct-form-panel :global(.oz-topics legend) {
+    margin-bottom: 0.75rem;
+    color: var(--ink-2);
+  }
+
+  .ct-form-panel :global(.oz-topics-grid) {
+    gap: 0.6rem;
+  }
+
+  .ct-form-panel :global(.oz-topic-box) {
+    min-height: 5.25rem;
+    padding: 0.75rem;
+    border-radius: 0.7rem;
+    background: rgb(255 255 255 / 2%);
+    font-size: 0.83rem;
+  }
+
+  .ct-form-panel :global(.oz-float input),
+  .ct-form-panel :global(.oz-float textarea) {
+    min-height: 3.35rem;
+    border-color: var(--line);
+    border-radius: 0.7rem;
+    background: rgb(255 255 255 / 2%);
+    font-size: 0.96rem;
+  }
+
+  .ct-form-panel :global(.oz-float textarea) {
+    min-height: 9rem;
+  }
+
+  .ct-form-panel :global(.oz-float label) {
+    font-size: 0.94rem;
+  }
+
+  .ct-form-panel :global(.oz-check) {
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+
+  .ct-form-panel :global(.oz-check input) {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.15rem;
+  }
+
+  .ct-form-panel :global(.oz-send) {
+    min-height: 2.9rem;
+    padding-inline: 1.3rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--on-ink);
+    font-size: 0.9rem;
+  }
+
+  .ct-form-panel :global(.oz-form-status) {
+    font-size: 0.86rem;
+  }
+
+  .ct-steps {
+    padding-top: 0.4rem;
+  }
+
+  .ct-steps h2 {
+    max-width: 9ch;
+    margin-bottom: 2.25rem;
+    font: 680 clamp(2.4rem, 4.5vw, 4rem) / 1 var(--font-heading);
+    letter-spacing: -0.06em;
+  }
+
+  .ct-steps ol {
+    display: grid;
+  }
+
+  .ct-steps li {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .ct-step-number {
+    padding-top: 0.1rem;
+    color: var(--mint);
+    font: 650 0.82rem / 1.4 var(--font-heading);
+  }
+
+  .ct-steps h3 {
+    font: 660 1.1rem / 1.25 var(--font-heading);
+  }
+
+  .ct-steps li p {
+    max-width: 32rem;
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+
+  .ct-location {
+    padding: clamp(4rem, 8vw, 7rem) var(--pad);
+    background: #d7b99b;
+    color: #17231f;
+  }
+
+  .ct-location-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .ct-location-kicker {
+    margin-bottom: 1rem;
+    color: #446657;
+    font-size: 0.85rem;
+  }
+
+  .ct-location h2 {
+    font: 730 clamp(2.8rem, 5.2vw, 4.7rem) / 1 var(--font-heading);
+    letter-spacing: -0.06em;
+  }
+
+  .ct-location address {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 2rem;
+    font-style: normal;
+  }
+
+  .ct-location address > span:last-child {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .ct-location address strong {
+    margin-bottom: 0.2rem;
+    font: 700 1.1rem / 1.3 var(--font-heading);
+  }
+
+  .ct-location-pin {
+    position: relative;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid rgb(23 35 31 / 34%);
+    border-radius: 50%;
+  }
+
+  .ct-location-pin::after {
+    position: absolute;
+    inset: 0.75rem;
+    border-radius: 50%;
+    background: #247451;
+    content: "";
+  }
+
+  .ct-location-note {
+    max-width: 34rem;
+    margin-top: 1.3rem;
+    color: #46564d;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .ct-location-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1.6rem;
+  }
+
+  .ct-location-primary,
+  .ct-location-secondary {
+    display: inline-flex;
+    min-height: 2.8rem;
+    align-items: center;
+    gap: 0.6rem;
+    padding-inline: 1.1rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition: transform 180ms ease;
+  }
+
+  .ct-location-primary {
+    background: #17231f;
+    color: #f5f4ed;
+  }
+
+  .ct-location-secondary {
+    border: 1px solid rgb(23 35 31 / 34%);
+    color: #17231f;
+  }
+
+  .ct-location-primary:hover,
+  .ct-location-secondary:hover {
+    transform: translateY(-2px);
+  }
+
+  .ct-map {
+    position: relative;
+    min-height: 25rem;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 1.1rem;
+    background: #0b1118;
+    box-shadow: 0 24px 60px -34px rgb(23 35 31 / 50%);
+  }
+
+  .ct-map-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ct-road {
+    fill: none;
+    stroke: rgb(143 165 166 / 22%);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .ct-road-minor {
+    stroke: rgb(143 165 166 / 12%);
+    stroke-width: 2;
+  }
+
+  .ct-road-major {
+    stroke: #5fdcb9;
+    stroke-width: 7;
+    opacity: 0.8;
+  }
+
+  .ct-map-pin {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    width: 1rem;
+    height: 1rem;
+    margin: -0.5rem;
+    border: 3px solid #0b1118;
+    border-radius: 50%;
+    background: #5fdcb9;
+    box-shadow: 0 0 0 1px #5fdcb9;
+  }
+
+  .ct-map-pin i {
+    position: absolute;
+    inset: -0.85rem;
+    border: 1px solid #5fdcb9;
+    border-radius: 50%;
+    animation: ct-map-pulse 2.2s ease-out infinite;
+  }
+
+  @keyframes ct-map-pulse {
+    from {
+      opacity: 0.85;
+      transform: scale(0.45);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.2);
+    }
+  }
+
+  .ct-map-label {
+    position: absolute;
+    top: calc(46% - 3.2rem);
+    left: 50%;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 999px;
+    background: #111a22;
+    color: #eef3f1;
+    font-size: 0.78rem;
+    font-weight: 650;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  .ct-map-action {
+    position: absolute;
+    right: 1rem;
+    bottom: 1.1rem;
+    left: 1rem;
+    display: grid;
+    justify-items: center;
+    gap: 0.55rem;
+    text-align: center;
+  }
+
+  .ct-map-button {
+    display: inline-flex;
+    min-height: 2.8rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 1.1rem;
+    border-radius: 999px;
+    background: #f5f4ed;
+    color: #17231f;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 180ms ease;
+  }
+
+  .ct-map-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .ct-map-action small {
+    max-width: 34rem;
+    color: rgb(238 243 241 / 65%);
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  .ct-map iframe {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .ct-map.is-live > :not(iframe) {
+    display: none;
+  }
+
+  @media (max-width: 899px) {
+    .ct-main-grid,
+    .ct-location-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ct-steps {
+      padding-top: 0.5rem;
+    }
+
+    .ct-map {
+      min-height: 22rem;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .ct-hero {
+      padding-top: 7.5rem;
+    }
+
+    .ct-hero h1 {
+      font-size: clamp(3.2rem, 12vw, 5rem);
+    }
+
+    .ct-direct {
+      grid-template-columns: 1fr;
+    }
+
+    .ct-method {
+      padding: 1.15rem 0;
+    }
+
+    .ct-method + .ct-method {
+      padding-left: 0;
+      border-top: 1px solid var(--line);
+      border-left: 0;
+    }
+
+    .ct-socials {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .ct-socials ul {
+      gap: 0.5rem 1.2rem;
+    }
+
+    .ct-form-panel {
+      padding: 1.2rem;
+    }
+
+    .ct-form-panel :global(.oz-topics-grid) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ct-map {
+      min-height: 19rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ct-map-pin i {
+      animation: none;
+    }
+
+    .ct-location-primary,
+    .ct-location-secondary,
+    .ct-map-button,
+    .ct-arrow {
+      transition: none;
+    }
+  }
+</style>
