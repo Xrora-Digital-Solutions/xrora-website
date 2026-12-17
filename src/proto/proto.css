@@ -1372,11 +1372,48 @@ main::before {
 .pt-foot-muted {
   color: var(--muted);
 }
-.pt-foot-copy {
+.pt-foot-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   margin-top: 2.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
+}
+.pt-foot-end p {
+  margin: 0;
   font-size: 0.85rem !important;
+}
+/* Torna su: lascia spazio a destra per i pulsanti di WhatsApp e assistente */
+.pt-totop {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: clamp(4.5rem, 8vw, 6.5rem);
+  padding: 0 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.pt-totop svg {
+  transition: transform 0.3s var(--ease);
+}
+.pt-totop:hover,
+.pt-totop:focus-visible {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+.pt-totop:hover svg {
+  transform: translateY(-3px);
 }
 
 /* ---------- Assistente: adattamenti ---------- */
@@ -3306,4 +3343,12 @@ html:not(.no-veil).is-scrolled .pt-scroll-cue {
 }
 .pt-alba .pt-cta {
   margin-top: 1.8rem;
+}
+
+/* Assistente: i due pulsanti in testata stanno affiancati */
+.oz-bot-reset {
+  margin-left: auto;
+}
+.oz-bot-reset + .oz-bot-x {
+  margin-left: 0.4rem;
 }
