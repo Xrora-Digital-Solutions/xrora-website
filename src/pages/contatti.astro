@@ -52,7 +52,10 @@ const mapSrc = a
                 {c.email.title}
               </span>
               <div class="ct-method-line">
-                <a class="ct-method-value" href={`mailto:${CONTACT_CONFIG.email}`}>
+                <a
+                  class="ct-method-value"
+                  href={`mailto:${CONTACT_CONFIG.email}`}
+                >
                   {CONTACT_CONFIG.email}
                 </a>
                 <button
@@ -126,7 +129,9 @@ const mapSrc = a
           <ol>
             {CONTACT_PAGE.nextSteps.items.map((step, index) => (
               <li>
-                <span class="ct-step-number">{String(index + 1).padStart(2, "0")}</span>
+                <span class="ct-step-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <div>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
@@ -139,7 +144,11 @@ const mapSrc = a
     </section>
 
     {a && (
-      <section id="sede" class="ct-location" aria-labelledby="ct-location-title">
+      <section
+        id="sede"
+        class="ct-location"
+        aria-labelledby="ct-location-title"
+      >
         <div class="ct-shell ct-location-grid">
           <div class="ct-location-copy">
             <p class="ct-location-kicker">XRORA Digital Solutions</p>
@@ -156,7 +165,9 @@ const mapSrc = a
             <div class="ct-location-actions">
               <a
                 class="ct-location-primary"
-                href={`https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}`}
+                href={
+                  `https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}`
+                }
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -165,7 +176,9 @@ const mapSrc = a
               </a>
               <a
                 class="ct-location-secondary"
-                href={`https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lon}#map=17/${a.lat}/${a.lon}`}
+                href={
+                  `https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lon}#map=17/${a.lat}/${a.lon}`
+                }
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -181,10 +194,16 @@ const mapSrc = a
               aria-hidden="true"
               preserveAspectRatio="xMidYMid slice"
             >
-              <path class="ct-road ct-road-major" d="M-20 245 C105 205 198 270 295 235 S486 182 640 205" />
+              <path
+                class="ct-road ct-road-major"
+                d="M-20 245 C105 205 198 270 295 235 S486 182 640 205"
+              />
               <path class="ct-road" d="M75 -20 C110 115 95 235 156 420" />
               <path class="ct-road" d="M430 -20 C400 120 470 260 420 420" />
-              <path class="ct-road ct-road-minor" d="M-20 105 C140 145 260 85 380 130 S560 115 640 78" />
+              <path
+                class="ct-road ct-road-minor"
+                d="M-20 105 C140 145 260 85 380 130 S560 115 640 78"
+              />
               <path class="ct-road ct-road-minor" d="M248 -20 L282 420" />
               <path class="ct-road ct-road-minor" d="M-20 350 L640 320" />
             </svg>
@@ -206,7 +225,9 @@ const mapSrc = a
 
 <script>
   const mapBox = document.querySelector<HTMLElement>("[data-ct-map]");
-  const mapButton = mapBox?.querySelector<HTMLButtonElement>("[data-ct-map-load]");
+  const mapButton = mapBox?.querySelector<HTMLButtonElement>(
+    "[data-ct-map-load]",
+  );
 
   mapButton?.addEventListener("click", () => {
     if (!mapBox || mapBox.classList.contains("is-live")) return;
@@ -222,7 +243,9 @@ const mapSrc = a
     mapBox.append(frame);
   });
 
-  document.querySelectorAll<HTMLButtonElement>("[data-ct-copy]").forEach((button) => {
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-ct-copy]")
+    .forEach((button) => {
     const originalLabel = button.textContent?.trim() ?? "Copia";
 
     button.addEventListener("click", async () => {
