@@ -34,7 +34,26 @@ const payload = JSON.stringify({
       </span>
       <button
         type="button"
+        class="oz-bot-x oz-bot-reset"
+        data-bot-reset
+        aria-label="Nuova conversazione"
+        title="Nuova conversazione"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path
+            d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.6h4.6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </button>
+      <button
+        type="button"
         class="oz-bot-x"
+        title="Chiudi"
         data-bot-close
         aria-label={BOT.close}
       >

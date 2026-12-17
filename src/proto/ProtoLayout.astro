@@ -96,7 +96,12 @@ const socials = CONTACT_CONFIG.socialLinks
       })();
     </script>
   </head>
-  <body data-sky={sky} data-sky-k={skyK} data-still={home ? undefined : ""}>
+  <body
+    id="top"
+    data-sky={sky}
+    data-sky-k={skyK}
+    data-still={home ? undefined : ""}
+  >
     {home && (
       <div class="pt-intro-veil" aria-hidden="true" data-veil>
         <XMark gradient class="pt-veil-x" />
@@ -305,15 +310,42 @@ const socials = CONTACT_CONFIG.socialLinks
           </p>
         </div>
       </div>
-      <p class="pt-foot-muted pt-foot-copy">
-        © {new Date().getFullYear()} {SITE.name}
-      </p>
+      <div class="pt-foot-end">
+        <p class="pt-foot-muted">
+          © {new Date().getFullYear()} {SITE.name}
+        </p>
+        <a class="pt-totop" href="#top" data-totop>
+          Torna su
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path
+              d="M12 19V5M6 11l6-6 6 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </a>
+      </div>
     </footer>
 
     <ChatBot />
 
     <script>
       import { initMagnet, initRise, initSky } from "./sky";
+
+      // Torna su: scorre in cima e porta il fuoco sul logo, per chi usa la tastiera.
+      document
+        .querySelector<HTMLAnchorElement>("[data-totop]")
+        ?.addEventListener("click", (e) => {
+          e.preventDefault();
+          const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+          document
+            .querySelector<HTMLElement>(".pt-brand")
+            ?.focus({ preventScroll: true });
+        });
       initSky();
       initRise();
       initMagnet();
