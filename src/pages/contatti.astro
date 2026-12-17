@@ -17,11 +17,17 @@ const after = (label: string) => label.split("·").pop()?.trim() ?? label;
 const a = CONTACT_CONFIG.address;
 const mapSrc = a
   ? "https://www.openstreetmap.org/export/embed.html?bbox=" +
-    (a.lon - 0.0085).toFixed(4) + "," +
-    (a.lat - 0.0045).toFixed(4) + "," +
-    (a.lon + 0.0085).toFixed(4) + "," +
+    (a.lon - 0.0085).toFixed(4) +
+    "," +
+    (a.lat - 0.0045).toFixed(4) +
+    "," +
+    (a.lon + 0.0085).toFixed(4) +
+    "," +
     (a.lat + 0.0045).toFixed(4) +
-    "&layer=mapnik&marker=" + a.lat + "," + a.lon
+    "&layer=mapnik&marker=" +
+    a.lat +
+    "," +
+    a.lon
   : "";
 ---
 
@@ -83,7 +89,9 @@ const mapSrc = a
                 rel="noopener noreferrer"
               >
                 {after(whatsapp.label)}
-                <span class="ct-arrow" aria-hidden="true">↗</span>
+                <span class="ct-arrow" aria-hidden="true">
+                  ↗
+                </span>
               </a>
               <span class="ct-method-hint">{c.whatsapp.action}</span>
             </article>
@@ -103,7 +111,9 @@ const mapSrc = a
                   >
                     <SocialIcon name={iconFor(social.href)} size={16} />
                     <span>{after(social.label)}</span>
-                    <span class="ct-arrow" aria-hidden="true">↗</span>
+                    <span class="ct-arrow" aria-hidden="true">
+                      ↗
+                    </span>
                   </a>
                 </li>
               ))}
@@ -165,9 +175,7 @@ const mapSrc = a
             <div class="ct-location-actions">
               <a
                 class="ct-location-primary"
-                href={
-                  `https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}`
-                }
+                href={`https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -176,9 +184,7 @@ const mapSrc = a
               </a>
               <a
                 class="ct-location-secondary"
-                href={
-                  `https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lon}#map=17/${a.lat}/${a.lon}`
-                }
+                href={`https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lon}#map=17/${a.lat}/${a.lon}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -207,7 +213,9 @@ const mapSrc = a
               <path class="ct-road ct-road-minor" d="M248 -20 L282 420" />
               <path class="ct-road ct-road-minor" d="M-20 350 L640 320" />
             </svg>
-            <span class="ct-map-pin" aria-hidden="true"><i></i></span>
+            <span class="ct-map-pin" aria-hidden="true">
+              <i></i>
+            </span>
             <span class="ct-map-label">{a.street}</span>
             <div class="ct-map-action">
               <button type="button" class="ct-map-button" data-ct-map-load>
@@ -225,9 +233,8 @@ const mapSrc = a
 
 <script>
   const mapBox = document.querySelector<HTMLElement>("[data-ct-map]");
-  const mapButton = mapBox?.querySelector<HTMLButtonElement>(
-    "[data-ct-map-load]",
-  );
+  const mapButton =
+    mapBox?.querySelector<HTMLButtonElement>("[data-ct-map-load]");
 
   mapButton?.addEventListener("click", () => {
     if (!mapBox || mapBox.classList.contains("is-live")) return;
@@ -246,23 +253,23 @@ const mapSrc = a
   document
     .querySelectorAll<HTMLButtonElement>("[data-ct-copy]")
     .forEach((button) => {
-    const originalLabel = button.textContent?.trim() ?? "Copia";
+      const originalLabel = button.textContent?.trim() ?? "Copia";
 
-    button.addEventListener("click", async () => {
-      const value = button.dataset.ctCopy;
-      if (!value || !navigator.clipboard?.writeText) return;
+      button.addEventListener("click", async () => {
+        const value = button.dataset.ctCopy;
+        if (!value || !navigator.clipboard?.writeText) return;
 
-      try {
-        await navigator.clipboard.writeText(value);
-        button.textContent = button.dataset.done ?? "Copiato";
-        window.setTimeout(() => {
-          button.textContent = originalLabel;
-        }, 1800);
-      } catch {
-        // Il link mailto resta comunque disponibile come alternativa.
-      }
+        try {
+          await navigator.clipboard.writeText(value);
+          button.textContent = button.dataset.done ?? "Copiato";
+          window.setTimeout(() => {
+            button.textContent = originalLabel;
+          }, 1800);
+        } catch {
+          // Il link mailto resta comunque disponibile come alternativa.
+        }
+      });
     });
-  });
 </script>
 
 <style>
