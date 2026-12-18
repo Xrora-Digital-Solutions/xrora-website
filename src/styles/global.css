@@ -5792,8 +5792,20 @@ html:not(.dark) .oz-dawn-stars {
   border-radius: 50%;
   background: var(--xrora-surface-solid);
 }
+.oz-bot-mascot {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: contain;
+  pointer-events: none;
+}
 .oz-bot.is-open .oz-bot-fab svg {
   opacity: 0.6;
+}
+.oz-bot.is-open .oz-bot-mascot {
+  opacity: 0.68;
 }
 .oz-bot-panel {
   display: grid;
@@ -5839,6 +5851,11 @@ html:not(.dark) .oz-dawn-stars {
   border: 1px solid var(--xrora-border);
   border-radius: 50%;
   background: var(--xrora-bg);
+}
+.oz-bot-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .oz-bot-who {
   display: grid;
