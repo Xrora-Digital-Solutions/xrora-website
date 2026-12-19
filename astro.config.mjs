@@ -5,8 +5,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://xrora-digital-solutions.github.io",
-  base: "/xrora-website",
+  site: "https://xrora.com",
   output: "static",
   integrations: [react(), sitemap()],
   vite: {
