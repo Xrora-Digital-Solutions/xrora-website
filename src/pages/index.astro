@@ -7,6 +7,7 @@ import { withBase } from "@/lib/url";
 import ProtoLayout from "@/proto/ProtoLayout.astro";
 import SocialIcon from "@/proto/SocialIcon.astro";
 import XroraWord from "@/proto/XroraWord.astro";
+import TechnologyMarquee from "@/components/sections/TechnologyMarquee.astro";
 
 const [sites, apps] = WEB_DEV_CONTENT.pillars;
 // Le schermate dei lavori veri del Portfolio diventano le immagini della card.
@@ -58,6 +59,8 @@ const steps = [
       <i aria-hidden="true"></i>
     </a>
   </section>
+
+  <TechnologyMarquee />
 
   <section class="pt-sec pt-home" aria-labelledby="pt-cosa-t">
     <div class="pt-wrap">
