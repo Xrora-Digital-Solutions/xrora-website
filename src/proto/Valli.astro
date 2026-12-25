@@ -51,7 +51,7 @@ const LOOK: Record<string, { hue: number; peak: string }> = {
       {MARKET_AREAS.map((a) => {
         const look = LOOK[a.slug] ?? LOOK.privati!;
         return (
-          <article class="pt-valle" style={`--hue:${look.hue}`}>
+          <article data-rise class="pt-valle" style={`--hue:${look.hue}`}>
             <svg
               class="pt-valle-peak"
               viewBox="0 0 600 300"

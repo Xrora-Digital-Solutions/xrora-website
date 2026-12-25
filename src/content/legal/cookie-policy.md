@@ -1,34 +1,23 @@
 ---
 title: Cookie Policy
-description: Cookie e tecnologie simili usati da questo sito.
+description: Memoria del browser, assistente locale e mappa facoltativa su XRORA.
 ---
 
-Questa pagina spiega quali cookie e tecnologie simili usa questo sito, secondo le Linee guida del Garante per la protezione dei dati personali del 10 giugno 2021.
+Aggiornata il 25 dicembre 2026
 
-## In breve
+## Cosa succede all’apertura
 
-**Questo sito non usa cookie.** Non ci sono cookie di profilazione, di statistica o di terze parti, e per questo non ti chiediamo alcun consenso.
+Il codice del sito non imposta cookie di profilazione o pubblicitari e non carica strumenti di analisi delle visite. I caratteri sono ospitati sul sito. Per la normale navigazione non serve accettare un banner.
 
-## Cosa salviamo nel tuo browser
+## Cosa resta nel browser
 
-Il sito memorizza nel tuo browser (tramite il "local storage") **una sola informazione tecnica**: la preferenza per il tema chiaro o scuro, quando la scegli con l'apposito pulsante. Serve solo a mostrarti il sito come l'hai impostato alla visita successiva.
+- **Tema chiaro o scuro** — Quando cambi tema, la preferenza viene salvata in `localStorage` con il nome `xr-theme`. Rimane fino a quando la cambi o cancelli i dati del sito. Senza preferenza usiamo il tema del dispositivo.
+- **Assistente** — Quando apri la chat, `sessionStorage` conserva fino agli ultimi 40 messaggi nella chiave `xrora-bot` per continuare la conversazione tra le pagine nella stessa scheda. Chiudere il pannello non elimina la cronologia. Per cancellarla premi **Nuova conversazione** o ricarica la pagina. La memoria di sessione normalmente si svuota alla chiusura della scheda, salvo ripristino della sessione da parte del browser.
 
-| Nome    | Tipo                   | Scopo                                   | Durata                             |
-| ------- | ---------------------- | --------------------------------------- | ---------------------------------- |
-| `theme` | Local storage, tecnico | Ricordare il tema chiaro o scuro scelto | Finché non lo cancelli dal browser |
+Questi dati servono solo alle funzioni richieste e non vengono inviati ai nostri server. Puoi cancellarli dalle impostazioni del browser, nella sezione dedicata ai dati dei siti. Se blocchi la memoria locale, il tema e la conversazione potrebbero non essere ricordati.
 
-Questa informazione resta sul tuo dispositivo, non viene inviata a noi né a terzi e non serve a identificarti. Trattandosi di uno strumento tecnico richiesto da te, non è necessario il consenso.
+## Mappa facoltativa
 
-## Servizi di terze parti
+La pagina [Contatti](../contatti/#sede) mostra inizialmente una grafica locale. Se scegli **Attiva la mappa**, il browser si collega a OpenStreetMap, che riceve il tuo IP e può usare strumenti tecnici secondo la [sua informativa](https://osmfoundation.org/wiki/Privacy_Policy). La scelta non viene salvata. Puoi interrompere il collegamento con **Chiudi mappa**. Per eliminare eventuali dati già salvati dal servizio, usa le impostazioni del browser.
 
-Il sito non incorpora contenuti di terze parti che installano cookie, come video, mappe, pulsanti social o strumenti di statistica. I link verso altri siti (ad esempio GitHub) portano a pagine con le proprie regole sui cookie.
-
-## Come cancellare i dati salvati
-
-Puoi cancellare la preferenza del tema in qualsiasi momento dalle impostazioni del tuo browser, alla voce che riguarda i dati dei siti o la cronologia.
-
-## Modifiche
-
-Se in futuro aggiungeremo strumenti che usano cookie, aggiorneremo questa pagina e, quando richiesto, ti chiederemo il consenso prima di attivarli.
-
-Per domande puoi scriverci dalla pagina [Contatti](../contatti/). Maggiori informazioni sul trattamento dei dati sono nella [Privacy Policy](../privacy-policy/).
+I link esterni, compresi quelli ai social, aprono siti con proprie regole. Per sapere come trattiamo i dati o contattarci consulta la [Privacy Policy](../privacy-policy/).

@@ -1,13 +1,15 @@
 ---
+import { withBase } from "@/lib/url";
+// Marchi vettoriali dalla raccolta Logos di Gil Barbara (CC0), in monocromia.
 const technologies = [
   { name: "JavaScript", icon: "javascript" },
   { name: "TypeScript", icon: "typescript" },
   { name: "React", icon: "react" },
-  { name: "Node.js", icon: "nodedotjs" },
+  { name: "Node.js", icon: "nodejs" },
   { name: "Astro", icon: "astro" },
-  { name: "HTML5", icon: "html5" },
+  { name: "HTML5", icon: "html" },
   { name: "CSS3", icon: "css" },
-  { name: "PostgreSQL", icon: "postgresql" },
+  { name: "PostgreSQL", icon: "postgres" },
   { name: "MySQL", icon: "mysql" },
   { name: "WordPress", icon: "wordpress" },
 ] as const;
@@ -25,7 +27,7 @@ const technologies = [
           <li class="pt-tech-item">
             <img
               class="pt-tech-logo"
-              src={`https://cdn.simpleicons.org/${icon}/EEF3F1`}
+              src={withBase(`/images/tech/${icon}.svg`)}
               alt={name}
               width="36"
               height="36"
@@ -40,7 +42,7 @@ const technologies = [
           <li class="pt-tech-item">
             <img
               class="pt-tech-logo"
-              src={`https://cdn.simpleicons.org/${icon}/EEF3F1`}
+              src={withBase(`/images/tech/${icon}.svg`)}
               alt=""
               width="36"
               height="36"

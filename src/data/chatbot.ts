@@ -38,7 +38,7 @@ export const BOT = {
   placeholder: "Scrivi una domanda…",
   send: "Invia",
   hello:
-    "Ciao! Sono l'assistente automatico di XRORA. Posso dirti cosa facciamo, come lavoriamo e come contattarci. Da dove partiamo?",
+    "Ciao! Rispondo qui nel browser. La chat resta in questa scheda. Evita dati personali e usa «Nuova conversazione» per cancellarla.",
   suggestions: [
     "Cosa fate?",
     "Quanto costa un sito?",
@@ -46,7 +46,7 @@ export const BOT = {
     "Parlare con una persona",
   ],
   fallback:
-    "Su questo non so risponderti bene. Vuoi scriverlo direttamente al team? Ti rispondiamo il prima possibile.",
+    "Puoi scrivere direttamente al team. La tua domanda non viene copiata nei link.",
   whatsapp,
   email,
   intents: [

@@ -15,6 +15,7 @@ import { isCurrent, withBase } from "@/lib/url";
 
 interface Props {
   title?: string;
+  articleCover?: string;
   description?: string;
   sky?: "mint" | "cyan" | "violet";
   /** Forza dell'aurora: 1 in home, più bassa nelle pagine con molto testo. */
@@ -25,6 +26,7 @@ interface Props {
 
 const {
   title = SITE.name,
+  articleCover,
   description = SITE.description,
   sky = "mint",
   skyK = 1,
@@ -34,7 +36,7 @@ const {
 const path = Astro.url.pathname;
 const canonicalUrl = new URL(path, Astro.site);
 const ogImage = new URL(
-  `${import.meta.env.BASE_URL.replace(/\/$/, "")}/og-image.jpg`,
+  withBase(articleCover ?? "/og-image.jpg"),
   Astro.site,
 ).href;
 const nav = [
@@ -64,12 +66,12 @@ const socials = CONTACT_CONFIG.socialLinks
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="theme-color" content="#0b0a16" />
-    <meta name="view-transition" content="same-origin" />
+    <meta name="referrer" content="same-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={articleCover ? "article" : "website"} />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
@@ -77,10 +79,6 @@ const socials = CONTACT_CONFIG.socialLinks
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <style
-      is:inline
-      set:html={`:root{--x-mask:url("${withBase("/x-mask.svg")}")}`}
-    />
     <script is:inline>
       // Tema chiaro o scuro: scelta salvata, altrimenti quella del dispositivo.
       (() => {
@@ -108,14 +106,10 @@ const socials = CONTACT_CONFIG.socialLinks
       </div>
     )}
     <script is:inline>
-      // Schermata d'ingresso solo alla prima pagina della visita.
-      try {
-        if (sessionStorage.getItem("xr-in"))
-          document.documentElement.classList.add("no-veil");
-        sessionStorage.setItem("xr-in", "1");
-      } catch {
+      // Solo un ingresso diretto sulla home mostra la copertina.
+      if (document.referrer || location.hash ||
+          performance.getEntriesByType("navigation")[0]?.type !== "navigate")
         document.documentElement.classList.add("no-veil");
-      }
     </script>
     <a class="pt-skip" href="#main-content">
       Vai al contenuto
@@ -346,8 +340,8 @@ const socials = CONTACT_CONFIG.socialLinks
             .querySelector<HTMLElement>(".pt-brand")
             ?.focus({ preventScroll: true });
         });
-      initSky();
       initRise();
+      initSky();
       initMagnet();
 
       // Pulsante del tema chiaro/scuro.

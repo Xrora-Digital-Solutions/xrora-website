@@ -1,54 +1,292 @@
 ---
 import ProductCard from "@/components/pages/ProductCard.astro";
-import { PRODUCTS_PAGE } from "@/data/pages";
+import { MARKET_AREAS } from "@/data/pages";
+import { VISIBLE_PORTFOLIO } from "@/data/portfolio";
 import { SITE } from "@/data/site";
 import { getProducts } from "@/lib/products";
+import { withBase } from "@/lib/url";
 import Alba from "@/proto/Alba.astro";
-import PageHero from "@/proto/PageHero.astro";
 import ProtoLayout from "@/proto/ProtoLayout.astro";
-import Valli from "@/proto/Valli.astro";
+import WorkFrame from "@/proto/WorkFrame.astro";
 
 const products = await getProducts();
+const work = VISIBLE_PORTFOLIO.filter(
+  (project) => !project.example && project.cover,
+).slice(0, 2);
+const summaries: Record<string, string> = {
+  privati: "Portfolio personali, inviti digitali e pagine per eventi.",
+  aziende: "Siti aziendali, gestionali e marketing digitale.",
+  "progetti-speciali": "Prototipi, esperienze interattive e collaborazioni.",
+};
 ---
 
 <ProtoLayout
   title={`Prodotti — ${SITE.name}`}
-  description="Le tre aree di XRORA: Privati, Aziende e Progetti speciali."
+  description="Esplora i siti, le applicazioni e i servizi di marketing digitale di XRORA per privati, aziende e progetti speciali."
   skyK={0.85}
 >
-  <PageHero
-    title="Prodotti"
-    accent="tre valli, un cielo."
-    intro="Lavoriamo su tre aree. Ognuna ha il suo paesaggio, ma lo stesso modo di fare: chiaro, veloce e seguito nel tempo."
-  />
+  <div class="catalog">
+    <section class="pt-wrap" aria-labelledby="catalog-title">
+      <div class="intro">
+        <h1 id="catalog-title">
+          Prodotti<span>.</span>
+        </h1>
+        <p>
+          Scegli l’area più vicina al tuo progetto. Puoi richiedere un singolo
+          servizio o combinarne diversi.
+        </p>
+      </div>
+      <ul class="areas">
+        {MARKET_AREAS.map((area) => (
+          <li data-rise>
+            <a class="landscape" href={withBase(`/prodotti/${area.slug}/`)}>
+              <img
+                src={withBase(`/images/editorial/${area.slug}.webp`)}
+                width="720"
+                height="720"
+                alt=""
+              />
+              <div class="caption">
+                <h2>{area.title}</h2>
+                <p>{summaries[area.slug] ?? area.description}</p>
+              </div>
+              <span class="arrow" aria-hidden="true">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" />
+                </svg>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  <Valli mode="stack" />
-
-  <section class="pt-sec" aria-labelledby="pt-prod-t">
-    <div class="pt-wrap">
-      <h2 id="pt-prod-t" class="pt-h2" data-rise>
-        I prodotti
-        <br />
-        <em>stanno arrivando.</em>
-      </h2>
-      {products.length > 0 ? (
+    {products.length > 0 && (
+      <section class="pt-wrap selection" aria-labelledby="products-title">
+        <h2 class="pt-h2" id="products-title" data-rise>
+          Prodotti a catalogo
+        </h2>
         <div class="pt-posts">
           {products.map((product) => (
-            <ProductCard product={product} />
+            <div data-rise>
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
-      ) : (
-        <div class="pt-soon pt-glass" data-rise>
-          <strong>{PRODUCTS_PAGE.comingSoon.title}</strong>
-          <p>{PRODUCTS_PAGE.comingSoon.text}</p>
-        </div>
-      )}
-    </div>
-  </section>
+      </section>
+    )}
 
+    {work.length > 0 && (
+      <section class="pt-wrap selection" aria-labelledby="work-title">
+        <div class="work-head" data-rise>
+          <h2 class="pt-h2" id="work-title">
+            Progetti <em>realizzati</em>
+          </h2>
+          <a class="pt-link" href={withBase("/portfolio/")}>
+            Vai al portfolio <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <ul class="projects">
+          {work.map((project) => (
+            <li data-rise>
+              <a class="project" href={withBase(`/portfolio/${project.slug}/`)}>
+                <WorkFrame project={project} />
+                <h3>
+                  {project.title} <span aria-hidden="true">↗</span>
+                </h3>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
   <Alba
-    line1="Hai già un'idea?"
-    line2="Partiamo da lì."
-    text="Anche un prodotto che non c'è ancora può diventare il primo della lista. Raccontacelo."
+    line1="Da dove"
+    line2="partiamo?"
+    text="Raccontaci cosa vuoi realizzare. Ti aiutiamo a scegliere i servizi e a definire tempi e costi."
   />
 </ProtoLayout>
+
+<style>
+  .catalog {
+    padding: clamp(8rem, 16svh, 12rem) var(--pad) 0;
+  }
+  .intro,
+  .work-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    margin-bottom: clamp(2rem, 5svh, 4rem);
+  }
+  h1 {
+    font-size: clamp(3.6rem, 9.5vw, 8.5rem);
+    line-height: 1;
+    letter-spacing: -0.065em;
+    font-weight: 800;
+  }
+  h1 span,
+  .project span {
+    color: var(--mint);
+  }
+  .intro p {
+    color: var(--ink-2);
+    max-width: 24rem;
+    margin-bottom: 0.3rem;
+    line-height: 1.55;
+  }
+  .areas,
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 1.55vw, 1.5rem);
+  }
+  .landscape {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(24rem, 54svh, 35rem);
+    padding: clamp(1.25rem, 2.2vw, 2rem);
+    border-radius: 1.5rem;
+    background: #101725;
+    color: #fff;
+    text-decoration: none;
+  }
+  .landscape img,
+  .landscape::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition: transform 900ms var(--ease);
+  }
+  .landscape::after {
+    content: "";
+    z-index: -1;
+    background: linear-gradient(
+      180deg,
+      transparent 30%,
+      rgb(3 7 15 / 22%) 48%,
+      rgb(3 7 15 / 94%)
+    );
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+    border-radius: inherit;
+  }
+  .caption h2 {
+    font-size: clamp(1.55rem, 2.55vw, 2.4rem);
+    letter-spacing: -0.045em;
+    line-height: 1.12;
+  }
+  .caption p {
+    margin-top: 0.8rem;
+    color: #e6eceb;
+    font-size: clamp(0.96rem, 1.2vw, 1.06rem);
+    line-height: 1.5;
+    max-width: 32ch;
+  }
+  .arrow {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    background: rgb(5 10 18 / 48%);
+    border: 1px solid rgb(255 255 255 / 50%);
+    border-radius: 50%;
+    transition:
+      background 250ms,
+      color 250ms;
+  }
+  .landscape:is(:hover, :focus-visible) .arrow {
+    background: white;
+    color: #07060f;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .landscape:hover img {
+      transform: scale(1.055);
+    }
+  }
+  .selection {
+    margin-top: clamp(5rem, 14svh, 10rem);
+  }
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .project {
+    display: block;
+    text-decoration: none;
+  }
+  .project h3 {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    letter-spacing: -0.03em;
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+  }
+  .project:is(:hover, :focus-visible) h3 {
+    color: var(--mint);
+  }
+  @media (max-width: 900px) {
+    .intro p {
+      max-width: 33ch;
+    }
+    .caption p {
+      min-height: 4.5em;
+    }
+  }
+  @media (max-width: 760px) {
+    .catalog {
+      padding-top: 7rem;
+    }
+    h1 {
+      font-size: clamp(3.6rem, 15vw, 5rem);
+    }
+    .intro {
+      flex-direction: column;
+      align-items: start;
+      gap: 1rem;
+    }
+    .intro p {
+      max-width: 40ch;
+    }
+    .areas,
+    .projects {
+      grid-template-columns: 1fr;
+    }
+    .landscape {
+      min-height: clamp(19rem, 85vw, 24rem);
+      padding: 1.5rem;
+    }
+    .landscape img {
+      object-position: 50% 20%;
+    }
+    .caption h2 {
+      font-size: 2rem;
+    }
+    .caption p {
+      min-height: auto;
+      margin-top: 0.5rem;
+    }
+    .projects {
+      row-gap: 2.25rem;
+    }
+  }
+</style>

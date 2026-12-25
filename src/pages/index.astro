@@ -95,8 +95,8 @@ const steps = [
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  width="1280"
-                  height="800"
+                  width={s.coverSize?.width}
+                  height={s.coverSize?.height}
                 />
               </figure>
             ))}
@@ -139,6 +139,52 @@ const steps = [
               <span style="--w:63%"></span>
             </div>
           </div>
+        </li>
+
+        <li class="pt-bento-marketing" data-tilt data-rise>
+          <div class="pt-bento-copy">
+            <h3>Digital Marketing</h3>
+            <p>
+              Coordiniamo campagne pubblicitarie e contenuti sui tuoi canali
+              social. Curiamo anche la grafica e la SEO.
+            </p>
+            <a class="pt-bento-link" href={withBase("/prodotti/aziende/#pt-off-t")}>
+              Scopri i servizi <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <svg class="pt-social-post" viewBox="0 0 220 184" aria-hidden="true">
+            <defs>
+              <linearGradient id="post-sky" x2="0" y2="1">
+                <stop stop-color="#514787" />
+                <stop offset="1" stop-color="#ffbf90" />
+              </linearGradient>
+              <clipPath id="post-crop">
+                <rect x="14" y="12" width="100" height="130" rx="10" />
+              </clipPath>
+            </defs>
+            <g transform="translate(9 17) rotate(-9 64 77)">
+              <rect x="8" y="6" width="112" height="142" rx="15" fill="var(--panel-solid)" stroke="var(--line)" />
+              <g clip-path="url(#post-crop)">
+                <path fill="url(#post-sky)" d="M14 12h100v130H14z" />
+                <circle cx="49" cy="68" r="20" fill="#ffe5bd" />
+                <path fill="#585478" d="M14 96l18-18 17 9 40-31 25 14v72H14z" />
+                <path fill="#282b48" d="M14 88l17 9 9-2 34 21 40-11v37H14z" />
+              </g>
+            </g>
+            <g transform="translate(91 7) rotate(8 64 77)">
+              <rect x="8" y="6" width="112" height="162" rx="15" fill="var(--panel-solid)" stroke="var(--line)" />
+              <g clip-path="url(#post-crop)">
+                <path fill="#18474e" d="M14 12h100v130H14z" />
+                {Array.from({ length: 18 }, (_, i) => (
+                  <path d="M0 94Q36 118 63 68T135 38" transform={`translate(0 ${i * 6 - 42})`} stroke="#5fdcb9" fill="none" />
+                ))}
+                <circle cx="64" cy="77" r="21" fill="#0c192c" />
+                <path d="M59 68l14 9-14 9z" fill="white" />
+              </g>
+              <path d="M25 159l-5-5a3 3 0 0 1 5-4 3 3 0 0 1 5 4z" fill="var(--mint)" />
+              <path d="M38 154h36m23-5h9v10l-4.5-3-4.5 3z" stroke="var(--muted)" stroke-width="1.5" fill="none" />
+            </g>
+          </svg>
         </li>
 
         <li class="pt-bento-soft" data-rise>
@@ -206,8 +252,8 @@ const steps = [
           />
         </svg>
         <ol class="pt-climb-steps">
-          {steps.map((st, i) => (
-            <li style={`--y:${st.y}px;--i:${i}`}>
+          {steps.map((st) => (
+            <li data-rise style={`--y:${st.y}px`}>
               <span class="pt-climb-dot" aria-hidden="true" />
               <h3>{st.t}</h3>
               <p>{st.d}</p>
@@ -265,8 +311,8 @@ const steps = [
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      width="1280"
-                      height="800"
+                      width={(shots[1] ?? shots[0]).coverSize?.width}
+                      height={(shots[1] ?? shots[0]).coverSize?.height}
                     />
                   </figure>
                 )}

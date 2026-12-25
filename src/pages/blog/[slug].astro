@@ -1,0 +1,126 @@
+---
+import { render } from "astro:content";
+import { getArticles } from "@/lib/blog";
+import { SITE } from "@/data/site";
+import { withBase } from "@/lib/url";
+import ProtoLayout from "@/proto/ProtoLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getArticles();
+  return posts.map((post, index) => ({
+    params: { slug: post.entry.id },
+    props: { post, next: posts[(index + 1) % posts.length]! },
+  }));
+}
+const { post, next } = Astro.props;
+const { Content } = await render(post.entry);
+---
+
+<ProtoLayout
+  title={`${post.title} — ${SITE.name}`}
+  description={post.excerpt}
+  articleCover={post.cover}
+  skyK={0.55}
+>
+  <article class="reading">
+    <header>
+      <a class="pt-back" href={withBase("/blog/")}>
+        ← Tutti gli articoli
+      </a>
+      <p class="pt-meta">
+        {post.category} · {post.minutes} min di lettura
+      </p>
+      <h1>{post.title}</h1>
+      <p class="intro">{post.excerpt}</p>
+    </header>
+    <div class="pt-prose pt-glass">
+      <Content />
+    </div>
+    <nav aria-label="Altri articoli">
+      <a class="pt-link" href={withBase("/blog/")}>
+        ← Blog
+      </a>
+      {next.url !== post.url && (
+        <a class="next" href={next.url}>
+          <span>Articolo successivo →</span>
+          {next.title}
+        </a>
+      )}
+    </nav>
+  </article>
+</ProtoLayout>
+
+<style>
+  .reading {
+    padding: clamp(7rem, 15svh, 10rem) var(--pad) 8rem;
+  }
+  header {
+    max-width: 56rem;
+    margin: 0 auto clamp(2rem, 6svh, 4rem);
+  }
+  .pt-meta {
+    margin: 1rem 0;
+    line-height: 1.4;
+  }
+  h1 {
+    font-size: clamp(2.15rem, 5vw, 4.4rem);
+    line-height: 1.09;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+  .intro {
+    max-width: 62ch;
+    margin-top: 1.5rem;
+    color: var(--ink-2);
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  }
+  .pt-prose {
+    max-width: 56rem;
+    line-height: 1.8;
+    background: var(--panel-solid);
+    overflow-wrap: anywhere;
+  }
+  .pt-prose :global(p:first-child) {
+    margin-top: 0;
+  }
+  .pt-prose :global(li + li) {
+    margin-top: 0.7rem;
+  }
+  .pt-prose :global(pre) {
+    max-width: 100%;
+    overflow: auto;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 0.8rem;
+    font-size: 0.88rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  nav {
+    max-width: 56rem;
+    margin: 2.5rem auto 0;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  nav a {
+    text-decoration: none;
+  }
+  .pt-link {
+    flex: none;
+  }
+  .next {
+    display: grid;
+    max-width: 32ch;
+    text-align: right;
+    font-weight: 600;
+  }
+  .next span {
+    font-size: 0.9rem;
+    color: var(--mint);
+  }
+  .next:hover {
+    text-decoration: underline;
+  }
+</style>

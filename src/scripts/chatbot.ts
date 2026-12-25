@@ -100,7 +100,12 @@ export function initBot() {
 
   if (reloaded()) clear();
   let msgs = load();
-  let busy = false;
+  // Elimina i vecchi link precompilati che contenevano la domanda.
+  if (msgs.some((m) => m.links?.some((l) => /[?&](text|body)=/.test(l.href)))) {
+    clear();
+    msgs = [];
+  }
+  let timer: number | undefined;
 
   const href = (h: string) =>
     h.startsWith("/") ? `${data.base.replace(/\/$/, "")}${h}` : h;
@@ -131,6 +136,10 @@ export function initBot() {
   };
 
   const push = (m: Msg) => {
+    if (msgs.length >= 40) {
+      msgs.shift();
+      log.firstElementChild?.remove();
+    }
     msgs.push(m);
     save(msgs);
     render(m);
@@ -149,18 +158,17 @@ export function initBot() {
   const reply = (question: string): Msg => {
     const hit = match(question, data.intents);
     if (hit) return { from: "bot", text: hit.answer, links: hit.links };
-    const q = encodeURIComponent(`Ciao XRORA, ho una domanda: ${question}`);
     const links: Link[] = [];
     if (data.whatsapp) {
       links.push({
         label: "Chiedilo su WhatsApp",
-        href: `${data.whatsapp}?text=${q}`,
+        href: data.whatsapp,
       });
     }
     if (data.email) {
       links.push({
         label: "Chiedilo per email",
-        href: `mailto:${data.email}?subject=${encodeURIComponent("Domanda dal sito")}&body=${q}`,
+        href: `mailto:${data.email}?subject=${encodeURIComponent("Domanda dal sito")}`,
       });
     }
     return { from: "bot", text: data.fallback, links };
@@ -168,16 +176,15 @@ export function initBot() {
 
   const ask = (text: string) => {
     const q = text.trim();
-    if (!q || busy) return;
-    busy = true;
+    if (!q || timer !== undefined) return;
     chips.hidden = true;
     push({ from: "me", text: q });
     const dots = typing();
-    window.setTimeout(
+    timer = window.setTimeout(
       () => {
         dots.remove();
         push(reply(q));
-        busy = false;
+        timer = undefined;
       },
       reduce ? 0 : 650 + Math.min(q.length * 12, 600),
     );
@@ -201,7 +208,8 @@ export function initBot() {
 
   // Nuova conversazione: cancella tutto e riparte dal saluto.
   const restart = () => {
-    if (busy) return;
+    window.clearTimeout(timer);
+    timer = undefined;
     msgs = [];
     clear();
     log.replaceChildren();
@@ -210,6 +218,16 @@ export function initBot() {
     input.value = "";
     input.focus();
   };
+
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    window.clearTimeout(timer);
+    timer = undefined;
+    msgs = load();
+    input.value = "";
+    log.replaceChildren();
+    if (!panel.hidden) open(true);
+  });
 
   toggle.addEventListener("click", () => open(Boolean(panel.hidden)));
   root.querySelector("[data-bot-reset]")?.addEventListener("click", restart);

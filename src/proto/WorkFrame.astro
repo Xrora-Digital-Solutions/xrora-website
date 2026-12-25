@@ -27,6 +27,8 @@ const host = project.url
   {project.cover ? (
     <img
       class="pt-frame-img"
+      width={project.coverSize?.width}
+      height={project.coverSize?.height}
       src={withBase(`/portfolio/${project.cover}`)}
       alt=""
       loading={large ? "eager" : "lazy"}

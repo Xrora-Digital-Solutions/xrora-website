@@ -5,102 +5,50 @@ import Alba from "@/proto/Alba.astro";
 import PageHero from "@/proto/PageHero.astro";
 import ProtoLayout from "@/proto/ProtoLayout.astro";
 
-const categories = ["Tutti", "Sviluppo", "Design", "Prodotto", "Accessibilità"];
+import { getArticles } from "@/lib/blog";
 
-const featured = {
-  category: "Sviluppo",
-  title: "Un sito veloce lascia spazio alle idee",
-  excerpt:
-    "Le prestazioni non sono un dettaglio tecnico: aiutano le persone a trovare ciò che cercano, senza attese e senza attrito.",
-  readTime: "6 min di lettura",
-};
-
-const posts = [
-  {
-    category: "Design",
-    title: "Un design system comincia dalle decisioni",
-    excerpt:
-      "Colori e componenti funzionano quando rendono più semplici le scelte di ogni giorno.",
-    readTime: "5 min",
-  },
-  {
-    category: "Prodotto",
-    title: "Una buona pagina accompagna, non interrompe",
-    excerpt:
-      "Gerarchia, contenuti e interazioni: progettare il percorso prima dei singoli elementi.",
-    readTime: "7 min",
-  },
-  {
-    category: "Sviluppo",
-    title: "Meno complessità, più spazio per il progetto",
-    excerpt:
-      "Come scegliere strumenti web che aiutano a costruire e mantenere un prodotto digitale.",
-    readTime: "6 min",
-  },
-  {
-    category: "Design",
-    title: "La coerenza visiva si vede nei dettagli",
-    excerpt:
-      "Tipografia, spazi e stati interattivi: piccoli elementi che danno ritmo a un’esperienza.",
-    readTime: "4 min",
-  },
-  {
-    category: "Accessibilità",
-    title: "Accessibilità: un buon punto di partenza",
-    excerpt:
-      "Contrasto, tastiera e struttura semantica possono entrare nel lavoro fin dal primo giorno.",
-    readTime: "8 min",
-  },
-  {
-    category: "Prodotto",
-    title: "Prima del lancio, c’è la manutenzione",
-    excerpt:
-      "Un prodotto digitale cresce con verifiche regolari, contenuti aggiornati e scelte misurabili.",
-    readTime: "5 min",
-  },
-];
-
-const hue: Record<string, number> = {
-  Sviluppo: 160,
-  Design: 265,
-  Prodotto: 195,
-  Accessibilità: 130,
-};
+const articles = await getArticles();
+const featured = articles[0]!;
+const posts = articles.slice(1);
+const categories = ["Tutti", ...new Set(posts.map((post) => post.category))];
 ---
 
 <ProtoLayout
   title={`Blog — ${SITE.name}`}
-  description="Appunti e idee di XRORA su sviluppo web, design, prodotti digitali e accessibilità."
+  description="Guide XRORA su sviluppo web, marketing digitale, design, prodotti e accessibilità."
   skyK={0.8}
 >
   <PageHero
     title="Blog"
-    accent="idee che prendono forma."
-    intro="Appunti, metodi e prospettive sul digitale: quello che impariamo progettando e costruendo esperienze web."
+    accent="dentro i progetti."
+    intro="Guide pratiche su siti, design e marketing digitale, con esempi dal portfolio di XRORA."
   />
 
   <section class="pt-sec" style="padding-top:0" aria-labelledby="pt-feat-t">
     <div class="pt-wrap">
-      <article class="pt-feature pt-glass" data-rise>
-        <div
-          class="pt-feature-img"
-          role="img"
-          aria-label="Scie di luce sotto l'aurora boreale"
-          style={`background-image:url('${withBase("/blog/velocita.jpg")}')`}
-        ></div>
+      <a href={featured.url} class="pt-feature pt-glass" data-rise>
+        <div class="feature-art">
+          <img
+            src={withBase(featured.cover)}
+            alt=""
+            width="1897"
+            height="830"
+          />
+        </div>
         <div class="pt-feature-copy">
           <p class="pt-meta">
-            In evidenza · {featured.category} · {featured.readTime}
+            In evidenza · {featured.category} · {featured.minutes} min
           </p>
           <h2 id="pt-feat-t">{featured.title}</h2>
           <p>{featured.excerpt}</p>
+          <span class="pt-link">
+            Leggi l’articolo <span aria-hidden="true">→</span>
+          </span>
         </div>
-      </article>
+      </a>
 
       <h2 class="pt-h2" style="margin-top:clamp(4rem,9vw,7rem)" data-rise>
-        Ultimi
-        <br />
-        <em>articoli.</em>
+        Altri <em>articoli.</em>
       </h2>
       <div class="pt-filters" role="group" aria-label="Filtra per argomento">
         {categories.map((c, i) => (
@@ -116,21 +64,32 @@ const hue: Record<string, number> = {
       </div>
       <p class="sr-only" aria-live="polite" data-count></p>
       <div class="pt-posts">
-        {posts.map((post, i) => (
-          <article class="pt-post pt-glass" data-cat={post.category}>
-            <div
-              class="pt-post-art"
-              aria-hidden="true"
-              style={`--hue:${hue[post.category] ?? 160};--ax:${20 + ((i * 23) % 60)}%`}
-            ></div>
+        {posts.map((post) => (
+          <a
+            class="pt-post pt-glass"
+            href={post.url}
+            data-rise
+            data-cat={post.category}
+          >
+            <img
+              class="post-cover"
+              src={withBase(post.cover)}
+              alt=""
+              width="508"
+              height="508"
+              loading="lazy"
+            />
             <div class="pt-post-copy">
               <p class="pt-meta">
-                {post.category} · {post.readTime}
+                {post.category} · {post.minutes} min
               </p>
               <h3>{post.title}</h3>
               <p>{post.excerpt}</p>
+              <span class="pt-link" aria-hidden="true">
+                Leggi <span>→</span>
+              </span>
             </div>
-          </article>
+          </a>
         ))}
       </div>
     </div>
@@ -159,7 +118,50 @@ const hue: Record<string, number> = {
         c.hidden = !show;
         if (show) n++;
       });
-      if (count) count.textContent = `${n} articoli`;
+      if (count) count.textContent = n === 1 ? "1 articolo" : `${n} articoli`;
     }),
   );
 </script>
+
+<style>
+  .pt-feature,
+  .pt-post {
+    text-decoration: none;
+  }
+  .pt-feature:hover h2,
+  .pt-post:hover h3 {
+    color: var(--mint);
+  }
+  .feature-art {
+    display: grid;
+    align-items: center;
+    padding: clamp(1rem, 3vw, 2.25rem);
+    background: linear-gradient(145deg, #2c605d, #111128);
+  }
+  .feature-art img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.65rem;
+    box-shadow: 0 12px 32px #0005;
+  }
+  .post-cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+  }
+  .pt-post:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+  .pt-post-copy {
+    flex: 1;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .pt-post-copy .pt-link {
+    margin-top: 0.7rem;
+  }
+  .pt-meta {
+    line-height: 1.5;
+  }
+</style>

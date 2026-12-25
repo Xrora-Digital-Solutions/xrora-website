@@ -40,7 +40,19 @@ const legal = defineCollection({
   }),
 });
 
+const blog = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
+  schema: z.object({
+    title: z.string().min(1),
+    category: z.string().min(1),
+    excerpt: z.string().min(1),
+    cover: z.string().startsWith("/"),
+    order: z.number().int().positive(),
+  }),
+});
+
 export const collections = {
+  blog,
   products,
   legal,
 };

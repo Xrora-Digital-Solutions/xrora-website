@@ -68,9 +68,9 @@ export const MARKET_AREAS: readonly MarketArea[] = [
     slug: "aziende",
     title: "Aziende",
     description:
-      "Siti e strumenti per aziende e professionisti, da usare nel lavoro di ogni giorno.",
+      "Siti, applicazioni e marketing digitale per aziende e professionisti.",
     intro:
-      "Dal sito della tua attività agli strumenti interni per clienti, ordini e appuntamenti: costruiamo quello che serve al tuo lavoro e lo seguiamo nel tempo.",
+      "Creiamo il sito e gli strumenti per gestire clienti, ordini e appuntamenti. Curiamo anche la comunicazione della tua attività online.",
     icon: "briefcase",
     offersHeading: "Cosa facciamo per le aziende",
     offers: [
@@ -91,6 +91,12 @@ export const MARKET_AREAS: readonly MarketArea[] = [
         description:
           "Colleghiamo il sito agli strumenti che usi già, per evitare lavoro ripetuto.",
         icon: "compass",
+      },
+      {
+        title: "Marketing digitale e comunicazione",
+        description:
+          "Gestiamo i tuoi social e coordiniamo le campagne pubblicitarie con i contenuti del sito e dei post. Pianifichiamo le uscite, prepariamo le grafiche e curiamo la SEO. Su richiesta, realizziamo anche foto e Reel per le campagne.",
+        icon: "spark",
       },
       {
         title: "Assistenza nel tempo",
@@ -365,8 +371,8 @@ export const CONTACT_PAGE = {
     text: "Passa a trovarci su appuntamento: scrivici prima, così ci facciamo trovare.",
     directions: "Indicazioni",
     osm: "Apri in OpenStreetMap",
-    load: "Mostra la mappa interattiva",
-    note: "La mappa viene caricata da OpenStreetMap solo quando la apri.",
+    load: "Attiva la mappa",
+    note: "Attivando la mappa accetti di condividere il tuo IP con OpenStreetMap. Puoi chiuderla in ogni momento.",
   },
   form: {
     heading: "Modulo di contatto",
@@ -377,10 +383,9 @@ export const CONTACT_PAGE = {
       { value: "Progetto speciale", icon: "spark" },
       { value: "Altro", icon: "chat" },
     ] satisfies readonly { value: string; icon: IconName }[],
-    nameLabel: "Nome",
+    nameLabel: "Nome (facoltativo)",
     emailLabel: "Email",
     messageLabel: "Messaggio",
-    consentLabel: "Ho letto la",
     consentLink: "Privacy Policy",
     submit: "Invia messaggio",
     sending: "Invio in corso…",
@@ -543,8 +548,8 @@ export const AREA_EXTRAS: Record<string, AreaExtra> = {
         a: "Restiamo a disposizione per aggiornamenti, modifiche e nuove funzioni, con un accordo chiaro su tempi e costi.",
       },
       {
-        q: "Possiamo partire da una parte sola?",
-        a: "Certo. Spesso conviene iniziare da ciò che fa risparmiare più tempo e aggiungere il resto un passo alla volta.",
+        q: "Possiamo scegliere un solo servizio?",
+        a: "Sì, potete scegliere ogni servizio singolarmente o combinarne diversi. Ad esempio, possiamo gestire i social anche se avete già un sito.",
       },
     ],
   },

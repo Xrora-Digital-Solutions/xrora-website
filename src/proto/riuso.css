@@ -1074,7 +1074,15 @@
   height: 100%;
   border: 0;
 }
-.oz-map.is-live > :not(iframe) {
+.oz-map.is-live > [data-map-close] {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.55rem 0.9rem;
+}
+.oz-map > [data-map-close][hidden],
+.oz-map.is-live > :not(iframe, [data-map-close]) {
   display: none;
 }
 @media (max-width: 899px) {

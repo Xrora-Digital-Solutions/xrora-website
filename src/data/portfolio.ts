@@ -24,6 +24,7 @@ export interface PortfolioProject {
   readonly services: readonly string[];
   /** Immagine in public/portfolio/, es. "studio-rossi.jpg". */
   readonly cover?: string;
+  readonly coverSize?: { width: number; height: number };
   /** Indirizzo del lavoro online, se c'è. */
   readonly url?: string;
   /** Com'era prima (facoltativo: se manca, la sezione non compare). */
@@ -52,7 +53,8 @@ export const PORTFOLIO: readonly PortfolioProject[] = [
     summary:
       "Il sito di un fotografo per eventi in Sicilia: matrimoni, feste private ed eventi pubblici, con i lavori in primo piano e la richiesta di preventivo.",
     services: ["Sito vetrina", "Design", "Sviluppo"],
-    cover: "salvo-nicolosi.jpg",
+    cover: "salvo-nicolosi.webp",
+    coverSize: { width: 1897, height: 830 },
     url: "https://www.salvonicolosiph.it/",
     work: [
       "I lavori in evidenza scorrono in un carosello nella pagina principale, con il portfolio completo in una pagina dedicata.",
@@ -70,7 +72,8 @@ export const PORTFOLIO: readonly PortfolioProject[] = [
     summary:
       "Il sito di una makeup artist per spose, eventi e shooting: servizi con i prezzi di partenza, lavori, recensioni e contatto diretto su Instagram.",
     services: ["Sito vetrina", "Design", "Sviluppo"],
-    cover: "agata-makeup-beauty.jpg",
+    cover: "agata-makeup-beauty.webp",
+    coverSize: { width: 1897, height: 927 },
     url: "https://agatamakeupbeauty1.github.io/agata-makeup-beauty/",
     work: [
       "Servizi presentati con i prezzi di partenza: trucco sposa, eventi e servizi editoriali.",

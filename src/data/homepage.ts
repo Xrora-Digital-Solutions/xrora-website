@@ -28,7 +28,7 @@ export const WEB_DEV_CONTENT = {
   heading: "Sviluppo Web",
   activeServiceCount: 1,
   intro:
-    "Facciamo siti e applicazioni web per aziende e professionisti. Partiamo da quello che ti serve davvero e lo costruiamo insieme a te.",
+    "Realizziamo siti e applicazioni web e curiamo il marketing digitale per aziende e professionisti. Puoi scegliere i servizi singolarmente o combinarli.",
   pillars: [
     {
       title: "Siti aziendali",

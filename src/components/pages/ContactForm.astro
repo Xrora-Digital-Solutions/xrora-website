@@ -11,7 +11,7 @@ const configured = Boolean(CONTACT_CONFIG.formEndpoint || CONTACT_CONFIG.email);
 <form
   id="contact-form"
   class="oz-form"
-  novalidate
+  method="post"
   data-endpoint={CONTACT_CONFIG.formEndpoint ?? ""}
   data-email={CONTACT_CONFIG.email ?? ""}
   data-sending={f.sending}
@@ -46,7 +46,6 @@ const configured = Boolean(CONTACT_CONFIG.formEndpoint || CONTACT_CONFIG.email);
       type="text"
       autocomplete="name"
       placeholder=" "
-      required
     />
     <label for="cf-name">{f.nameLabel}</label>
   </div>
@@ -57,9 +56,12 @@ const configured = Boolean(CONTACT_CONFIG.formEndpoint || CONTACT_CONFIG.email);
       type="email"
       autocomplete="email"
       placeholder=" "
-      required
+      required={Boolean(CONTACT_CONFIG.formEndpoint)}
     />
-    <label for="cf-email">{f.emailLabel}</label>
+    <label for="cf-email">
+      {f.emailLabel}
+      {!CONTACT_CONFIG.formEndpoint && " di risposta (facoltativa)"}
+    </label>
   </div>
   <div class="oz-float">
     <textarea
@@ -71,15 +73,27 @@ const configured = Boolean(CONTACT_CONFIG.formEndpoint || CONTACT_CONFIG.email);
     ></textarea>
     <label for="cf-message">{f.messageLabel}</label>
   </div>
-  <label class="oz-check">
-    <input type="checkbox" name="privacy" required />
+  <p class="oz-check">
     <span>
-      {`${f.consentLabel} `}
-      <a href={withBase("/privacy-policy/")}>{f.consentLink}</a>
+      {CONTACT_CONFIG.formEndpoint
+        ? "Usiamo i dati per rispondere alla tua richiesta."
+        : "Si aprirà una bozza nella tua app di posta. Riceveremo il messaggio solo quando lo invierai."}
+      <a
+        href={withBase("/privacy-policy/")}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {f.consentLink}
+      </a>
     </span>
-  </label>
-  <button type="submit" class="oz-btn oz-btn-accent oz-send">
-    <span class="oz-send-label">{f.submit}</span>
+  </p>
+  <noscript>
+    Per contattarci senza JavaScript, scrivi a {CONTACT_CONFIG.email}.
+  </noscript>
+  <button type="submit" class="oz-btn oz-btn-accent oz-send" disabled>
+    <span class="oz-send-label">
+      {CONTACT_CONFIG.formEndpoint ? f.submit : "Prepara email"}
+    </span>
     <span class="oz-send-plane" aria-hidden="true">
       <svg
         viewBox="0 0 24 24"
@@ -114,7 +128,8 @@ const configured = Boolean(CONTACT_CONFIG.formEndpoint || CONTACT_CONFIG.email);
     send.classList.add("is-flying");
     window.setTimeout(() => send.classList.remove("is-flying"), 1600);
   };
-  if (form && status) {
+  if (form && status && send) {
+    send.disabled = false;
     const d = form.dataset;
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -129,6 +144,8 @@ const configured = Boolean(CONTACT_CONFIG.formEndpoint || CONTACT_CONFIG.email);
         try {
           const res = await fetch(d.endpoint, {
             method: "POST",
+            credentials: "omit",
+            referrerPolicy: "no-referrer",
             body: data,
             headers: { Accept: "application/json" },
           });
@@ -141,11 +158,12 @@ const configured = Boolean(CONTACT_CONFIG.formEndpoint || CONTACT_CONFIG.email);
           status.textContent = d.error ?? "";
         }
       } else if (d.email) {
-        const subject = encodeURIComponent(
-          `${topic ? `${topic} · ` : ""}Contatto dal sito: ${data.get("nome")}`,
-        );
+        const subject = encodeURIComponent(topic || "Contatto dal sito");
+        const contact = [data.get("nome"), data.get("email")]
+          .filter(Boolean)
+          .join(" — ");
         const body = encodeURIComponent(
-          `${data.get("messaggio")}\n\n${data.get("nome")} — ${data.get("email")}`,
+          [data.get("messaggio"), contact].filter(Boolean).join("\n\n"),
         );
         status.textContent = d.mailto ?? "";
         fly();

@@ -359,35 +359,67 @@ export function initSky() {
   requestAnimationFrame(frame);
 }
 
-/**
- * Elementi che entrano una volta sola quando arrivano sullo schermo.
- * Si osserva il genitore, perché il clip-path dell'elemento ne nasconde il riquadro.
- */
+/** Ogni elemento entra una sola volta, anche nelle griglie a colonna singola. */
 export function initRise() {
-  const items = [...document.querySelectorAll<HTMLElement>("[data-rise]")];
-  if (
-    matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    !("IntersectionObserver" in window)
-  ) {
+  const items = document.querySelectorAll<HTMLElement>("[data-rise]");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  if (motion.matches || !("IntersectionObserver" in window)) {
     items.forEach((el) => el.classList.add("is-in"));
     return;
   }
-  const groups = new Map<Element, HTMLElement[]>();
-  items.forEach((el) => {
-    const k = el.parentElement ?? el;
-    groups.set(k, [...(groups.get(k) ?? []), el]);
-  });
   const io = new IntersectionObserver(
     (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        groups.get(e.target)?.forEach((el) => el.classList.add("is-in"));
-        io.unobserve(e.target);
+      const rows = new Map<Element, number>();
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target as HTMLElement;
+        io.unobserve(el);
+        if (!el.classList.contains("rise-pending")) continue;
+        const parent = el.parentElement ?? el;
+        const index = rows.get(parent) ?? 0;
+        rows.set(parent, index + 1);
+        el.style.setProperty("--rise-delay", Math.min(index, 3) * 100 + "ms");
+        el.classList.remove("rise-pending");
+        el.classList.add("rise-enter", "is-in");
+        const finish = (event: AnimationEvent) => {
+          if (event.target !== el || event.animationName !== "pt-scroll-rise")
+            return;
+          el.classList.remove("rise-enter");
+          el.removeEventListener("animationend", finish);
+          el.removeEventListener("animationcancel", finish);
+        };
+        el.addEventListener("animationend", finish);
+        el.addEventListener("animationcancel", finish);
       }
     },
-    { threshold: 0.08, rootMargin: "0px 0px -5% 0px" },
+    { rootMargin: "0px 0px -48px 0px" },
   );
-  groups.forEach((_, k) => io.observe(k));
+
+  // Evita di nascondere la parte già visibile al caricamento o al ritorno.
+  const fold = window.innerHeight - 48;
+  const pending = new Set(
+    [...items].filter(
+      (el) =>
+        !el.getClientRects().length || el.getBoundingClientRect().top >= fold,
+    ),
+  );
+  items.forEach((el) => {
+    if (!pending.has(el)) {
+      el.classList.add("is-in");
+      return;
+    }
+    el.classList.add("rise-pending");
+    io.observe(el);
+  });
+  const showAll = () => {
+    io.disconnect();
+    items.forEach((el) => {
+      el.classList.remove("rise-pending", "rise-enter");
+      el.classList.add("is-in");
+    });
+  };
+  motion.addEventListener("change", showAll, { once: true });
+  window.addEventListener("beforeprint", showAll, { once: true });
 }
 
 /** Pulsanti che si avvicinano un poco al mouse. */

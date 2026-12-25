@@ -1,4 +1,5 @@
 ---
+import { withBase } from "@/lib/url";
 import SocialIcon from "@/proto/SocialIcon.astro";
 import { iconFor } from "@/proto/social";
 import ContactForm from "@/components/pages/ContactForm.astro";
@@ -40,7 +41,7 @@ const mapSrc = a
       </h2>
       <div class="pt-channels">
         {CONTACT_CONFIG.email && (
-          <div class="pt-channel pt-glass">
+          <div class="pt-channel pt-glass" data-rise>
             <span class="pt-ch-label">
               <SocialIcon name="mail" />
               {c.email.title}
@@ -62,6 +63,7 @@ const mapSrc = a
         {whatsapp && (
           <a
             class="pt-channel pt-glass"
+            data-rise
             href={whatsapp.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -77,6 +79,7 @@ const mapSrc = a
         {socials.map((s) => (
           <a
             class="pt-channel pt-glass"
+            data-rise
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -92,11 +95,11 @@ const mapSrc = a
       </div>
 
       <div class="pt-contact-grid">
-        <div class="pt-form-box pt-glass">
+        <div class="pt-form-box pt-glass" data-rise>
           <h2>{CONTACT_PAGE.form.heading}</h2>
           <ContactForm />
         </div>
-        <aside class="pt-steps pt-glass" aria-labelledby="pt-steps-t">
+        <aside class="pt-steps pt-glass" data-rise aria-labelledby="pt-steps-t">
           <h2
             id="pt-steps-t"
             class="pt-h2"
@@ -151,6 +154,9 @@ const mapSrc = a
           </div>
         </div>
         <div class="oz-map pt-glass" data-map={mapSrc}>
+          <button type="button" class="pt-btn" data-map-close hidden>
+            Chiudi mappa
+          </button>
           <svg
             class="oz-map-art"
             viewBox="0 0 600 400"
@@ -184,7 +190,16 @@ const mapSrc = a
             <button type="button" class="pt-btn" data-map-load>
               {CONTACT_PAGE.office.load}
             </button>
-            <small>{CONTACT_PAGE.office.note}</small>
+            <small>
+              {CONTACT_PAGE.office.note}
+              <a
+                href={withBase("/privacy-policy/")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Privacy
+              </a>
+            </small>
           </div>
         </div>
       </div>
@@ -194,7 +209,19 @@ const mapSrc = a
 
 <script>
   document.querySelectorAll<HTMLElement>("[data-map]").forEach((box) => {
-    box.querySelector("[data-map-load]")?.addEventListener("click", () => {
+    const load = box.querySelector<HTMLButtonElement>("[data-map-load]")!;
+    const close = box.querySelector<HTMLButtonElement>("[data-map-close]")!;
+    const unload = () => {
+      box.querySelector("iframe")?.remove();
+      box.classList.remove("is-live");
+      close.hidden = true;
+    };
+    close.addEventListener("click", () => {
+      unload();
+      load.focus({ preventScroll: true });
+    });
+    window.addEventListener("pagehide", unload);
+    load.addEventListener("click", () => {
       const frame = document.createElement("iframe");
       frame.src = box.dataset.map ?? "";
       frame.title = "Mappa della sede XRORA";
@@ -202,6 +229,8 @@ const mapSrc = a
       frame.referrerPolicy = "no-referrer";
       box.classList.add("is-live");
       box.append(frame);
+      close.hidden = false;
+      close.focus({ preventScroll: true });
     });
   });
   document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => {
