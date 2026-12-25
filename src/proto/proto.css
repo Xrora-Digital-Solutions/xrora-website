@@ -435,8 +435,12 @@ main::before {
   [data-rise].rise-enter:not(:focus-within) {
     animation: pt-scroll-rise 560ms var(--ease) var(--rise-delay, 0ms) backwards;
   }
-  [data-rise="left"] { --rise-from: -1.3rem 0; }
-  [data-rise="scale"] { --rise-scale: 0.97; }
+  [data-rise="left"] {
+    --rise-from: -1.3rem 0;
+  }
+  [data-rise="scale"] {
+    --rise-scale: 0.97;
+  }
   @keyframes pt-scroll-rise {
     from {
       opacity: 0;
@@ -950,11 +954,21 @@ main::before {
   text-wrap: pretty;
 }
 @media (max-width: 640px) {
-  .pt-hero-t { font-size: 18vw; }
-  .pt-hero-t em { font-size: 9vw; }
-  .pt-back + .pt-hero-t { font-size: 12.5vw; }
-  .pt-back + .pt-hero-t em { font-size: 8vw; }
-  .pt-hero-t:only-child { font-size: 11vw; }
+  .pt-hero-t {
+    font-size: 18vw;
+  }
+  .pt-hero-t em {
+    font-size: 9vw;
+  }
+  .pt-back + .pt-hero-t {
+    font-size: 12.5vw;
+  }
+  .pt-back + .pt-hero-t em {
+    font-size: 8vw;
+  }
+  .pt-hero-t:only-child {
+    font-size: 11vw;
+  }
 }
 .pt-hero-tags {
   display: flex;

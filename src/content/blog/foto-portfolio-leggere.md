@@ -19,11 +19,14 @@ Ecco una miniatura in una pagina che lascia il 5% di margine per lato su telefon
 ```html
 <img
   src="/foto/festa-720.webp"
-  srcset="/foto/festa-360.webp 360w,
-          /foto/festa-720.webp 720w,
-          /foto/festa-1440.webp 1440w"
+  srcset="
+    /foto/festa-360.webp   360w,
+    /foto/festa-720.webp   720w,
+    /foto/festa-1440.webp 1440w
+  "
   sizes="(min-width: 800px) 360px, 90vw"
-  width="720" height="480"
+  width="720"
+  height="480"
   loading="lazy"
   alt="Ballerina in costume dorato tra le luci della sfilata"
 />

@@ -148,7 +148,10 @@ const steps = [
               Coordiniamo campagne pubblicitarie e contenuti sui tuoi canali
               social. Curiamo anche la grafica e la SEO.
             </p>
-            <a class="pt-bento-link" href={withBase("/prodotti/aziende/#pt-off-t")}>
+            <a
+              class="pt-bento-link"
+              href={withBase("/prodotti/aziende/#pt-off-t")}
+            >
               Scopri i servizi <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -163,7 +166,15 @@ const steps = [
               </clipPath>
             </defs>
             <g transform="translate(9 17) rotate(-9 64 77)">
-              <rect x="8" y="6" width="112" height="142" rx="15" fill="var(--panel-solid)" stroke="var(--line)" />
+              <rect
+                x="8"
+                y="6"
+                width="112"
+                height="142"
+                rx="15"
+                fill="var(--panel-solid)"
+                stroke="var(--line)"
+              />
               <g clip-path="url(#post-crop)">
                 <path fill="url(#post-sky)" d="M14 12h100v130H14z" />
                 <circle cx="49" cy="68" r="20" fill="#ffe5bd" />
@@ -172,17 +183,38 @@ const steps = [
               </g>
             </g>
             <g transform="translate(91 7) rotate(8 64 77)">
-              <rect x="8" y="6" width="112" height="162" rx="15" fill="var(--panel-solid)" stroke="var(--line)" />
+              <rect
+                x="8"
+                y="6"
+                width="112"
+                height="162"
+                rx="15"
+                fill="var(--panel-solid)"
+                stroke="var(--line)"
+              />
               <g clip-path="url(#post-crop)">
                 <path fill="#18474e" d="M14 12h100v130H14z" />
                 {Array.from({ length: 18 }, (_, i) => (
-                  <path d="M0 94Q36 118 63 68T135 38" transform={`translate(0 ${i * 6 - 42})`} stroke="#5fdcb9" fill="none" />
+                  <path
+                    d="M0 94Q36 118 63 68T135 38"
+                    transform={`translate(0 ${i * 6 - 42})`}
+                    stroke="#5fdcb9"
+                    fill="none"
+                  />
                 ))}
                 <circle cx="64" cy="77" r="21" fill="#0c192c" />
                 <path d="M59 68l14 9-14 9z" fill="white" />
               </g>
-              <path d="M25 159l-5-5a3 3 0 0 1 5-4 3 3 0 0 1 5 4z" fill="var(--mint)" />
-              <path d="M38 154h36m23-5h9v10l-4.5-3-4.5 3z" stroke="var(--muted)" stroke-width="1.5" fill="none" />
+              <path
+                d="M25 159l-5-5a3 3 0 0 1 5-4 3 3 0 0 1 5 4z"
+                fill="var(--mint)"
+              />
+              <path
+                d="M38 154h36m23-5h9v10l-4.5-3-4.5 3z"
+                stroke="var(--muted)"
+                stroke-width="1.5"
+                fill="none"
+              />
             </g>
           </svg>
         </li>

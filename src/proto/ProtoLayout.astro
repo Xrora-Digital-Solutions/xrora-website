@@ -35,10 +35,8 @@ const {
 
 const path = Astro.url.pathname;
 const canonicalUrl = new URL(path, Astro.site);
-const ogImage = new URL(
-  withBase(articleCover ?? "/og-image.jpg"),
-  Astro.site,
-).href;
+const ogImage = new URL(withBase(articleCover ?? "/og-image.jpg"), Astro.site)
+  .href;
 const nav = [
   ...(VISIBLE_PORTFOLIO.length > 0
     ? [{ label: "Portfolio", href: "/portfolio/" }]
@@ -107,8 +105,11 @@ const socials = CONTACT_CONFIG.socialLinks
     )}
     <script is:inline>
       // Solo un ingresso diretto sulla home mostra la copertina.
-      if (document.referrer || location.hash ||
-          performance.getEntriesByType("navigation")[0]?.type !== "navigate")
+      if (
+        document.referrer ||
+        location.hash ||
+        performance.getEntriesByType("navigation")[0]?.type !== "navigate"
+      )
         document.documentElement.classList.add("no-veil");
     </script>
     <a class="pt-skip" href="#main-content">
