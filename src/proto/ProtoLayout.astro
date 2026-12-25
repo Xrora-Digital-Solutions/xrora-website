@@ -1,4 +1,6 @@
 ---
+import Seo from "@/components/Seo.astro";
+import type { ComponentProps } from "astro/types";
 import SocialIcon from "./SocialIcon.astro";
 import { iconFor } from "./social";
 import { VISIBLE_PORTFOLIO } from "@/data/portfolio";
@@ -13,10 +15,7 @@ import { MARKET_AREAS } from "@/data/pages";
 import { CONTACT_CONFIG, SITE } from "@/data/site";
 import { isCurrent, withBase } from "@/lib/url";
 
-interface Props {
-  title?: string;
-  articleCover?: string;
-  description?: string;
+interface Props extends ComponentProps<typeof Seo> {
   sky?: "mint" | "cyan" | "violet";
   /** Forza dell'aurora: 1 in home, più bassa nelle pagine con molto testo. */
   skyK?: number;
@@ -24,19 +23,9 @@ interface Props {
   home?: boolean;
 }
 
-const {
-  title = SITE.name,
-  articleCover,
-  description = SITE.description,
-  sky = "mint",
-  skyK = 1,
-  home = false,
-} = Astro.props;
+const { sky = "mint", skyK = 1, home = false, ...seo } = Astro.props;
 
 const path = Astro.url.pathname;
-const canonicalUrl = new URL(path, Astro.site);
-const ogImage = new URL(withBase(articleCover ?? "/og-image.jpg"), Astro.site)
-  .href;
 const nav = [
   ...(VISIBLE_PORTFOLIO.length > 0
     ? [{ label: "Portfolio", href: "/portfolio/" }]
@@ -65,18 +54,8 @@ const socials = CONTACT_CONFIG.socialLinks
     />
     <meta name="theme-color" content="#0b0a16" />
     <meta name="referrer" content="same-origin" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    <Seo {...seo} />
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
-    <meta property="og:type" content={articleCover ? "article" : "website"} />
-    <meta property="og:locale" content="it_IT" />
-    <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImage} />
-    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       // Tema chiaro o scuro: scelta salvata, altrimenti quella del dispositivo.
       (() => {

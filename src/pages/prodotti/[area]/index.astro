@@ -1,11 +1,6 @@
 ---
 import ProductCard from "@/components/pages/ProductCard.astro";
-import {
-  AREA_EXTRAS,
-  MARKET_AREAS,
-  PRODUCTS_PAGE,
-  type MarketArea,
-} from "@/data/pages";
+import { AREA_EXTRAS, MARKET_AREAS, type MarketArea } from "@/data/pages";
 import { SITE } from "@/data/site";
 import { getProducts } from "@/lib/products";
 import { withBase } from "@/lib/url";
@@ -37,8 +32,8 @@ const sky =
 ---
 
 <ProtoLayout
-  title={`${area.title} — ${SITE.name}`}
-  description={area.description}
+  title={`${area.seoTitle} | ${SITE.shortName}`}
+  description={area.intro}
   sky={sky}
   skyK={0.9}
 >
@@ -57,7 +52,15 @@ const sky =
       <ul class="pt-offer-list">
         {area.offers.map((o) => (
           <li class="pt-offer" data-rise>
-            <h3>{o.title}</h3>
+            <h3>
+              {o.service ? (
+                <a href={withBase(`/servizi/${o.service}/`)}>
+                  {o.title} <span aria-hidden="true">→</span>
+                </a>
+              ) : (
+                o.title
+              )}
+            </h3>
             <p>{o.description}</p>
           </li>
         ))}
@@ -165,12 +168,6 @@ const sky =
           {products.map((product) => (
             <ProductCard product={product} />
           ))}
-        </div>
-      )}
-      {products.length === 0 && (
-        <div class="pt-soon pt-glass" data-rise>
-          <strong>{PRODUCTS_PAGE.comingSoon.title}</strong>
-          <p>{PRODUCTS_PAGE.comingSoon.text}</p>
         </div>
       )}
       <h2

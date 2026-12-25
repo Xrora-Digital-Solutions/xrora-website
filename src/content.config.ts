@@ -46,6 +46,7 @@ const blog = defineCollection({
     title: z.string().min(1),
     category: z.string().min(1),
     excerpt: z.string().min(1),
+    published: z.iso.date(),
     cover: z.string().startsWith("/"),
     order: z.number().int().positive(),
   }),

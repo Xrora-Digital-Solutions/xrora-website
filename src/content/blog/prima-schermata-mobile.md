@@ -1,4 +1,5 @@
 ---
+published: "2026-12-25"
 title: "Cosa tenere nella prima schermata di un sito mobile"
 category: Design
 excerpt: "Una pagina per un corso di ceramica, due versioni del titolo e una prova da fare sul telefono."

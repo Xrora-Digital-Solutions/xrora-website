@@ -1,4 +1,5 @@
 ---
+published: "2026-12-25"
 title: "Riesci a chiedere un preventivo senza mouse?"
 category: Accessibilità
 excerpt: "Una prova da fare con Tab, Invio e un indirizzo email sbagliato per scoprire dove si blocca il modulo contatti."

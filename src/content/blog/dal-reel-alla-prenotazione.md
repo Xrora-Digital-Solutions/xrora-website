@@ -1,4 +1,5 @@
 ---
+published: "2026-12-25"
 title: "Dal Reel alla richiesta di una prova trucco"
 category: Marketing
 excerpt: "Come collegare un video, una pagina servizio e il primo messaggio della cliente senza farle ripetere la ricerca."

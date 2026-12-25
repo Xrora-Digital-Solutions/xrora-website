@@ -36,6 +36,8 @@ export interface ContactConfig {
   readonly address?: {
     readonly street: string;
     readonly city: string;
+    readonly locality: string;
+    readonly postalCode: string;
     readonly lat: number;
     readonly lon: number;
   };
@@ -62,7 +64,7 @@ export const SITE: SiteConfig = {
   url: "https://xrora.com",
   locale: "it",
   description:
-    "XRORA Digital Solutions è una realtà tecnologica focalizzata sullo sviluppo web moderno, orientata a prestazioni, accessibilità e qualità del codice.",
+    "XRORA realizza siti web, gestionali e campagne digitali per aziende e professionisti. Scopri i progetti del team di Aci Sant’Antonio, in provincia di Catania.",
 };
 
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
@@ -139,7 +141,11 @@ export const CONTACT_CONFIG: ContactConfig = {
   email: "info@xrora.com",
   address: {
     street: "Via Alexander Fleming",
-    city: "95025 Aci Sant'Antonio (CT)",
+    locality: "Aci Sant'Antonio",
+    postalCode: "95025",
+    get city() {
+      return `${this.postalCode} ${this.locality} (CT)`;
+    },
     lat: 37.62154,
     lon: 15.13324,
   },

@@ -1,3 +1,4 @@
+import type { ServiceSlug } from "@/data/services";
 import {
   ABOUT_CONTENT,
   APPROACH_CONTENT,
@@ -8,12 +9,14 @@ import {
 export type ProductCategory = "B2B" | "B2C" | "Altri";
 
 export interface MarketOffer {
+  readonly service?: ServiceSlug;
   readonly title: string;
   readonly description: string;
   readonly icon: IconName;
 }
 
 export interface MarketArea {
+  readonly seoTitle: string;
   readonly category: ProductCategory;
   readonly slug: string;
   readonly title: string;
@@ -35,6 +38,7 @@ export const MARKET_AREAS: readonly MarketArea[] = [
   {
     category: "B2C",
     slug: "privati",
+    seoTitle: "Siti personali, portfolio e pagine per eventi",
     title: "Privati",
     description:
       "Strumenti digitali per le persone: semplici da capire, piacevoli da usare.",
@@ -66,6 +70,7 @@ export const MARKET_AREAS: readonly MarketArea[] = [
   {
     category: "B2B",
     slug: "aziende",
+    seoTitle: "Siti web, gestionali e marketing per aziende",
     title: "Aziende",
     description:
       "Siti, applicazioni e marketing digitale per aziende e professionisti.",
@@ -76,12 +81,14 @@ export const MARKET_AREAS: readonly MarketArea[] = [
     offers: [
       {
         title: "Siti aziendali",
+        service: "realizzazione-siti-web",
         description:
           "Il sito della tua attività, chiaro, veloce e facile da aggiornare.",
         icon: "building",
       },
       {
         title: "Gestionali e aree riservate",
+        service: "applicazioni-web",
         description:
           "Strumenti per clienti, ordini, appuntamenti o documenti, usabili anche dal telefono.",
         icon: "layers",
@@ -94,6 +101,7 @@ export const MARKET_AREAS: readonly MarketArea[] = [
       },
       {
         title: "Marketing digitale e comunicazione",
+        service: "marketing-digitale",
         description:
           "Gestiamo i tuoi social e coordiniamo le campagne pubblicitarie con i contenuti del sito e dei post. Pianifichiamo le uscite, prepariamo le grafiche e curiamo la SEO. Su richiesta, realizziamo anche foto e Reel per le campagne.",
         icon: "spark",
@@ -109,11 +117,12 @@ export const MARKET_AREAS: readonly MarketArea[] = [
   {
     category: "Altri",
     slug: "progetti-speciali",
+    seoTitle: "Prototipi web, collaborazioni e progetti interattivi",
     title: "Progetti speciali",
     description:
       "Sperimentazioni, collaborazioni e idee che non rientrano nelle altre aree.",
     intro:
-      "A volte un progetto non sta in nessuna categoria: un'idea da provare, una collaborazione, un'esperienza da far ricordare. Qui c'è spazio per quelle cose.",
+      "Realizziamo prototipi da provare con i primi utenti e pagine interattive per eventi e campagne. Collaboriamo anche con studi e agenzie.",
     icon: "spark",
     offersHeading: "Che tipo di progetti",
     offers: [
@@ -262,7 +271,7 @@ export const ABOUT_PAGE = {
   intro: ABOUT_CONTENT.revealText,
   words: ["siti web", "interfacce", "applicazioni", "nuovi orizzonti"],
   facts: [
-    { icon: "compass", label: "Dove", value: "Italia" },
+    { icon: "compass", label: "Dove", value: "Aci Sant’Antonio (CT)" },
     { icon: "build", label: "Cosa facciamo", value: "Sviluppo web" },
     { icon: "spark", label: "Domani", value: "Software" },
     { icon: "layers", label: "Come", value: "Codice su GitHub" },
@@ -270,7 +279,7 @@ export const ABOUT_PAGE = {
   company: {
     heading: "L'azienda",
     paragraphs: [
-      "XRORA Digital Solutions è una realtà tecnologica focalizzata sullo sviluppo web moderno, orientata a prestazioni, accessibilità e qualità del codice.",
+      "Partiamo da quello che i clienti devono riuscire a fare sul sito, dalla scelta di un servizio alla richiesta di un appuntamento.",
       ...ABOUT_CONTENT.details,
     ],
   },
@@ -342,8 +351,8 @@ export const CONTACT_PAGE = {
     items: [
       {
         icon: "mail",
-        title: "Ci scrivi",
-        text: "Raccontaci in poche righe cosa ti serve e i tempi che hai in mente.",
+        title: "Invia l’email",
+        text: "Controlla la bozza nella tua app di posta e inviala quando vuoi.",
       },
       {
         icon: "chat",
@@ -352,7 +361,7 @@ export const CONTACT_PAGE = {
       },
       {
         icon: "plan",
-        title: "Definiamo il percorso",
+        title: "Prepariamo una proposta",
         text: "Ti proponiamo una prima idea di struttura, tempi e costi.",
       },
     ] satisfies readonly { icon: IconName; title: string; text: string }[],
@@ -375,15 +384,17 @@ export const CONTACT_PAGE = {
     note: "Attivando la mappa accetti di condividere il tuo IP con OpenStreetMap. Puoi chiuderla in ogni momento.",
   },
   form: {
-    heading: "Modulo di contatto",
+    heading: "Raccontaci il tuo progetto",
     topicLabel: "Di cosa hai bisogno?",
     topics: [
-      { value: "Sito web", icon: "building" },
+      { value: "Sito web", icon: "compass" },
       { value: "Applicazione", icon: "layers" },
+      { value: "Marketing", icon: "speed" },
+      { value: "Grafica", icon: "structure" },
       { value: "Progetto speciale", icon: "spark" },
       { value: "Altro", icon: "chat" },
     ] satisfies readonly { value: string; icon: IconName }[],
-    nameLabel: "Nome (facoltativo)",
+    nameLabel: "Nome",
     emailLabel: "Email",
     messageLabel: "Messaggio",
     consentLink: "Privacy Policy",
@@ -391,8 +402,7 @@ export const CONTACT_PAGE = {
     sending: "Invio in corso…",
     success: "Grazie, messaggio inviato. Ti risponderemo presto.",
     error: "Invio non riuscito. Riprova tra qualche minuto.",
-    mailtoNotice:
-      "Si aprirà il tuo programma di posta con il messaggio pronto.",
+    mailtoNotice: "Se la bozza non si apre, copia il messaggio e scrivici a",
     pending:
       "Il modulo non è ancora collegato: i riferimenti di contatto ufficiali non sono ancora configurati.",
   },

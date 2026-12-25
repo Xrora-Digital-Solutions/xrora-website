@@ -17,7 +17,7 @@ export const HERO_CONTENT = {
 export const ABOUT_CONTENT = {
   heading: "Progetti web, pensati per durare",
   revealText:
-    "XRORA traduce esigenze e contenuti in pagine web curate nella struttura, nell’interazione e nel tempo.",
+    "Siamo il team di XRORA Digital Solutions. Lavoriamo ad Aci Sant’Antonio, in provincia di Catania, e ci occupiamo di sviluppo web, design e marketing digitale.",
   details: [
     "Il lavoro privilegia codice leggibile e una struttura che resta comprensibile.",
     "Ogni interfaccia è progettata per adattarsi a schermi diversi e rendere chiaro il contenuto.",
@@ -28,7 +28,7 @@ export const WEB_DEV_CONTENT = {
   heading: "Sviluppo Web",
   activeServiceCount: 1,
   intro:
-    "Realizziamo siti e applicazioni web e curiamo il marketing digitale per aziende e professionisti. Puoi scegliere i servizi singolarmente o combinarli.",
+    "Da Aci Sant’Antonio, in provincia di Catania, realizziamo siti e applicazioni web e curiamo il marketing digitale per aziende e professionisti.",
   pillars: [
     {
       title: "Siti aziendali",

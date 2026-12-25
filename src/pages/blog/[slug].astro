@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import { getArticles } from "@/lib/blog";
+import { SERVICES } from "@/data/services";
 import { SITE } from "@/data/site";
 import { withBase } from "@/lib/url";
 import ProtoLayout from "@/proto/ProtoLayout.astro";
@@ -14,12 +15,19 @@ export async function getStaticPaths() {
 }
 const { post, next } = Astro.props;
 const { Content } = await render(post.entry);
+const date = new Intl.DateTimeFormat("it-IT", {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(new Date(post.published));
+const related = Object.entries(SERVICES).find(([, service]) =>
+  service.links.some(([, href]) => withBase(href) === post.url),
+);
 ---
 
 <ProtoLayout
-  title={`${post.title} — ${SITE.name}`}
+  title={`${post.title} | ${SITE.shortName}`}
   description={post.excerpt}
-  articleCover={post.cover}
+  article={post}
   skyK={0.55}
 >
   <article class="reading">
@@ -32,9 +40,19 @@ const { Content } = await render(post.entry);
       </p>
       <h1>{post.title}</h1>
       <p class="intro">{post.excerpt}</p>
+      <p class="pt-meta">
+        <a href={withBase("/chi-siamo/")}>{SITE.name}</a> ·{" "}
+        <time datetime={post.published}>{date}</time>
+      </p>
     </header>
     <div class="pt-prose pt-glass">
       <Content />
+      {related && (
+        <p>
+          Servizio correlato ·{" "}
+          <a href={withBase(`/servizi/${related[0]}/`)}>{related[1].name}</a>
+        </p>
+      )}
     </div>
     <nav aria-label="Altri articoli">
       <a class="pt-link" href={withBase("/blog/")}>

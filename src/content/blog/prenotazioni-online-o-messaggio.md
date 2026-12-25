@@ -1,4 +1,5 @@
 ---
+published: "2026-12-25"
 title: "Prenotazioni online o richieste via messaggio?"
 category: Prodotto
 excerpt: "Un taglio in salone e un servizio a domicilio richiedono due agende diverse. Come scegliere cosa automatizzare."

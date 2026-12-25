@@ -45,13 +45,14 @@ const steps = [
 ---
 
 <ProtoLayout
-  title={`${SITE.name} — Un nuovo orizzonte per il tuo software`}
+  title={`Siti web, app e marketing digitale a Catania | ${SITE.shortName}`}
   description={SITE.description}
   home
 >
   <section class="pt-intro" aria-labelledby="pt-intro-t">
     <h1 id="pt-intro-t" class="pt-mega">
-      <XroraWord class="pt-mega-word" />
+      <span class="sr-only">{SITE.name}</span>
+      <XroraWord class="pt-mega-word" label="" />
     </h1>
     <p class="pt-intro-line">Un nuovo orizzonte per il tuo software.</p>
     <a class="pt-scroll-cue" href="#pt-cosa-t">
@@ -76,11 +77,12 @@ const steps = [
           <div class="pt-bento-copy">
             <h3>{sites?.title}</h3>
             <p>{sites?.description}</p>
-            {shots.length > 0 && (
-              <a class="pt-bento-link" href={withBase("/portfolio/")}>
-                Guarda i lavori <span aria-hidden="true">→</span>
-              </a>
-            )}
+            <a
+              class="pt-bento-link"
+              href={withBase("/servizi/realizzazione-siti-web/")}
+            >
+              Siti web e portfolio <span aria-hidden="true">→</span>
+            </a>
           </div>
           <div class="pt-bento-stack" aria-hidden="true">
             {shots.map((s, i) => (
@@ -107,6 +109,12 @@ const steps = [
           <div class="pt-bento-copy">
             <h3>{apps?.title}</h3>
             <p>{apps?.description}</p>
+            <a
+              class="pt-bento-link"
+              href={withBase("/servizi/applicazioni-web/")}
+            >
+              Scopri i gestionali <span aria-hidden="true">→</span>
+            </a>
           </div>
           <div class="pt-app" aria-hidden="true">
             <div class="pt-app-top">
@@ -150,9 +158,9 @@ const steps = [
             </p>
             <a
               class="pt-bento-link"
-              href={withBase("/prodotti/aziende/#pt-off-t")}
+              href={withBase("/servizi/marketing-digitale/")}
             >
-              Scopri i servizi <span aria-hidden="true">→</span>
+              Social, campagne e SEO <span aria-hidden="true">→</span>
             </a>
           </div>
           <svg class="pt-social-post" viewBox="0 0 220 184" aria-hidden="true">

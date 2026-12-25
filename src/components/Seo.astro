@@ -1,0 +1,185 @@
+---
+import { CONTACT_CONFIG, SITE } from "@/data/site";
+import { withBase } from "@/lib/url";
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  article?: {
+    title: string;
+    category: string;
+    cover: string;
+    published: string;
+  };
+  project?: { title: string; cover?: string; url?: string };
+  service?: string;
+}
+
+const { title, description, noindex, article, project, service } = Astro.props;
+const absolute = (path: string) => new URL(withBase(path), Astro.site).href;
+const root = absolute("/");
+const path = Astro.url.pathname.replace(/\/*$/, "/");
+const url = new URL(path, Astro.site).href;
+const image = absolute(
+  article?.cover ??
+    (project?.cover ? `/portfolio/${project.cover}` : "/og-image.jpg"),
+);
+const imageAlt = project?.cover
+  ? `Homepage di ${project.title}`
+  : (article?.title ?? SITE.name);
+const org = { "@id": root + "#organization" };
+const website = { "@id": root + "#website" };
+const webpage = { "@id": url + "#webpage" };
+const { address, email, socialLinks } = CONTACT_CONFIG;
+const profiles = socialLinks.filter((s) => !s.href.includes("wa.me"));
+const sections: Record<string, string> = {
+  "/blog/": "Blog",
+  "/prodotti/": "Prodotti",
+  "/portfolio/": "Portfolio",
+  "/chi-siamo/": "Chi siamo",
+  "/contatti/": "Contatti",
+};
+const pageTypes: Record<string, string> = {
+  "/blog/": "CollectionPage",
+  "/portfolio/": "CollectionPage",
+  "/prodotti/": "CollectionPage",
+  "/chi-siamo/": "AboutPage",
+  "/contatti/": "ContactPage",
+};
+const name =
+  article?.title ??
+  project?.title ??
+  service ??
+  sections[path] ??
+  title.split(/ [|—] /)[0];
+const trail = [{ name: "Home", item: root }];
+if (article) trail.push({ name: "Blog", item: absolute("/blog/") });
+if (project) trail.push({ name: "Portfolio", item: absolute("/portfolio/") });
+if (service || (path.startsWith("/prodotti/") && path !== "/prodotti/")) {
+  trail.push({ name: "Prodotti", item: absolute("/prodotti/") });
+}
+if (service)
+  trail.push({ name: "Aziende", item: absolute("/prodotti/aziende/") });
+const breadcrumbs =
+  url === root
+    ? undefined
+    : {
+        "@type": "BreadcrumbList",
+        itemListElement: [...trail, { name, item: url }].map((crumb, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          ...crumb,
+        })),
+      };
+const mainEntity = article
+  ? {
+      "@type": "BlogPosting",
+      "@id": url + "#article",
+      mainEntityOfPage: webpage,
+      headline: article.title,
+      description,
+      image,
+      inLanguage: SITE.locale,
+      datePublished: article.published,
+      articleSection: article.category,
+      author: org,
+      publisher: org,
+    }
+  : service
+    ? {
+        "@type": "Service",
+        "@id": url + "#service",
+        name: service,
+        serviceType: service,
+        description,
+        provider: org,
+        url,
+      }
+    : project
+      ? {
+          "@type": "CreativeWork",
+          "@id": url + "#work",
+          name: project.title,
+          description,
+          creator: org,
+          url: project.url,
+          image: project.cover ? image : undefined,
+        }
+      : undefined;
+
+const data = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      ...org,
+      name: SITE.name,
+      alternateName: SITE.shortName,
+      url: root,
+      email: email ?? undefined,
+      description: SITE.description,
+      sameAs: profiles.map((s) => s.href),
+      address: address && {
+        "@type": "PostalAddress",
+        streetAddress: address.street,
+        addressLocality: address.locality,
+        postalCode: address.postalCode,
+        addressRegion: "Sicilia",
+        addressCountry: "IT",
+      },
+    },
+    {
+      "@type": "WebSite",
+      ...website,
+      name: SITE.shortName,
+      alternateName: SITE.name,
+      url: root,
+      publisher: org,
+      inLanguage: SITE.locale,
+    },
+    {
+      "@type": pageTypes[path] ?? "WebPage",
+      ...webpage,
+      url,
+      name: title,
+      description,
+      isPartOf: website,
+      inLanguage: SITE.locale,
+      about: url === root || path === "/chi-siamo/" ? org : undefined,
+      breadcrumb: breadcrumbs,
+      mainEntity,
+    },
+  ],
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={noindex ? "noindex" : "max-image-preview:large"} />
+{!noindex && (
+  <>
+    <link rel="canonical" href={url} />
+    <meta property="og:url" content={url} />
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(data).replace(/</g, "\\u003c")}
+    />
+  </>
+)}
+<meta property="og:type" content={article ? "article" : "website"} />
+{article && (
+  <meta property="article:published_time" content={article.published} />
+)}
+<meta property="og:locale" content="it_IT" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />

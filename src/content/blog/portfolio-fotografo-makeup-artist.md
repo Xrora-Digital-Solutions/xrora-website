@@ -1,4 +1,5 @@
 ---
+published: "2026-12-25"
 title: "Come si sceglie la prima foto di un portfolio?"
 category: Design
 excerpt: "Un fotografo di eventi e una makeup artist hanno due modi diversi di mostrare il proprio lavoro. Mettiamo a confronto le loro homepage."

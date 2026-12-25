@@ -1,0 +1,92 @@
+---
+import { SERVICES } from "@/data/services";
+import { SITE } from "@/data/site";
+import { withBase } from "@/lib/url";
+import Alba from "@/proto/Alba.astro";
+import PageHero from "@/proto/PageHero.astro";
+import ProtoLayout from "@/proto/ProtoLayout.astro";
+
+export function getStaticPaths() {
+  return Object.entries(SERVICES).map(([slug, service]) => ({
+    params: { slug },
+    props: { service },
+  }));
+}
+const { service } = Astro.props;
+---
+
+<ProtoLayout
+  title={`${service.title} | ${SITE.shortName}`}
+  description={service.intro}
+  service={service.name}
+  sky="cyan"
+  skyK={0.9}
+>
+  <PageHero
+    title={service.heading}
+    accent={service.accent}
+    intro={service.intro}
+    back={{ label: "Aziende", href: withBase("/prodotti/aziende/") }}
+  >
+    <div class="pt-cta" style="justify-content:flex-start">
+      <a class="pt-btn" href={withBase("/contatti/#modulo")}>
+        Chiedi un preventivo <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </PageHero>
+  <section class="pt-sec" aria-labelledby="example-t">
+    <div class="pt-wrap">
+      <h2 class="pt-h2" id="example-t" data-rise>
+        {service.section}
+      </h2>
+      <ul class="pt-offer-list">
+        {service.examples.map(([heading, text]) => (
+          <li class="pt-offer" data-rise>
+            <h3>{heading}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+      <nav aria-label="Progetti e guide sul tema" class="related">
+        {service.links.map(([label, href]) => (
+          <a class="pt-link" href={withBase(href)}>
+            {label} <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+  <section class="pt-sec" aria-labelledby="faq-t">
+    <div class="pt-wrap pt-faq-wrap">
+      <h2 class="pt-h2" id="faq-t" data-rise>
+        Domande
+        <br />
+        <em>frequenti.</em>
+      </h2>
+      <div class="oz-faq-list">
+        {service.faq.map(([q, a], i) => (
+          <details class="oz-faq-item" open={i === 0}>
+            <summary>
+              {q}
+              <span class="oz-faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Alba line1="Hai un progetto" line2="in mente?" text={service.prompt} />
+</ProtoLayout>
+<style>
+  .related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin-top: 2rem;
+  }
+  .related a {
+    line-height: 1.4;
+    margin-top: 0;
+  }
+</style>

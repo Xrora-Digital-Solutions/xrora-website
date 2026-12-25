@@ -26,8 +26,9 @@ const others = PORTFOLIO.filter((o) => o.slug !== p.slug).slice(0, 2);
 ---
 
 <ProtoLayout
-  title={`${p.title} — Portfolio — ${SITE.name}`}
+  title={`${p.kind} per ${p.title} | ${SITE.shortName}`}
   description={p.summary}
+  project={p}
   skyK={0.7}
 >
   <PageHero
@@ -66,6 +67,13 @@ const others = PORTFOLIO.filter((o) => o.slug !== p.slug).slice(0, 2);
         <div>
           <dt>Cosa abbiamo fatto</dt>
           <dd>{p.services.join(" · ")}</dd>
+          {p.kind === "Sito vetrina" && (
+            <dd>
+              <a href={withBase("/servizi/realizzazione-siti-web/")}>
+                Come realizziamo un sito web
+              </a>
+            </dd>
+          )}
         </div>
         {p.url && (
           <div>

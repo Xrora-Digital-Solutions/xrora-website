@@ -1,4 +1,5 @@
 ---
+published: "2026-12-25"
 title: "Un portfolio fotografico più leggero, senza perdere i dettagli"
 category: Sviluppo
 excerpt: "Come scegliere le dimensioni delle immagini e distinguere la foto di apertura dalle miniature della galleria."

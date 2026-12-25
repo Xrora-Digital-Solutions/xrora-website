@@ -265,109 +265,181 @@
   background: color-mix(in srgb, var(--xrora-accent) 15%, transparent);
   color: var(--xrora-accent);
 }
+#contact-form {
+  --field-line: color-mix(in srgb, var(--ink) 27%, transparent);
+  gap: 1.55rem;
+  margin-top: 1.8rem;
+  grid-template-columns: minmax(0, 1fr);
+}
 .oz-topics {
+  min-width: 0;
   margin: 0;
-  padding: 0;
-  border: 0;
+}
+.oz-topics legend,
+.oz-form .field label {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 .oz-topics legend {
-  margin-bottom: 0.6rem;
-  font-size: 0.9rem;
-  font-weight: 600;
+  margin-bottom: 0.7rem;
 }
-.oz-topics-grid {
+.oz-topics-grid,
+.contact-details {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.oz-topic {
+  position: relative;
 }
 .oz-topic input {
   position: absolute;
   opacity: 0;
-  pointer-events: none;
+  width: 1px;
+  height: 1px;
 }
 .oz-topic-box {
-  display: grid;
-  justify-items: start;
-  gap: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3.3rem;
   height: 100%;
-  padding: 0.8rem 0.9rem;
-  border: 1px solid var(--xrora-border);
-  border-radius: 0.9rem;
-  color: var(--xrora-text-muted);
-  font-size: 0.88rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--field-line);
+  border-radius: 0.85rem;
+  color: var(--ink-2);
+  font-size: 0.9rem;
   font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
   transition:
-    border-color 0.2s ease,
-    background 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color 0.2s,
+    background 0.2s;
+}
+.oz-topic-box svg {
+  flex: none;
+  color: var(--muted);
 }
 .oz-topic-box:hover {
-  border-color: color-mix(
-    in srgb,
-    var(--xrora-accent) 40%,
-    var(--xrora-border)
-  );
-  color: var(--xrora-text);
+  border-color: var(--mint);
 }
 .oz-topic input:checked + .oz-topic-box {
-  border-color: var(--xrora-accent);
-  background: color-mix(in srgb, var(--xrora-accent) 10%, transparent);
-  color: var(--xrora-text);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--xrora-accent) 18%, transparent);
+  border-color: var(--mint);
+  background: color-mix(in srgb, var(--mint) 12%, transparent);
+  color: var(--mint);
+  box-shadow: inset 0 0 0 1px var(--mint);
 }
 .oz-topic input:checked + .oz-topic-box svg {
-  color: var(--xrora-accent);
+  color: inherit;
 }
 .oz-topic input:focus-visible + .oz-topic-box {
-  outline: 2px solid var(--xrora-accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
-.oz-float {
-  position: relative;
+.contact-details {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
-.oz-float input,
-.oz-float textarea {
+.oz-form .field {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+.oz-form .field small {
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-left: 0.3rem;
+}
+.oz-form .field :is(input, textarea) {
+  display: block;
+  min-width: 0;
   width: 100%;
-  padding: 1.45rem 1rem 0.55rem;
-  border: 1px solid var(--xrora-border-strong, var(--xrora-border));
-  border-radius: 0.9rem;
-  background: color-mix(in srgb, var(--xrora-bg) 70%, transparent);
-  color: var(--xrora-text);
-  font: inherit;
+  padding: 0.85rem 1rem;
+  background: var(--glass-2);
+  color: var(--ink);
+  border: 1px solid var(--field-line);
+  border-radius: 0.85rem;
+  font: 400 1rem/1.5 var(--font-sans);
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s,
+    border-color 0.2s;
 }
-.oz-float textarea {
-  min-height: 9rem;
+.oz-form .field textarea {
   resize: vertical;
+  min-height: 8rem;
 }
-.oz-float label {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  color: var(--xrora-text-muted);
-  font-size: 1rem;
-  pointer-events: none;
-  transform-origin: left top;
-  transition:
-    transform 0.2s ease,
-    color 0.2s ease;
+.oz-form .field :is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
-.oz-float input:focus,
-.oz-float textarea:focus {
-  border-color: var(--xrora-accent);
-  outline: none;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--xrora-accent) 18%, transparent);
+.oz-form .field :is(input, textarea):focus {
+  outline: 2px solid transparent;
+  border-color: var(--mint);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 20%, transparent);
 }
-.oz-float input:focus + label,
-.oz-float textarea:focus + label,
-.oz-float input:not(:placeholder-shown) + label,
-.oz-float textarea:not(:placeholder-shown) + label {
-  color: var(--xrora-accent);
-  transform: translateY(-0.6rem) scale(0.78);
+.oz-form .field :user-invalid {
+  border-color: var(--ink);
+  border-style: dashed;
+}
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.form-actions p,
+.oz-form .oz-form-status {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.form-actions p {
+  max-width: 39ch;
+}
+.form-actions a {
+  color: var(--mint);
+  text-underline-offset: 3px;
+}
+.form-actions .oz-send {
+  flex: none;
+  justify-content: center;
+}
+.form-actions .oz-send:hover {
+  background: var(--mint);
+}
+.form-actions .oz-send:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.oz-form-status:empty {
+  display: none;
+}
+@container (max-width: 34rem) {
+  .oz-topics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .form-actions p {
+    max-width: none;
+  }
+}
+@container (max-width: 29rem) {
+  .contact-details {
+    grid-template-columns: 1fr;
+  }
+  .oz-topic-box {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 0.86rem;
+  }
 }
 .oz-send {
   position: relative;
@@ -394,11 +466,6 @@
   100% {
     transform: translate(180px, -90px) rotate(-25deg) scale(0.6);
     opacity: 0;
-  }
-}
-@media (max-width: 899px) {
-  .oz-topics-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -17,7 +17,10 @@ const host = project.url
   : `${project.slug.replace(/^esempio-/, "")}.it`;
 ---
 
-<div class:list={["pt-frame", { "pt-frame-lg": large }]} aria-hidden="true">
+<div
+  class:list={["pt-frame", { "pt-frame-lg": large }]}
+  aria-hidden={large ? undefined : "true"}
+>
   <div class="pt-frame-bar">
     <span></span>
     <span></span>
@@ -30,7 +33,7 @@ const host = project.url
       width={project.coverSize?.width}
       height={project.coverSize?.height}
       src={withBase(`/portfolio/${project.cover}`)}
-      alt=""
+      alt={large ? `Homepage di ${project.title}` : ""}
       loading={large ? "eager" : "lazy"}
       decoding="async"
     />

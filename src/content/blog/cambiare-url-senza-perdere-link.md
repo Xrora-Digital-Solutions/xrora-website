@@ -1,4 +1,5 @@
 ---
+published: "2026-12-25"
 title: "Rifare il sito senza rompere i vecchi link"
 category: Sviluppo
 excerpt: "Il menu è nuovo, il QR code sui biglietti da visita è rimasto quello di prima. Ecco come preparare i reindirizzamenti."
